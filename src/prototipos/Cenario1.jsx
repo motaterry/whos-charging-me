@@ -18,7 +18,7 @@ const TELAS = [
   // "acao" = o que a pessoa faz nesta tela para seguir no caminho feliz (aparece no user flow do Guia).
   { id: "inicio", nome: "Tela inicial do banco", acao: "Toca no destaque \"Não reconhece uma compra?\"", alternativa: "Ou toca no atalho \"Cartão\": abre a mesma tela" },
   { id: "cartao", nome: "Cartão e fatura", acao: "Toca na compra de nome estranho (MP*PADARIABOMDIA)" },
-  { id: "detalhe", nome: "Recibo e quem cobrou", acao: "Toca no botão redondo \"Quem cobrou?\", vê a loja e toca em \"Não reconheço\"", alternativa: "Ou toca em \"Reconheço esta compra\": a compra fica marcada e volta ao cartão" },
+  { id: "detalhe", nome: "Recibo e quem cobrou", acao: "Toca no botão redondo \"Quem cobrou?\", vê a loja e toca em \"Não reconheço\"", alternativa: "Ou toca no X do topo para voltar ao cartão sem contestar" },
   { id: "contestar", nome: "Contestar com provas", acao: "Escolhe o motivo, revisa e confirma o envio" },
   { id: "enviado", nome: "Contestação enviada", acao: "Fim: guarda o protocolo e volta ao cartão" },
 ];
@@ -99,7 +99,6 @@ export default function Cenario1() {
               aoMover={() => { setMovida(true); setMarcadaEm(casoId); setAviso({ texto: `Movida para ${caso.categoria}`, acao: "Desfazer", aoAcao: () => { setMovida(false); setAviso(null); } }); }}
               aoTentarDeNovo={() => setErro(null)}
               aoVoltar={nav.voltar}
-              aoReconhecer={() => { setReconhecida(true); setMarcadaEm(casoId); nav.voltar(); setAviso({ texto: "Pronto. Marcamos como reconhecida." }); }}
               aoContestar={() => { setAviso(null); nav.ir("contestar"); }}
               aoBloqueado={() => setAviso({ texto: "No protótipo, este botão não abre nada." })} />
           )}
@@ -341,7 +340,7 @@ const CASOS = {
     loja: "Doces da Rosa", razao: "ROSA MARIA ******* ***********",
     sub: "Confeitaria · MEI (empresa de uma pessoa só)", categoria: "Alimentação", cidade: "Cidade Exemplo", pais: "Brasil",
     certeza: "alta", icone: "carrinho", mei: true,
-    porque: "É uma loja de uma pessoa só (MEI). O nome oficial traz o nome e o CPF da dona, então escondemos o fim dele.",
+    porque: "Achamos a loja na internet e o CNPJ dela na Receita. Os dados batem, por isso a certeza é alta. Por ser MEI, escondemos parte do nome da dona.",
     fontes: ["Receita Federal (dados públicos do CNPJ)", "Perfil da loja numa rede social"],
   },
   ifood: {
@@ -395,7 +394,8 @@ const R_BAIXA = {
 // Folha branca com X, ícone redondo, nome e valor grandes, data e etiqueta "Compra".
 // Botões redondos: "Quem cobrou?" (a nossa função), "Preciso de ajuda" (contestar) e "Comprovante".
 // Embaixo, os campos: Estabelecimento, Nome original, Cartão e Categoria.
-function Detalhe({ erro, caso, movida, aoMover, aoTentarDeNovo, aoVoltar, aoReconhecer, aoContestar, aoBloqueado }) {
+// Depois que a loja é achada, esses campos somem: o bloco "Quem cobrou" já mostra tudo.
+function Detalhe({ erro, caso, movida, aoMover, aoTentarDeNovo, aoVoltar, aoContestar, aoBloqueado }) {
   // "inicial": a busca só começa quando a pessoa toca em "Quem cobrou?".
   // Nos casos de erro do Guia, a busca já começa sozinha para mostrar o erro.
   const [fase, setFase] = useState(erro ? "analisando" : "inicial");
@@ -418,6 +418,7 @@ function Detalhe({ erro, caso, movida, aoMover, aoTentarDeNovo, aoVoltar, aoReco
         <div className="c6-recibo__topo">
           <span className="c6-recibo__icone"><Icone nome={achou && !baixa ? caso.icone : "carrinho"} tamanho={24} /></span>
           <h2 className="c6-recibo__nome">{estabelecimento}</h2>
+          {achou && !baixa && <p className="c6-recibo__cru">Na fatura: {cru}</p>}
           <p className="c6-recibo__valor">R$ {caso.valor}</p>
           <p className="c6-recibo__data">{caso.data}</p>
           <span className="c6-recibo__tag">Compra</span>
@@ -504,10 +505,9 @@ function Detalhe({ erro, caso, movida, aoMover, aoTentarDeNovo, aoVoltar, aoReco
           )}
         </AnimatePresence>
 
-        <dl className="c6-campos">
+        {!(achou && !baixa) && <dl className="c6-campos">
           <div>
             <span><dt>Estabelecimento</dt><dd>{estabelecimento}</dd></span>
-            <button type="button" className="c6-pilula" onClick={aoBloqueado}>Alterar</button>
           </div>
           <div>
             <span><dt>Nome original</dt><dd className="c6-campos__cru">{cru}</dd></span>
@@ -521,7 +521,7 @@ function Detalhe({ erro, caso, movida, aoMover, aoTentarDeNovo, aoVoltar, aoReco
               ? <button type="button" className="c6-pilula c6-pilula--amarela" onClick={aoMover}>Mover</button>
               : <button type="button" className="c6-pilula" onClick={aoBloqueado}>Alterar</button>}
           </div>
-        </dl>
+        </dl>}
 
         {achou && (
           <details className="b1-tecnico c6-tecnico">
@@ -535,9 +535,10 @@ function Detalhe({ erro, caso, movida, aoMover, aoTentarDeNovo, aoVoltar, aoReco
           </details>
         )}
 
-        {/* Os botões de decisão só aparecem depois da busca (antes disso, o recibo fica limpo) */}
+        {/* Os botões só aparecem depois da busca e ficam no fim da página (não fixos).
+            Para sair sem contestar, a pessoa usa o X do topo. */}
         {pronto && (
-          <div className="ui-acoes-fixas c6-acoes">
+          <div className="c6-acoes-fim">
             {falhou ? (
               <>
                 <Toque className="ui-botao ui-botao--principal" onClick={() => { setFase("analisando"); aoTentarDeNovo(); }}>Tentar de novo</Toque>
@@ -545,7 +546,6 @@ function Detalhe({ erro, caso, movida, aoMover, aoTentarDeNovo, aoVoltar, aoReco
               </>
             ) : (
               <>
-                <Toque className="ui-botao ui-botao--principal" onClick={aoReconhecer}>Reconheço esta compra</Toque>
                 <Toque className="ui-botao ui-botao--contorno" onClick={aoContestar}>Não reconheço</Toque>
               </>
             )}
