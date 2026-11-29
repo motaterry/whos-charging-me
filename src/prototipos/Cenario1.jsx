@@ -418,6 +418,7 @@ function Detalhe({ erro, caso, movida, aoMover, aoTentarDeNovo, aoVoltar, aoCont
         <div className="c6-recibo__topo">
           <span className="c6-recibo__icone"><Icone nome={achou && !baixa ? caso.icone : "carrinho"} tamanho={24} /></span>
           <h2 className="c6-recibo__nome">{estabelecimento}</h2>
+          {achou && !baixa && <p className="c6-recibo__cru">Na fatura: {cru}</p>}
           <p className="c6-recibo__valor">R$ {caso.valor}</p>
           <p className="c6-recibo__data">{caso.data}</p>
           <span className="c6-recibo__tag">Compra</span>
