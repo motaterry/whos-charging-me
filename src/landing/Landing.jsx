@@ -6,7 +6,7 @@ import logo from "./logo.svg";
 import "./landing.css";
 
 const FONTE_FEBRABAN = "https://cmsarquivos.autorregulacaobancaria.com.br/Arquivos/documentos/PDF/Febraban%20-%20RAO%202025-2026_Vers%C3%A3oEnvio19_03.pdf";
-const FONTE_BCB = "https://www.infomoney.com.br/minhas-financas/brasil-ja-tem-mais-de-um-cartao-de-credito-por-pessoa-e-setor-caminha-para-saturacao/";
+const FONTE_BCB = "https://dadosabertos.bcb.gov.br/dataset/25149-cartoes-de-credito-ativos";
 const FONTE_MASTERCARD = "https://www.mastercard.com/news/latin-america/pt-br/noticias/comunicados-de-imprensa/pr-pt/2021/setembro/consumidores-esperam-maior-transparencia-nas-transacoes-bancarias-digitais-e-mais-detalhes-sobre-suas-compras-revela-pesquisa-da-mastercard/";
 const REPO = "https://github.com/motaterry/whos-charging-me";
 
@@ -170,9 +170,9 @@ export default function Landing() {
                 <a href={FONTE_MASTERCARD} target="_blank" rel="noreferrer">Fonte: Mastercard e Kantar, 2021</a>
               </li>
               <li data-aparecer>
-                <strong>243 mi</strong>
+                <strong>253,8 mi</strong>
                 <span>cartões de crédito ativos no Brasil.</span>
-                <a href={FONTE_BCB} target="_blank" rel="noreferrer">Fonte: Banco Central, 1º semestre de 2025</a>
+                <a href={FONTE_BCB} target="_blank" rel="noreferrer">Fonte: Banco Central, 2º semestre de 2025</a>
               </li>
             </ul>
           </div>
