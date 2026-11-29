@@ -3,7 +3,7 @@
 // Recebe: { nomeFatura, loja, banco, tipo: "golpe" | "problema", motivo, valor, data }
 // Devolve: { passos: [texto], onde: texto, fontes: [links], texto_pronto: texto }
 
-import { perguntarIA, extrairJson } from "../lib/ia.js";
+import { pedirJsonEmCascata } from "../lib/ia.js";
 
 const TIPOS = {
   golpe: "A pessoa NÃO fez essa compra (possível golpe ou cartão clonado).",
@@ -49,9 +49,10 @@ export default async function handler(req, res) {
   }
 
   try {
-    const { texto, citacoes } = await perguntarIA(instrucoes(d));
-    const json = extrairJson(texto);
-    if (!json) throw new Error("A IA respondeu num formato inesperado.");
+    // Cascata: DeepSeek primeiro. Se ela falhar ou não trouxer passos, pergunta ao Claude.
+    const { json, citacoes } = await pedirJsonEmCascata(instrucoes(d), {
+      bastou: (j) => Array.isArray(j.passos) && j.passos.length > 0,
+    });
     res.status(200).json({
       onde: json.onde ?? "",
       passos: Array.isArray(json.passos) ? json.passos.slice(0, 5) : [],

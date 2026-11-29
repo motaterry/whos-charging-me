@@ -3,14 +3,15 @@
 //
 // Passos:
 // 1. Limpa o nome (tira o prefixo da maquininha).
-// 2. Pede para a IA (DeepSeek, com busca na web) achar a loja e o CNPJ.
+// 2. Pede para a IA achar a loja e o CNPJ, em cascata: primeiro a DeepSeek (rápida e barata).
+//    Se a Receita não confirmar o CNPJ, ou se a certeza for baixa, pergunta ao Claude.
 // 3. Confere o CNPJ em dados públicos da Receita (BrasilAPI; se falhar, CNPJ.ws; depois CNPJá).
 // 4. Devolve a loja, a fonte e o grau de certeza.
 // Se a loja for de uma pessoa só (MEI ou empresário individual), mostra só o primeiro nome
 // do dono e esconde o sobrenome, o CPF e a rua (ver lib/privacidade.js).
 
 import { limparNome } from "../lib/limpar-nome.js";
-import { perguntarIA, extrairJson } from "../lib/ia.js";
+import { pedirJsonEmCascata, normalizarCerteza } from "../lib/ia.js";
 import { conferirCnpj } from "../lib/receita.js";
 import { receitaPublica, lojaPublica, fontesPublicas, limparTexto, nomeDoDono, eDePessoa } from "../lib/privacidade.js";
 
@@ -53,13 +54,23 @@ Responda SOMENTE com um JSON neste formato:
 }
 
 
-async function perguntarLoja(limpo, cidade, local) {
-  const { texto, citacoes } = await perguntarIA(instrucoes(limpo, cidade, local));
-  const json = extrairJson(texto);
-  if (!json) throw new Error("A IA respondeu num formato inesperado.");
+// Pede a loja à IA em cascata e já confere o CNPJ na Receita.
+// A resposta da DeepSeek só basta se a Receita confirmar o CNPJ e a certeza não for baixa.
+async function acharLoja(limpo, cidade, local) {
+  const conferidos = new Map();
+  const conferir = async (cnpj) => {
+    const chave = String(cnpj ?? "");
+    if (!conferidos.has(chave)) conferidos.set(chave, await conferirCnpj(cnpj));
+    return conferidos.get(chave);
+  };
+  const r = await pedirJsonEmCascata(instrucoes(limpo, cidade, local), {
+    bastou: async (j) => normalizarCerteza(j.certeza) !== "baixa" && Boolean(await conferir(j.cnpj)),
+  });
+  const ia = r.json;
+  ia.certeza = normalizarCerteza(ia.certeza);
   // Junta os links que a IA citou no texto com os que a busca usou.
-  json.fontes = [...new Set([...(Array.isArray(json.fontes) ? json.fontes : []), ...citacoes])];
-  return json;
+  ia.fontes = [...new Set([...(Array.isArray(ia.fontes) ? ia.fontes : []), ...r.citacoes])];
+  return { ia, receita: await conferir(ia.cnpj), qualIa: r.ia, tentativas: r.tentativas };
 }
 
 // Acha a latitude e longitude de um endereço no OpenStreetMap (grátis).
@@ -107,8 +118,7 @@ export default async function handler(req, res) {
   const limpo = limparNome(nome);
 
   try {
-    const ia = await perguntarLoja(limpo, cidade, local);
-    const receita = await conferirCnpj(ia.cnpj);
+    const { ia, receita, qualIa, tentativas } = await acharLoja(limpo, cidade, local);
 
     // Se a Receita confirmou o CNPJ, a certeza pode subir um nível.
     let certeza = ia.certeza;
@@ -173,6 +183,8 @@ export default async function handler(req, res) {
       local, // o local que o banco mandou (ou null)
       distancia, // metros entre o local da compra e o endereço da Receita (ou null)
       distancia_aproximada: distanciaAproximada, // true no MEI ou individual: medida até o centro do bairro
+      ia: qualIa, // "deepseek" ou "claude": qual IA deu a resposta final
+      tentativas, // ordem da cascata, por exemplo ["deepseek", "claude"]
     });
   } catch (e) {
     res.status(502).json({ erro: e.message, entrada: limpo });

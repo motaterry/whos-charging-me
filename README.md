@@ -11,7 +11,7 @@ Projeto do hackathon HackBrasil 2026.
 ## Como funciona
 
 1. **Limpar o nome.** Tiramos o prefixo da maquininha (ex.: `MP*` = Mercado Pago).
-2. **Achar a loja.** A IA (DeepSeek, com a busca na web da própria DeepSeek) procura na internet o nome + a cidade e tenta achar o CNPJ.
+2. **Achar a loja.** A IA procura na internet o nome + a cidade e tenta achar o CNPJ, em cascata: primeiro a DeepSeek, rápida e barata. Se a Receita não confirmar o CNPJ, ou se a certeza for baixa, o Claude (pelo OpenRouter) tenta de novo.
 3. **Conferir na Receita.** Confirmamos o CNPJ na [BrasilAPI](https://brasilapi.com.br), que usa dados públicos da Receita Federal.
 4. **Mostrar o resultado.** Loja, endereço, fonte e grau de certeza.
 
@@ -44,8 +44,8 @@ Resposta: loja, categoria, certeza, explicação, fontes e dados da Receita.
 
 ## Como rodar
 
-1. Copie `.env.example` para `.env` e coloque a chave da DeepSeek. O `.env` nunca vai para o GitHub.
-2. Na Vercel, coloque a mesma chave em Settings > Environment Variables, com o nome `DEEPSEEK_API_KEY`.
+1. Copie `.env.example` para `.env` e coloque as chaves da DeepSeek e do OpenRouter. O `.env` nunca vai para o GitHub.
+2. Na Vercel, coloque as mesmas chaves em Settings > Environment Variables, com os nomes `DEEPSEEK_API_KEY` e `OPENROUTER_API_KEY`.
 3. No computador: `npm install` e depois `npm run dev`.
 4. Testes: `npm test`
 
