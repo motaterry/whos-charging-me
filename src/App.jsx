@@ -50,6 +50,7 @@ export default function App() {
 
   return (
     <main className="pagina">
+      <a className="botao botao--link" href="#/">← Voltar ao início</a>
       <header className={tela === "busca" ? "cabecalho cabecalho--com-ilustracao" : "cabecalho"}>
         <div>
           <h1>Merchant Match API</h1>

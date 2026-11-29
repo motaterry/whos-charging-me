@@ -2,7 +2,7 @@
 export default function Inicio() {
   return (
     <main className="pagina">
-      <a className="botao botao--link" href="#/">← Voltar ao site</a>
+      <a className="botao botao--link" href="#/">← Voltar ao início</a>
       <h1>Protótipos</h1>
       <p className="subtitulo">Como a Merchant Match API chega às pessoas: dentro do app do banco ou dentro de um app de finanças. São telas clicáveis, com dados de exemplo. Conceito, sem vínculo com o banco.</p>
       <ul className="proto-escolha">
@@ -21,7 +21,7 @@ export default function Inicio() {
           </a>
         </li>
       </ul>
-      <p className="ajuda-texto">O site principal (digitar o nome ou simular banco) continua funcionando com dados reais.</p>
+      <p className="ajuda-texto">A <a href="#/demo">demo</a> (digitar o nome ou simular banco) funciona com dados reais.</p>
     </main>
   );
 }

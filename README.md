@@ -77,3 +77,9 @@ O código usa a licença [PolyForm Noncommercial 1.0.0](LICENSE).
 ## Time
 
 Tercio Rodrigues Mota e Aline Costa.
+
+## Páginas do site
+
+- `/` página inicial para bancos (landing page).
+- `/#/demo` a ferramenta funcionando: digitar o nome da fatura ou simular o banco.
+- `/#/prototipos` os protótipos clicáveis (dentro do app do banco e dentro de um app de finanças).
