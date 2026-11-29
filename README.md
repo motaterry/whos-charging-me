@@ -30,6 +30,27 @@ O site é feito em **React** (uma biblioteca para montar telas com peças reutil
 | `api/identificar.js` | O servidor: recebe o nome e devolve a loja |
 | `api/contestar.js` | O servidor: monta o passo a passo do banco e o texto pronto |
 | `lib/limpar-nome.js` | Tira o prefixo da maquininha |
+| `lib/ia.js` | A IA em cascata: DeepSeek primeiro, Claude se precisar |
+| `lib/receita.js` | Confere o CNPJ em 3 fontes da Receita, uma de reserva da outra |
+
+## Testes e custo
+
+Testamos 10 nomes reais de faturas, de compras em Uberlândia. A resposta certa veio do Pix no extrato, que mostra o nome oficial e o CNPJ da mesma loja.
+
+| | Só Claude (26/11) | Só DeepSeek (29/11) | Cascata (29/11) |
+|---|---|---|---|
+| Acerto do CNPJ | 8 de 10 | 5 de 10 | **8 de 10** |
+| Tempo médio | 13 s | 3,7 s | **6,5 s** |
+| Custo por consulta (estimativa) | cerca de US$ 0,11 | menos de US$ 0,01 | **cerca de US$ 0,05** |
+
+Na cascata, a DeepSeek resolveu 6 casos sozinha. O Claude entrou em 4 e acertou 3.
+
+**Custo total da solução (estimativa):**
+
+- Variável: cerca de US$ 0,05 por consulta (IA + busca na web).
+- Fixo: hospedagem na Vercel, plano Pro, US$ 20 por mês.
+- Grátis: dados da Receita (BrasilAPI, CNPJ.ws e CNPJá) e mapa (OpenStreetMap).
+- 1.000 consultas por mês: cerca de US$ 70.
 
 ## API para bancos
 
