@@ -121,11 +121,11 @@ export default function Landing() {
           <div className="lp-hero__texto" data-aparecer>
             <p className="lp-etiqueta">API para bancos e emissores de cartão</p>
             <h1 className="lp-hero__titulo">
-              Mostre ao cliente <mark>quem cobrou</mark>, antes que ele ligue.
+              A compra era dele. Ele só <mark>não lembra</mark>.
             </h1>
             <p className="lp-hero__sub">
-              O cliente vê um nome estranho na fatura e liga para o banco. A Merchant Match recebe esse nome e o local da compra.
-              Devolve a loja real, conferida na Receita Federal, com fontes e grau de certeza. Tudo dentro do seu app, com a sua marca.
+              Muitas vezes, o nome estranho na fatura é de uma compra que o próprio cliente fez. A Merchant Match mostra a loja real,
+              conferida na Receita Federal, com fontes e grau de certeza. O cliente lembra no app, sem ligar e sem contestar. Tudo com a sua marca.
             </p>
             <div className="lp-hero__acoes">
               <a className="lp-botao" href="#/demo">Ver a demo <Seta /></a>
@@ -152,7 +152,7 @@ export default function Landing() {
         {/* 3. Números com fonte */}
         <section className="lp-numeros" aria-labelledby="numeros-titulo">
           <div className="lp-dentro">
-            <h2 id="numeros-titulo" className="lp-numeros__titulo" data-aparecer>O nome na fatura vira ligação. E ligação custa.</h2>
+            <h2 id="numeros-titulo" className="lp-numeros__titulo" data-aparecer>Quem não lembra a compra, liga. E ligação custa.</h2>
             <ul className="lp-numeros__lista">
               <li data-aparecer>
                 <strong>97 mi</strong>
@@ -186,9 +186,9 @@ export default function Landing() {
           <div className="lp-ganho" data-aparecer>
             <div className="lp-ganho__texto">
               <span className="lp-ganho__num">01</span>
-              <h3>O cliente resolve no app, sem ligar</h3>
+              <h3>O cliente lembra o que comprou, sem ligar</h3>
               <p>
-                Um destaque na tela inicial ou no recibo da compra: "Não reconhece uma compra?". O cliente toca, vê a loja e entende a cobrança.
+                Um destaque na tela inicial ou no recibo da compra: "Não reconhece uma compra?". O cliente toca, vê a loja e lembra da compra.
                 O call center fica livre para vender e para os casos que precisam de gente.
               </p>
             </div>
@@ -200,10 +200,10 @@ export default function Landing() {
           <div className="lp-ganho lp-ganho--inverso" data-aparecer>
             <div className="lp-ganho__texto">
               <span className="lp-ganho__num">02</span>
-              <h3>Contestação só quando é fraude de verdade</h3>
+              <h3>Contestação vira exceção</h3>
               <p>
-                Muita contestação é uma compra que o cliente fez, mas não reconheceu pelo nome. Com a loja na tela, ele lembra.
-                Quando a compra não é dele, a contestação já chega ao banco com as provas: loja, CNPJ, cidade e certeza.
+                Com a loja na tela, o cliente lembra da compra e não abre contestação.
+                Quando a compra não é mesmo dele, a contestação já chega ao banco com as provas: loja, CNPJ, cidade e certeza.
               </p>
             </div>
             <div className="lp-ganho__visual">
@@ -331,7 +331,7 @@ export default function Landing() {
         {/* 9. Chamada final */}
         <section className="lp-final" aria-labelledby="final-titulo">
           <div className="lp-dentro"><div className="lp-final__caixa" data-aparecer>
-            <h2 id="final-titulo">Teste com um nome de fatura de verdade.</h2>
+            <h2 id="final-titulo">Descubra qual compra é essa.</h2>
             <p>Digite o nome que aparece na fatura e a cidade. Em segundos, você vê a loja, a certeza e as fontes.</p>
             <a className="lp-botao lp-botao--escuro" href="#/demo">Ver a demo <Seta /></a>
           </div></div>
