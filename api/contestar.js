@@ -3,6 +3,8 @@
 // Recebe: { nomeFatura, loja, banco, tipo: "golpe" | "problema", motivo, valor, data }
 // Devolve: { passos: [texto], onde: texto, fontes: [links], texto_pronto: texto }
 
+import { pedirJsonEmCascata } from "../lib/ia.js";
+
 const TIPOS = {
   golpe: "A pessoa NÃO fez essa compra (possível golpe ou cartão clonado).",
   problema: "A pessoa fez a compra, mas teve um problema com ela.",
@@ -33,16 +35,6 @@ Responda SOMENTE com um JSON neste formato:
 Frases curtas e simples, sem jargão. No máximo 5 passos.`;
 }
 
-function extrairJson(texto) {
-  const inicio = texto.indexOf("{");
-  const fim = texto.lastIndexOf("}");
-  if (inicio === -1 || fim === -1) return null;
-  try {
-    return JSON.parse(texto.slice(inicio, fim + 1));
-  } catch {
-    return null;
-  }
-}
 
 export default async function handler(req, res) {
   if (req.method !== "POST") {
@@ -56,34 +48,15 @@ export default async function handler(req, res) {
     return;
   }
 
-  const chave = process.env.OPENROUTER_API_KEY;
-  if (!chave) {
-    res.status(500).json({ erro: "Falta a chave OPENROUTER_API_KEY no servidor." });
-    return;
-  }
-  const modelo = process.env.OPENROUTER_MODEL || "anthropic/claude-opus-5.5";
-
   try {
-    const resp = await fetch("https://openrouter.ai/api/v1/chat/completions", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${chave}`,
-        "Content-Type": "application/json",
-        "X-Title": "whos-charging-me",
-      },
-      body: JSON.stringify({
-        model: `${modelo}:online`,
-        messages: [{ role: "user", content: instrucoes(d) }],
-      }),
+    // Cascata: DeepSeek primeiro. Se ela falhar ou não trouxer passos, pergunta ao Claude.
+    const { json, citacoes } = await pedirJsonEmCascata(instrucoes(d), {
+      bastou: (j) => Array.isArray(j.passos) && j.passos.length > 0,
     });
-    if (!resp.ok) throw new Error(`A IA não respondeu (código ${resp.status}).`);
-    const dados = await resp.json();
-    const json = extrairJson(dados?.choices?.[0]?.message?.content ?? "");
-    if (!json) throw new Error("A IA respondeu num formato inesperado.");
     res.status(200).json({
       onde: json.onde ?? "",
       passos: Array.isArray(json.passos) ? json.passos.slice(0, 5) : [],
-      fontes: Array.isArray(json.fontes) ? json.fontes : [],
+      fontes: [...new Set([...(Array.isArray(json.fontes) ? json.fontes : []), ...citacoes])],
       texto_pronto: json.texto_pronto ?? "",
     });
   } catch (e) {
