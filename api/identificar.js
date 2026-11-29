@@ -3,13 +3,14 @@
 //
 // Passos:
 // 1. Limpa o nome (tira o prefixo da maquininha).
-// 2. Pede para a IA (pelo OpenRouter, com busca na web) achar a loja e o CNPJ.
+// 2. Pede para a IA (DeepSeek, com busca na web) achar a loja e o CNPJ.
 // 3. Confere o CNPJ em dados públicos da Receita (BrasilAPI; se falhar, CNPJ.ws; depois CNPJá).
 // 4. Devolve a loja, a fonte e o grau de certeza.
 // Se a loja for de uma pessoa só (MEI ou empresário individual), mostra só o primeiro nome
 // do dono e esconde o sobrenome, o CPF e a rua (ver lib/privacidade.js).
 
 import { limparNome } from "../lib/limpar-nome.js";
+import { perguntarIA, extrairJson } from "../lib/ia.js";
 import { conferirCnpj } from "../lib/receita.js";
 import { receitaPublica, lojaPublica, fontesPublicas, limparTexto, nomeDoDono, eDePessoa } from "../lib/privacidade.js";
 
@@ -51,43 +52,13 @@ Responda SOMENTE com um JSON neste formato:
 }`;
 }
 
-function extrairJson(texto) {
-  const inicio = texto.indexOf("{");
-  const fim = texto.lastIndexOf("}");
-  if (inicio === -1 || fim === -1) return null;
-  try {
-    return JSON.parse(texto.slice(inicio, fim + 1));
-  } catch {
-    return null;
-  }
-}
 
-async function perguntarIA(limpo, cidade, local) {
-  const chave = process.env.OPENROUTER_API_KEY;
-  if (!chave) throw new Error("Falta a chave OPENROUTER_API_KEY no servidor.");
-  const modelo = process.env.OPENROUTER_MODEL || "anthropic/claude-opus-5.5";
-
-  const resp = await fetch("https://openrouter.ai/api/v1/chat/completions", {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${chave}`,
-      "Content-Type": "application/json",
-      "X-Title": "whos-charging-me",
-    },
-    body: JSON.stringify({
-      // ":online" liga a busca na web do OpenRouter.
-      model: `${modelo}:online`,
-      messages: [{ role: "user", content: instrucoes(limpo, cidade, local) }],
-    }),
-  });
-
-  if (!resp.ok) {
-    throw new Error(`A IA não respondeu (código ${resp.status}).`);
-  }
-  const dados = await resp.json();
-  const texto = dados?.choices?.[0]?.message?.content ?? "";
+async function perguntarLoja(limpo, cidade, local) {
+  const { texto, citacoes } = await perguntarIA(instrucoes(limpo, cidade, local));
   const json = extrairJson(texto);
   if (!json) throw new Error("A IA respondeu num formato inesperado.");
+  // Junta os links que a IA citou no texto com os que a busca usou.
+  json.fontes = [...new Set([...(Array.isArray(json.fontes) ? json.fontes : []), ...citacoes])];
   return json;
 }
 
@@ -136,7 +107,7 @@ export default async function handler(req, res) {
   const limpo = limparNome(nome);
 
   try {
-    const ia = await perguntarIA(limpo, cidade, local);
+    const ia = await perguntarLoja(limpo, cidade, local);
     const receita = await conferirCnpj(ia.cnpj);
 
     // Se a Receita confirmou o CNPJ, a certeza pode subir um nível.
