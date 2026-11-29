@@ -529,7 +529,7 @@ function Detalhe({ erro, caso, movida, aoMover, aoTentarDeNovo, aoVoltar, aoCont
             <div className="b1-tecnico__corpo">
               <p>O banco manda <code>POST /api/identificar</code></p>
               <pre>{JSON.stringify({ ...API_PEDIDO, nome_fatura: caso.cru, valor: Number(caso.valor.replace(",", ".")) }, null, 2)}</pre>
-              <p>A nossa API devolve (resumo), em cerca de 13 s</p>
+              <p>A nossa API devolve (resumo), em cerca de 3 a 12 s</p>
               <pre>{JSON.stringify(respostaDaApi(caso, baixa), null, 2)}</pre>
             </div>
           </details>

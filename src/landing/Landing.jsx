@@ -25,11 +25,11 @@ const PERGUNTAS = [
   },
   {
     p: "Quanto tempo leva uma consulta?",
-    r: "Nos nossos testes, 13 segundos em média. A consulta só roda quando o cliente toca em \"Quem cobrou?\".",
+    r: "Nos nossos testes, 6,5 segundos em média. Os casos fáceis saem em cerca de 3 segundos. A consulta só roda quando o cliente toca em \"Quem cobrou?\".",
   },
   {
     p: "Quanto custa?",
-    r: "Hoje, cada consulta custa para nós cerca de US$ 0,11 (IA e busca). O preço por consulta para o banco ainda vamos definir com cada parceiro.",
+    r: "Hoje, cada consulta custa para nós cerca de US$ 0,05. Uma IA rápida e barata responde primeiro, e uma IA mais forte só entra quando a Receita não confirma. O preço por consulta para o banco ainda vamos definir com cada parceiro.",
   },
   {
     p: "Quais maquininhas a API entende?",
@@ -283,8 +283,8 @@ export default function Landing() {
             </div>
             <ul className="lp-prova__lista">
               <li data-aparecer><strong>8 de 10</strong><span>lojas certas</span></li>
-              <li data-aparecer><strong>13 s</strong><span>em média por consulta</span></li>
-              <li data-aparecer><strong>US$ 0,11</strong><span>de custo por consulta</span></li>
+              <li data-aparecer><strong>6,5 s</strong><span>em média por consulta</span></li>
+              <li data-aparecer><strong>US$ 0,05</strong><span>de custo por consulta</span></li>
             </ul>
           </div>
         </section>
