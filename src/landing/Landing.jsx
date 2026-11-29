@@ -1,0 +1,355 @@
+// Página inicial do site (endereço "/"). Público: gerentes de produto e de atendimento de bancos.
+// Mostra o problema, a solução, como funciona e leva para a demo (/#/demo).
+// Números: só os que têm fonte (ver hackbrasil/numeros-contestacao.md e mercado-numeros.md).
+import { useEffect, useRef, useState } from "react";
+import logo from "./logo.svg";
+import "./landing.css";
+
+const FONTE_FEBRABAN = "https://cmsarquivos.autorregulacaobancaria.com.br/Arquivos/documentos/PDF/Febraban%20-%20RAO%202025-2026_Vers%C3%A3oEnvio19_03.pdf";
+const FONTE_BCB = "https://www.infomoney.com.br/minhas-financas/brasil-ja-tem-mais-de-um-cartao-de-credito-por-pessoa-e-setor-caminha-para-saturacao/";
+const FONTE_MASTERCARD = "https://www.mastercard.com/news/latin-america/pt-br/noticias/comunicados-de-imprensa/pr-pt/2021/setembro/consumidores-esperam-maior-transparencia-nas-transacoes-bancarias-digitais-e-mais-detalhes-sobre-suas-compras-revela-pesquisa-da-mastercard/";
+const REPO = "https://github.com/motaterry/whos-charging-me";
+
+const PERGUNTAS = [
+  {
+    p: "A IA pode errar?",
+    r: "Pode. Por isso a IA só sugere. A Receita Federal confere o CNPJ, e a gente compara a cidade da loja com o local da compra. Toda resposta vem com o grau de certeza e as fontes. Quando a certeza é baixa, a tela diz isso ao cliente.",
+  },
+  {
+    p: "O que o banco precisa mandar?",
+    r: "Só o nome que aparece na fatura (por exemplo MP*PADARIABOMDIA) e o local da compra, quando o banco tiver. Nenhum dado pessoal do cliente.",
+  },
+  {
+    p: "A Merchant Match aparece para o cliente?",
+    r: "Não. A API roda por trás. O banco mostra a resposta dentro do próprio app, com a marca e o visual dele.",
+  },
+  {
+    p: "Quanto tempo leva uma consulta?",
+    r: "Nos nossos testes, 13 segundos em média. A consulta só roda quando o cliente toca em \"Quem cobrou?\".",
+  },
+  {
+    p: "Quanto custa?",
+    r: "Hoje, cada consulta custa para nós cerca de US$ 0,11 (IA e busca). O preço por consulta para o banco ainda vamos definir com cada parceiro.",
+  },
+  {
+    p: "Quais maquininhas a API entende?",
+    r: "Ela reconhece os prefixos mais comuns na fatura, como MP* (Mercado Pago), PAG* (PagBank), SUMUP*, TON*, IFD* (iFood), PAYPAL* e JIM.COM* (InfinitePay), e tira o prefixo antes de buscar.",
+  },
+];
+
+// Faz as seções aparecerem com um leve movimento quando entram na tela.
+function useAparecer() {
+  useEffect(() => {
+    const itens = document.querySelectorAll(".lp [data-aparecer]");
+    if (!("IntersectionObserver" in window)) {
+      itens.forEach((el) => el.classList.add("visivel"));
+      return;
+    }
+    const obs = new IntersectionObserver(
+      (entradas) => entradas.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add("visivel"); obs.unobserve(e.target); }
+      }),
+      { rootMargin: "0px 0px -10% 0px" }
+    );
+    itens.forEach((el) => obs.observe(el));
+    return () => obs.disconnect();
+  }, []);
+}
+
+function Seta() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M5 12h14M13 6l6 6-6 6" />
+    </svg>
+  );
+}
+
+function Celular({ src, alt }) {
+  return (
+    <div className="lp-celular">
+      <img src={src} alt={alt} width="591" height="1278" loading="lazy" />
+    </div>
+  );
+}
+
+export default function Landing() {
+  useAparecer();
+  const [menuAberto, setMenuAberto] = useState(false);
+  const menuRef = useRef(null);
+
+  // Fecha o menu do celular com Esc.
+  useEffect(() => {
+    if (!menuAberto) return;
+    const tecla = (e) => { if (e.key === "Escape") setMenuAberto(false); };
+    window.addEventListener("keydown", tecla);
+    return () => window.removeEventListener("keydown", tecla);
+  }, [menuAberto]);
+
+  const fechar = () => setMenuAberto(false);
+
+  return (
+    <div className="lp">
+      <a className="lp-pular" href="#conteudo" onClick={(e) => { e.preventDefault(); document.getElementById("conteudo")?.focus(); }}>
+        Pular para o conteúdo
+      </a>
+
+      {/* 1. Menu fixo */}
+      <header className="lp-nav">
+        <div className="lp-nav__dentro">
+          <a href="#/" className="lp-nav__logo" aria-label="Merchant Match, início">
+            <img src={logo} alt="Merchant Match" width="124" height="50" />
+          </a>
+          <button
+            type="button" className="lp-nav__abrir" aria-expanded={menuAberto} aria-controls="lp-menu"
+            onClick={() => setMenuAberto((v) => !v)}
+          >
+            {menuAberto ? "Fechar" : "Menu"}
+          </button>
+          <nav id="lp-menu" ref={menuRef} className={`lp-nav__links${menuAberto ? " aberto" : ""}`} aria-label="Seções da página">
+            <a href="#como-funciona" onClick={(e) => { e.preventDefault(); fechar(); document.getElementById("como-funciona")?.scrollIntoView(); }}>Como funciona</a>
+            <a href="#privacidade" onClick={(e) => { e.preventDefault(); fechar(); document.getElementById("privacidade")?.scrollIntoView(); }}>Privacidade</a>
+            <a href="#perguntas" onClick={(e) => { e.preventDefault(); fechar(); document.getElementById("perguntas")?.scrollIntoView(); }}>Perguntas</a>
+            <a href="#/prototipos/cenario-1" onClick={fechar}>Protótipo</a>
+            <a className="lp-botao lp-botao--p" href="#/demo">Ver a demo</a>
+          </nav>
+        </div>
+      </header>
+
+      <main id="conteudo" tabIndex={-1}>
+        {/* 2. Topo */}
+        <section className="lp-hero">
+          <div className="lp-hero__texto" data-aparecer>
+            <p className="lp-etiqueta">API para bancos e emissores de cartão</p>
+            <h1 className="lp-hero__titulo">
+              Mostre ao cliente <mark>quem cobrou</mark>, antes que ele ligue.
+            </h1>
+            <p className="lp-hero__sub">
+              O cliente vê um nome estranho na fatura e liga para o banco. A Merchant Match recebe esse nome e o local da compra.
+              Devolve a loja real, conferida na Receita Federal, com fontes e grau de certeza. Tudo dentro do seu app, com a sua marca.
+            </p>
+            <div className="lp-hero__acoes">
+              <a className="lp-botao" href="#/demo">Ver a demo <Seta /></a>
+              <a className="lp-link" href="#/prototipos/cenario-1">Ver dentro do app de um banco</a>
+            </div>
+          </div>
+
+          <div className="lp-hero__visual" aria-label="Exemplo: da fatura para a loja">
+            <div className="lp-hero__aneis" aria-hidden="true"><span /><span /><span /></div>
+            <Celular src="/landing/tela-quem-cobrou.webp" alt="Tela do protótipo: o recibo da compra MP*PADARIABOMDIA mostra a loja Padaria Bom Dia, com certeza alta, conferida na Receita." />
+            <div className="lp-ficha lp-ficha--fatura" aria-hidden="true">
+              <span className="lp-ficha__rotulo">Na fatura</span>
+              <code>MP*PADARIABOMDIA</code>
+            </div>
+            <div className="lp-ficha lp-ficha--loja" aria-hidden="true">
+              <span className="lp-ficha__rotulo">A loja</span>
+              <strong>Padaria Bom Dia</strong>
+              <span className="lp-ficha__ok">CNPJ ativo na Receita</span>
+            </div>
+          </div>
+          <p className="lp-legenda">Tela do nosso protótipo, imitando o app do C6. Conceito, sem vínculo com o banco.</p>
+        </section>
+
+        {/* 3. Números com fonte */}
+        <section className="lp-numeros" aria-labelledby="numeros-titulo">
+          <div className="lp-dentro">
+            <h2 id="numeros-titulo" className="lp-numeros__titulo" data-aparecer>O nome na fatura vira ligação. E ligação custa.</h2>
+            <ul className="lp-numeros__lista">
+              <li data-aparecer>
+                <strong>97 mi</strong>
+                <span>ligações para os bancos em 2025.</span>
+                <a href={FONTE_FEBRABAN} target="_blank" rel="noreferrer">Fonte: Febraban, Relatório de Ouvidorias 2025</a>
+              </li>
+              <li data-aparecer>
+                <strong>1 em 3</strong>
+                <span>dessas ligações era sobre cartão de crédito, o assunto número 1.</span>
+                <a href={FONTE_FEBRABAN} target="_blank" rel="noreferrer">Fonte: Febraban, Relatório de Ouvidorias 2025</a>
+              </li>
+              <li data-aparecer>
+                <strong>78%</strong>
+                <span>das pessoas ligam para o banco quando não reconhecem uma compra.</span>
+                <a href={FONTE_MASTERCARD} target="_blank" rel="noreferrer">Fonte: Mastercard e Kantar, 2021</a>
+              </li>
+              <li data-aparecer>
+                <strong>243 mi</strong>
+                <span>cartões de crédito ativos no Brasil.</span>
+                <a href={FONTE_BCB} target="_blank" rel="noreferrer">Fonte: Banco Central, 1º semestre de 2025</a>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        {/* 4. Ganhos para o banco */}
+        <section className="lp-ganhos lp-dentro" aria-labelledby="ganhos-titulo">
+          <p className="lp-etiqueta" data-aparecer>O que o banco ganha</p>
+          <h2 id="ganhos-titulo" className="lp-titulo" data-aparecer>Menos ligação. Menos contestação. Cliente mais tranquilo.</h2>
+
+          <div className="lp-ganho" data-aparecer>
+            <div className="lp-ganho__texto">
+              <span className="lp-ganho__num">01</span>
+              <h3>O cliente resolve no app, sem ligar</h3>
+              <p>
+                Um destaque na tela inicial ou no recibo da compra: "Não reconhece uma compra?". O cliente toca, vê a loja e entende a cobrança.
+                O call center fica livre para vender e para os casos que precisam de gente.
+              </p>
+            </div>
+            <div className="lp-ganho__visual lp-ganho__visual--celular">
+              <Celular src="/landing/tela-inicio-banco.webp" alt="Tela inicial do protótipo no estilo do app do C6, com o destaque: Não reconhece uma compra? Descubra quem cobrou antes de contestar." />
+            </div>
+          </div>
+
+          <div className="lp-ganho lp-ganho--inverso" data-aparecer>
+            <div className="lp-ganho__texto">
+              <span className="lp-ganho__num">02</span>
+              <h3>Contestação só quando é fraude de verdade</h3>
+              <p>
+                Muita contestação é uma compra que o cliente fez, mas não reconheceu pelo nome. Com a loja na tela, ele lembra.
+                Quando a compra não é dele, a contestação já chega ao banco com as provas: loja, CNPJ, cidade e certeza.
+              </p>
+            </div>
+            <div className="lp-ganho__visual">
+              <div className="lp-codigo" role="img" aria-label="Exemplo de resposta da API com loja, CNPJ conferido, cidade, categoria, certeza alta e fontes.">
+                <div className="lp-codigo__topo" aria-hidden="true"><span>POST /api/identificar</span><span>200 OK</span></div>
+                <pre aria-hidden="true">{`{
+  "fatura": "MP*PADARIABOMDIA",
+  "intermediario": "Mercado Pago",
+  "loja": "Padaria Bom Dia",
+  "categoria": "Padaria e confeitaria",
+  "receita": {
+    "cnpj": "00.000.000/0001-00",
+    "situacao": "ATIVA"
+  },
+  "cidade": "Uberlândia, MG",
+  "certeza": "alta",
+  "fontes": ["Receita Federal", "site da loja"]
+}`}</pre>
+                <p className="lp-codigo__nota">Dados de exemplo.</p>
+              </div>
+            </div>
+          </div>
+
+          <div className="lp-ganho" data-aparecer>
+            <div className="lp-ganho__texto">
+              <span className="lp-ganho__num">03</span>
+              <h3>A sua marca, não a nossa</h3>
+              <p>
+                A Merchant Match é uma API. Ela roda por trás, sem link externo e sem o nosso nome.
+                O banco desenha a tela no padrão do próprio app e escolhe onde ela aparece.
+              </p>
+            </div>
+            <div className="lp-ganho__visual">
+              <ul className="lp-camadas" aria-label="Quem faz o quê">
+                <li><span>Seu app</span><small>A tela, a marca e o cliente</small></li>
+                <li><span>Merchant Match API</span><small>Acha a loja e confere</small></li>
+                <li><span>Fontes públicas</span><small>Receita Federal e internet</small></li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        {/* 5. Como funciona */}
+        <section id="como-funciona" className="lp-passos" aria-labelledby="passos-titulo">
+          <div className="lp-dentro">
+            <p className="lp-etiqueta" data-aparecer>Como funciona</p>
+            <h2 id="passos-titulo" className="lp-titulo" data-aparecer>Uma chamada de API. Três passos.</h2>
+            <ol className="lp-passos__lista">
+              <li data-aparecer>
+                <span className="lp-passos__num">1</span>
+                <h3>O banco manda o nome e o local</h3>
+                <p>O nome que está na fatura e a cidade da compra. Nada sobre o cliente.</p>
+              </li>
+              <li data-aparecer>
+                <span className="lp-passos__num">2</span>
+                <h3>A IA procura a loja</h3>
+                <p>Tira o prefixo da maquininha e busca a loja na internet.</p>
+              </li>
+              <li data-aparecer>
+                <span className="lp-passos__num">3</span>
+                <h3>A Receita confere</h3>
+                <p>Checamos o CNPJ e a cidade. A resposta volta com loja, certeza e fontes.</p>
+              </li>
+            </ol>
+          </div>
+        </section>
+
+        {/* 6. Prova: nossos testes */}
+        <section className="lp-prova" aria-labelledby="prova-titulo">
+          <div className="lp-dentro lp-prova__dentro">
+            <div data-aparecer>
+              <p className="lp-etiqueta lp-etiqueta--escura">Nossos testes</p>
+              <h2 id="prova-titulo" className="lp-titulo">Testamos com compras reais.</h2>
+              <p className="lp-prova__texto">
+                10 compras de nome estranho feitas em Uberlândia (MG). Conferimos a resposta com o comprovante do Pix de cada compra.
+                Teste pequeno, feito pelo time em novembro de 2026.
+              </p>
+            </div>
+            <ul className="lp-prova__lista">
+              <li data-aparecer><strong>8 de 10</strong><span>lojas certas</span></li>
+              <li data-aparecer><strong>13 s</strong><span>em média por consulta</span></li>
+              <li data-aparecer><strong>US$ 0,11</strong><span>de custo por consulta</span></li>
+            </ul>
+          </div>
+        </section>
+
+        {/* 7. Privacidade */}
+        <section id="privacidade" className="lp-privacidade lp-dentro" aria-labelledby="privacidade-titulo">
+          <div className="lp-privacidade__titulo" data-aparecer>
+            <p className="lp-etiqueta">Privacidade (LGPD)</p>
+            <h2 id="privacidade-titulo" className="lp-titulo">Mostramos a loja. Protegemos as pessoas.</h2>
+          </div>
+          <ul className="lp-privacidade__lista">
+            <li data-aparecer>
+              <h3>Nada do cliente</h3>
+              <p>A API recebe só o nome da fatura e o local. Não recebe nome, CPF ou conta do cliente.</p>
+            </li>
+            <li data-aparecer>
+              <h3>Dono de MEI protegido</h3>
+              <p>Quando a loja é de uma pessoa só (MEI), mostramos os 2 primeiros nomes do dono, o bairro e a cidade. Sem sobrenome, CPF, telefone ou rua.</p>
+            </li>
+            <li data-aparecer>
+              <h3>Só dados públicos</h3>
+              <p>Usamos a base pública da Receita Federal e a internet. Toda resposta mostra o link da fonte.</p>
+            </li>
+            <li data-aparecer>
+              <h3>Nada fica guardado</h3>
+              <p>A consulta não grava os dados da compra.</p>
+            </li>
+          </ul>
+        </section>
+
+        {/* 8. Perguntas */}
+        <section id="perguntas" className="lp-perguntas lp-dentro" aria-labelledby="perguntas-titulo">
+          <h2 id="perguntas-titulo" className="lp-titulo" data-aparecer>Perguntas frequentes</h2>
+          <div className="lp-perguntas__lista" data-aparecer>
+            {PERGUNTAS.map((q) => (
+              <details key={q.p} className="lp-pergunta">
+                <summary>{q.p}<span className="lp-pergunta__icone" aria-hidden="true" /></summary>
+                <p>{q.r}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+
+        {/* 9. Chamada final */}
+        <section className="lp-final" aria-labelledby="final-titulo">
+          <div className="lp-dentro"><div className="lp-final__caixa" data-aparecer>
+            <h2 id="final-titulo">Teste com um nome de fatura de verdade.</h2>
+            <p>Digite o nome que aparece na fatura e a cidade. Em segundos, você vê a loja, a certeza e as fontes.</p>
+            <a className="lp-botao lp-botao--escuro" href="#/demo">Ver a demo <Seta /></a>
+          </div></div>
+        </section>
+      </main>
+
+      <footer className="lp-rodape">
+        <div className="lp-dentro lp-rodape__dentro">
+          <img src={logo} alt="Merchant Match" width="100" height="40" />
+          <p>Projeto do HackBrasil 2026, por Tercio Rodrigues Mota e Aline Costa.</p>
+          <nav aria-label="Links do rodapé">
+            <a href="#/demo">Demo</a>
+            <a href="#/prototipos">Protótipos</a>
+            <a href={REPO} target="_blank" rel="noreferrer">Código no GitHub</a>
+          </nav>
+        </div>
+      </footer>
+    </div>
+  );
+}
