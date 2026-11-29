@@ -213,13 +213,7 @@
 .lp-codigo pre { margin: 0; padding: var(--lp-e3); font: 13px/1.6 ui-monospace, "SF Mono", Menlo, monospace; overflow-x: auto; }
 .lp-codigo__nota { padding: 0 var(--lp-e3) var(--lp-e3); font-size: 12px; color: #a9a59b; }
 
-.lp-camadas { list-style: none; margin: 0; padding: 0; width: 100%; max-width: 420px; display: grid; gap: var(--lp-e2); }
-.lp-camadas li { border: 1.5px solid var(--lp-escuro); border-radius: var(--lp-raio); padding: var(--lp-e3) var(--lp-e4); background: var(--lp-superficie); display: grid; gap: 2px; }
-.lp-camadas li:nth-child(2) { background: var(--lp-amarelo); margin: 0 var(--lp-e3); }
-.lp-camadas li:nth-child(3) { margin: 0 var(--lp-e5); background: transparent; border-style: dashed; }
-.lp-camadas span { font-family: var(--lp-titulos); font-weight: 800; font-size: 18px; }
-.lp-camadas small { font-size: 14px; color: var(--lp-suave); }
-.lp-camadas li:nth-child(2) small { color: #4a4220; }
+.lp-camadas-img { display: block; width: 100%; max-width: 520px; height: auto; }
 
 /* 5. Como funciona */
 .lp-passos { background: var(--lp-superficie); padding: var(--lp-e6) 0; border-top: 1px solid var(--lp-linha); border-bottom: 1px solid var(--lp-linha); }

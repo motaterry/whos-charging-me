@@ -237,11 +237,10 @@ export default function Landing() {
               </p>
             </div>
             <div className="lp-ganho__visual">
-              <ul className="lp-camadas" aria-label="Quem faz o quê">
-                <li><span>Seu app</span><small>A tela, a marca e o cliente</small></li>
-                <li><span>Merchant Match API</span><small>Acha a loja e confere</small></li>
-                <li><span>Fontes públicas</span><small>Receita Federal e internet</small></li>
-              </ul>
+              <img
+                className="lp-camadas-img" src="/landing/camadas-api.webp" width="1448" height="1086" loading="lazy"
+                alt="Como funciona por trás: o app do banco mostra o nome estranho da fatura e, logo abaixo, a loja certa. No meio fica a Merchant Match. Embaixo, as fontes: documentos, busca e local."
+              />
             </div>
           </div>
         </section>
