@@ -227,7 +227,7 @@ function C6Barra({ titulo, aoVoltar, rotuloVoltar = "Voltar" }) {
 }
 
 // Caixa com borda fina, como "Número do cartão" no app do C6.
-function C6Caixa({ rotulo, children, acao }) {
+export function C6Caixa({ rotulo, children, acao }) {
   return (
     <div className="c6-caixa">
       <span className="c6-caixa__texto"><small>{rotulo}</small><strong>{children}</strong></span>
@@ -432,7 +432,7 @@ export function Detalhe({ erro, caso, movida, aoMover, aoTentarDeNovo, aoVoltar,
 
         <ul className="c6-redondos" aria-label="Ações da compra">
           <li>
-            <button type="button" className="c6-redondo c6-redondo--destaque" onClick={() => fase === "inicial" && setFase("analisando")} aria-pressed={fase !== "inicial"}>
+            <button type="button" className="c6-redondo c6-redondo--destaque" onClick={() => setFase("analisando")} disabled={fase !== "inicial"}>
               <span className="c6-redondo__bola"><Icone nome="busca" tamanho={24} /></span>
               <span>Quem cobrou?</span>
             </button>

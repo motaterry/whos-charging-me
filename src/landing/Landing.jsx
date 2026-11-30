@@ -5,6 +5,9 @@ import DemoCelular from "./DemoCelular.jsx";
 import { useEffect, useRef, useState } from "react";
 import logo from "./logo.svg";
 import logoClaro from "./logo-claro.svg";
+import { AnelCerteza } from "../prototipos/ui/kit.jsx";
+import { CASOS, C6Caixa } from "../prototipos/Cenario1.jsx";
+import { BANCO_FICTICIO, coresCss } from "../prototipos/marca.js";
 import {
   ArrowRight, ArrowSquareOut, DeviceMobile, PhoneCall, CreditCard, Question, Cards,
   ChatCircleText, Storefront, CodeBlock, PaperPlaneTilt, MagnifyingGlass, SealCheck,
@@ -110,6 +113,38 @@ function Seta() {
 // Ícone Phosphor (peso regular) dentro de um círculo de vidro
 function Icone({ icone: I, claro }) {
   return <span className={`lp-icone${claro ? " lp-icone--claro" : ""}`} aria-hidden="true"><I size={24} weight="regular" /></span>;
+}
+
+// Ilustração do ganho 01 (Terry 30/11): o botão "Quem cobrou?" e, embaixo, o cartão de resultado.
+// O cartão usa as mesmas peças do protótipo (selo 3D, textos, caixas), dentro de uma base em falso 3D.
+const CASO_RES = CASOS.padaria;
+function CartaoResultado() {
+  return (
+    <div className="lp-res" role="img" aria-label="Ilustração: o cliente toca em Quem cobrou? e vê o resultado. A loja é a Padaria Bom Dia, padaria e confeitaria, com certeza alta. O nome bate com uma empresa ativa na Receita, perto de onde o cartão foi usado. Dados de exemplo.">
+      <div className="lp-res__botao" aria-hidden="true">
+        <span className="lp-res__bola"><MagnifyingGlass size={28} weight="regular" /></span>
+        <span>Quem cobrou?</span>
+      </div>
+      <div className="lp-res__liga" aria-hidden="true"><span /></div>
+      <div className="lp-res__cartao" aria-hidden="true">
+        <div className="c6 lp-res__c6" style={coresCss(BANCO_FICTICIO)}>
+          <p className="c6-quem__marca"><MagnifyingGlass size={15} weight="regular" /> Quem cobrou · conferido na Receita</p>
+          <div className="c6-quem__cabeca">
+            <div>
+              <h4 className="c6-quem__loja">{CASO_RES.loja}</h4>
+              <p className="c6-rotulo-fino">{CASO_RES.sub}</p>
+            </div>
+            <AnelCerteza nivel="alta" variante="3d" />
+          </div>
+          <p className="c6-importante"><span className="c6-importante__i">i</span>{CASO_RES.porque}</p>
+          <div className="c6-caixas">
+            <C6Caixa rotulo="Razão social">{CASO_RES.razao}</C6Caixa>
+            <C6Caixa rotulo="Categoria">{CASO_RES.categoria}</C6Caixa>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
 }
 
 function Celular({ src, alt }) {
@@ -261,8 +296,8 @@ export default function Landing() {
                 O call center fica livre para vender e para os casos que precisam de gente.
               </p>
             </div>
-            <div className="lp-ganho__visual lp-ganho__visual--celular">
-              <Celular src="/landing/tela-inicio-banco.webp" alt="Tela inicial do protótipo no estilo do app do C6, com o destaque: Não reconhece uma compra? Descubra quem cobrou antes de contestar." />
+            <div className="lp-ganho__visual">
+              <CartaoResultado />
             </div>
           </div>
 
