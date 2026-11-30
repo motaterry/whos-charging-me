@@ -821,3 +821,9 @@
 }
 .lp-vb:has(.lp-vb__b:hover) .lp-vb__mancha { transform: scale(.975); }
 .lp-vb:has(.lp-vb__b:hover) .lp-vb__mancha::before { transform: scale(1.06); }
+
+/* Menu do topo sem sombra externa: vidro não projeta sombra (Terry, 30/11).
+   Fica só o brilho fino na borda de cima, por dentro. */
+.lp-nav__dentro,
+.lp-nav--sobre-escuro .lp-nav__dentro { box-shadow: inset 0 1px 0 rgba(255,255,255,.7); }
+.lp-nav__links .lp-vb__s { display: none; }
