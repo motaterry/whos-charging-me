@@ -994,3 +994,5 @@
 
 /* Botão do menu no celular: ícone de 3 linhas para abrir e X para fechar (Terry, 30/11). Área de toque de 44px. */
 .lp .lp-nav__abrir { width: 44px; min-width: 44px; height: 44px; padding: 0; display: grid; place-items: center; border-radius: 999px; }
+/* No computador o botão some: lá aparecem os links do menu (Terry, 30/11). */
+@media (min-width: 900px) { .lp .lp-nav__abrir { display: none; } }
