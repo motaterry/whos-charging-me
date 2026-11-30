@@ -57,6 +57,16 @@ function useAparecer() {
   }, []);
 }
 
+/* Botão amarelo de vidro líquido: mesma estrutura do código de referência (invólucro, botão, texto e sombra separada) */
+function BotaoVidro({ href, pequeno, children }) {
+  return (
+    <span className={`lp-vb${pequeno ? " lp-vb--p" : ""}`}>
+      <a className="lp-vb__b" href={href}><span className="lp-vb__t">{children}</span></a>
+      <span className="lp-vb__s" aria-hidden="true" />
+    </span>
+  );
+}
+
 function Seta() {
   return (
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -127,7 +137,7 @@ export default function Landing() {
             <a href="#privacidade" onClick={(e) => { e.preventDefault(); fechar(); document.getElementById("privacidade")?.scrollIntoView(); }}>Privacidade</a>
             <a href="#perguntas" onClick={(e) => { e.preventDefault(); fechar(); document.getElementById("perguntas")?.scrollIntoView(); }}>Perguntas</a>
             <a href="#/prototipos/cenario-1" onClick={fechar}>Protótipo</a>
-            <a className="lp-botao lp-botao--p" href="#/demo">Ver a demo</a>
+            <BotaoVidro pequeno href="#/demo">Ver a demo</BotaoVidro>
           </nav>
         </div>
       </header>
@@ -145,7 +155,7 @@ export default function Landing() {
               conferida na Receita Federal, com fontes e grau de certeza. O cliente lembra no app, sem ligar e sem contestar. Tudo com a sua marca.
             </p>
             <div className="lp-hero__acoes">
-              <a className="lp-botao" href="#/demo">Ver a demo <Seta /></a>
+              <BotaoVidro href="#/demo">Ver a demo <Seta /></BotaoVidro>
               <a className="lp-link" href="#/prototipos/cenario-1">Ver dentro do app de um banco</a>
             </div>
           </div>

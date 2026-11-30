@@ -92,11 +92,11 @@
   background: var(--lp-fundo); border-bottom: 1px solid var(--lp-linha);
   padding: var(--lp-e2) var(--lp-e3) var(--lp-e3);
 }
-.lp-nav__links a:not(.lp-botao) {
+.lp-nav__links a:not(.lp-botao):not(.lp-vb__b) {
   display: flex; align-items: center; min-height: 44px; padding: 0 var(--lp-e2);
   text-decoration: none; font-weight: 500; border-radius: 8px;
 }
-.lp-nav__links a:not(.lp-botao):hover { background: rgba(35,35,35,.06); }
+.lp-nav__links a:not(.lp-botao):not(.lp-vb__b):hover { background: rgba(35,35,35,.06); }
 .lp-nav__links.aberto .lp-botao { justify-content: center; margin-top: var(--lp-e2); }
 @media (min-width: 900px) {
   .lp-nav__dentro { padding: var(--lp-e2) var(--lp-e4); }
@@ -628,7 +628,7 @@
     linear-gradient(160deg, rgba(255,255,255,.95), rgba(35,35,35,.18)) border-box;
   box-shadow: inset 0 1px 0 rgba(255,255,255,.8), 0 1px 2px rgba(35,35,35,.08);
 }
-.lp-nav__links a:not(.lp-botao):hover { background: rgba(255,255,255,.45); border-radius: 999px; }
+.lp-nav__links a:not(.lp-botao):not(.lp-vb__b):hover { background: rgba(255,255,255,.45); border-radius: 999px; }
 
 /* Menu aberto no celular: cartão de vidro bem opaco, logo abaixo da pill */
 .lp-nav__links.aberto {
@@ -666,125 +666,140 @@
 .lp-ficha--loja.lp-ficha--mostra { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .lp-ficha--loja { transition: none; } }
 
-/* ===== Botões amarelos: vidro líquido (liquid glass) =====
-   Pedido da Terry (30/11): mais camadas e brilho interno, só nos botões amarelos.
-   Camadas, de cima para baixo: reflexo de luz no alto, luz interna na base, corpo amarelo translúcido,
-   borda em gradiente (clara em cima, mais quente embaixo), sombra macia e quente. O texto fica escuro (contraste alto). */
-.lp-botao:not(.lp-botao--escuro) {
-  position: relative; isolation: isolate; overflow: hidden;
-  border: 1.5px solid transparent;
-  background:
-    radial-gradient(90% 70% at 50% 118%, rgba(255,246,200,.95) 0%, rgba(255,240,170,.55) 35%, rgba(255,240,170,0) 70%) padding-box,
-    radial-gradient(60% 120% at 50% -30%, rgba(255,255,255,.55) 0%, rgba(255,255,255,0) 60%) padding-box,
-    linear-gradient(180deg, #ffe066 0%, #ffd21f 46%, #f5c400 78%, #ffd84a 100%) padding-box,
-    linear-gradient(180deg, rgba(255,255,255,.95) 0%, rgba(255,240,180,.7) 35%, rgba(214,165,0,.55) 70%, rgba(255,236,150,.9) 100%) border-box;
-  box-shadow:
-    inset 0 1px 1px rgba(255,255,255,.95),
-    inset 0 10px 14px -10px rgba(255,255,255,.85),
-    inset 0 -4px 10px -2px rgba(255,248,215,.85),
-    inset 0 0 0 1px rgba(255,255,255,.18),
-    0 1px 2px rgba(120,88,0,.22),
-    0 8px 18px -6px rgba(214,160,0,.42),
-    0 20px 34px -14px rgba(35,35,35,.20);
-  transition: transform 160ms ease-out, box-shadow 160ms ease-out, filter 160ms ease-out;
+/* ===== Botões amarelos: vidro líquido (cópia fiel do código que a Terry mandou em 30/11) =====
+   Mesma estrutura do original: um invólucro (.lp-vb), o botão (.lp-vb__b), o texto (.lp-vb__t)
+   e uma sombra separada e desfocada (.lp-vb__s). Mesmas medidas em em, mesmos tempos e curvas.
+   Única mudança: o vidro tem um tom amarelo (o original é branco). A variante --claro é o original sem tom. */
+@property --angle-1 { syntax: "<angle>"; inherits: false; initial-value: -75deg; }
+@property --angle-2 { syntax: "<angle>"; inherits: false; initial-value: -45deg; }
+.lp {
+  --anim--hover-time: 400ms;
+  --anim--hover-ease: cubic-bezier(0.25, 1, 0.5, 1);
 }
-/* Reflexo especular: faixa clara em cima, como a luz batendo num vidro arredondado */
-.lp-botao:not(.lp-botao--escuro)::before {
-  content: ""; position: absolute; z-index: -1; pointer-events: none;
-  left: 10%; right: 10%; top: 2px; height: 46%; border-radius: 999px;
-  background: linear-gradient(180deg, rgba(255,255,255,.9) 0%, rgba(255,255,255,.35) 55%, rgba(255,255,255,0) 100%);
+.lp-vb {
+  --vb-tom-1: rgba(255, 208, 20, 0.70);
+  --vb-tom-2: rgba(255, 226, 110, 0.85);
+  position: relative; z-index: 2; display: inline-block;
+  border-radius: 999vw; background: transparent; pointer-events: none;
+  font-family: var(--lp-titulos); font-size: 17px;
+  transition: all var(--anim--hover-time) var(--anim--hover-ease);
 }
-/* Ponto de brilho no canto de cima */
-.lp-botao:not(.lp-botao--escuro)::after {
-  content: ""; position: absolute; z-index: -1; pointer-events: none;
-  left: 14%; top: 3px; width: 18px; height: 6px; border-radius: 999px;
-  background: radial-gradient(closest-side, rgba(255,255,255,1), rgba(255,255,255,0));
+.lp-vb--claro { --vb-tom-1: rgba(255,255,255,.05); --vb-tom-2: rgba(255,255,255,.2); }
+.lp-vb--p { font-size: 15px; }
+.lp-vb__s {
+  --shadow-cuttoff-fix: 2em;
+  position: absolute;
+  width: calc(100% + var(--shadow-cuttoff-fix)); height: calc(100% + var(--shadow-cuttoff-fix));
+  top: calc(0% - var(--shadow-cuttoff-fix) / 2); left: calc(0% - var(--shadow-cuttoff-fix) / 2);
+  filter: blur(clamp(2px, 0.125em, 12px));
+  overflow: visible; pointer-events: none;
 }
-.lp-botao:not(.lp-botao--escuro):hover {
-  transform: translateY(-1px); filter: brightness(1.04) saturate(1.05);
-  box-shadow:
-    inset 0 1px 1px rgba(255,255,255,1), inset 0 10px 14px -10px rgba(255,255,255,.9),
-    inset 0 -4px 12px -2px rgba(255,250,225,.95), inset 0 0 0 1px rgba(255,255,255,.22),
-    0 1px 2px rgba(120,88,0,.22), 0 10px 22px -6px rgba(214,160,0,.5), 0 24px 38px -14px rgba(35,35,35,.22);
-}
-.lp-botao:not(.lp-botao--escuro):active { transform: translateY(1px) scale(.985); filter: brightness(.98); }
-.lp-botao--p:not(.lp-botao--escuro) { box-shadow:
-    inset 0 1px 1px rgba(255,255,255,.95), inset 0 8px 12px -8px rgba(255,255,255,.85),
-    inset 0 -3px 8px -2px rgba(255,248,215,.85), 0 1px 2px rgba(120,88,0,.2), 0 6px 14px -6px rgba(214,160,0,.4); }
-.lp-botao > * { position: relative; }
-@media (prefers-reduced-motion: reduce) { .lp-botao:not(.lp-botao--escuro), .lp-botao:not(.lp-botao--escuro):hover, .lp-botao:not(.lp-botao--escuro):active { transform: none; } }
-
-/* ===== Botões amarelos: vidro líquido, versão 2 (técnica do código que a Terry mandou em 30/11) =====
-   - Corpo amarelo translúcido em gradiente diagonal, com desfoque leve do fundo.
-   - Contorno em gradiente cônico: escurece em dois cantos opostos e clareia no resto. Ao passar o mouse, ele gira.
-   - Faixa de brilho que corre pela superfície ao passar o mouse e ao clicar.
-   - Sombras internas (luz embaixo, sombra em cima) e sombra externa macia.
-   Ângulos animáveis com @property. Quem pede menos movimento não vê o giro nem o brilho correndo. */
-@property --lp-ang1 { syntax: "<angle>"; inherits: false; initial-value: -75deg; }
-@property --lp-ang2 { syntax: "<angle>"; inherits: false; initial-value: -45deg; }
-
-.lp-botao:not(.lp-botao--escuro) {
-  --lp-borda: 1px;
-  --lp-tempo: 400ms;
-  --lp-curva: cubic-bezier(0.25, 1, 0.5, 1);
-  border: 0;
-  background: linear-gradient(-75deg, rgba(255,208,20,.92), rgba(255,228,115,.98) 50%, rgba(255,208,20,.92));
-  -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px);
-  box-shadow:
-    inset 0 2px 2px rgba(120,90,0,.10),
-    inset 0 -2px 2px rgba(255,255,255,.6),
-    inset 0 0 2px 4px rgba(255,255,255,.22),
-    0 4px 2px -2px rgba(120,90,0,.30),
-    0 12px 24px -12px rgba(35,35,35,.32);
-  filter: none;
-  transition: transform var(--lp-tempo) var(--lp-curva), box-shadow var(--lp-tempo) var(--lp-curva);
-}
-/* Contorno: anel em gradiente cônico (o meio é recortado pela máscara) */
-.lp-botao:not(.lp-botao--escuro)::after {
-  content: ""; position: absolute; z-index: 1; pointer-events: none;
-  inset: calc(var(--lp-borda) / -2); width: auto; height: auto; left: auto; top: auto;
-  border-radius: 999px; padding: var(--lp-borda); box-sizing: border-box;
-  background:
-    conic-gradient(from var(--lp-ang1) at 50% 50%,
-      rgba(110,80,0,.55), rgba(110,80,0,0) 5% 40%, rgba(110,80,0,.55) 50%, rgba(110,80,0,0) 60% 95%, rgba(110,80,0,.55)),
-    linear-gradient(180deg, rgba(255,255,255,.7), rgba(255,255,255,.5));
+.lp-vb__s::after {
+  content: ""; position: absolute; z-index: 0; inset: 0; border-radius: 999vw;
+  background: linear-gradient(180deg, rgba(0,0,0,.2), rgba(0,0,0,.1));
+  width: calc(100% - var(--shadow-cuttoff-fix) - 0.25em);
+  height: calc(100% - var(--shadow-cuttoff-fix) - 0.25em);
+  top: calc(var(--shadow-cuttoff-fix) - 0.5em);
+  left: calc(var(--shadow-cuttoff-fix) - 0.875em);
+  padding: 0.125em; box-sizing: border-box;
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-  box-shadow: inset 0 0 0 calc(var(--lp-borda) / 2) rgba(255,255,255,.5);
-  transition: --lp-ang1 500ms ease;
+  transition: all var(--anim--hover-time) var(--anim--hover-ease);
+  overflow: visible; opacity: 1;
 }
-/* Faixa de brilho que corre pela superfície */
-.lp-botao:not(.lp-botao--escuro)::before {
-  content: ""; position: absolute; z-index: 1; pointer-events: none;
-  inset: 1px; left: 1px; right: 1px; top: 1px; height: auto; border-radius: 999px;
-  background: linear-gradient(var(--lp-ang2), rgba(255,255,255,0) 0%, rgba(255,255,255,.6) 40% 50%, rgba(255,255,255,0) 55%);
+.lp .lp-vb__b {
+  --border-width: clamp(1px, 0.0625em, 4px);
+  all: unset; cursor: pointer; position: relative; display: block;
+  -webkit-tap-highlight-color: rgba(0,0,0,0);
+  pointer-events: auto; z-index: 3;
+  background: linear-gradient(-75deg, var(--vb-tom-1), var(--vb-tom-2), var(--vb-tom-1));
+  border-radius: 999vw;
+  box-shadow: inset 0 0.125em 0.125em rgba(0,0,0,.05),
+    inset 0 -0.125em 0.125em rgba(255,255,255,.5),
+    0 0.25em 0.125em -0.125em rgba(0,0,0,.2),
+    0 0 0.1em 0.25em inset rgba(255,255,255,.2),
+    0 0 0 0 rgba(255,255,255,1);
+  -webkit-backdrop-filter: blur(clamp(1px, 0.125em, 4px)); backdrop-filter: blur(clamp(1px, 0.125em, 4px));
+  transition: all var(--anim--hover-time) var(--anim--hover-ease);
+}
+.lp .lp-vb__b:focus-visible { outline: 3px solid var(--lp-escuro); outline-offset: 4px; }
+.lp .lp-vb__b:hover {
+  transform: scale(0.975);
+  -webkit-backdrop-filter: blur(0.01em); backdrop-filter: blur(0.01em);
+  box-shadow: inset 0 0.125em 0.125em rgba(0,0,0,.05),
+    inset 0 -0.125em 0.125em rgba(255,255,255,.5),
+    0 0.15em 0.05em -0.1em rgba(0,0,0,.25),
+    0 0 0.05em 0.1em inset rgba(255,255,255,.5),
+    0 0 0 0 rgba(255,255,255,1);
+}
+.lp-vb__t {
+  position: relative; display: flex; align-items: center; gap: 0.5em;
+  user-select: none; -webkit-user-select: none;
+  letter-spacing: -0.02em; font-weight: 700; font-size: 1em; line-height: 1.2;
+  color: rgba(35,35,35,1);
+  text-shadow: 0em 0.25em 0.05em rgba(0,0,0,.1);
+  transition: all var(--anim--hover-time) var(--anim--hover-ease);
+  padding-inline: 1.5em; padding-block: 0.875em;
+}
+.lp .lp-vb__b:hover .lp-vb__t { text-shadow: 0.025em 0.025em 0.025em rgba(0,0,0,.12); }
+.lp-vb__t::after {
+  content: ""; display: block; position: absolute; z-index: 3;
+  width: calc(100% - var(--border-width)); height: calc(100% - var(--border-width));
+  top: calc(0% + var(--border-width) / 2); left: calc(0% + var(--border-width) / 2);
+  box-sizing: border-box; border-radius: 999vw; overflow: clip;
+  background: linear-gradient(var(--angle-2), rgba(255,255,255,0) 0%, rgba(255,255,255,.5) 40% 50%, rgba(255,255,255,0) 55%);
+  mix-blend-mode: screen; pointer-events: none;
   background-size: 200% 200%; background-position: 0% 50%; background-repeat: no-repeat;
-  mix-blend-mode: screen;
-  transition: background-position calc(var(--lp-tempo) * 1.25) var(--lp-curva), --lp-ang2 calc(var(--lp-tempo) * 1.25) var(--lp-curva);
+  transition: background-position calc(var(--anim--hover-time) * 1.25) var(--anim--hover-ease),
+    --angle-2 calc(var(--anim--hover-time) * 1.25) var(--anim--hover-ease);
 }
-.lp-botao:not(.lp-botao--escuro):hover {
-  transform: scale(.975); filter: none;
-  box-shadow:
-    inset 0 2px 2px rgba(120,90,0,.10),
-    inset 0 -2px 2px rgba(255,255,255,.6),
-    inset 0 0 1px 2px rgba(255,255,255,.5),
-    0 2px 1px -1px rgba(120,90,0,.35),
-    0 8px 16px -10px rgba(35,35,35,.30);
+.lp .lp-vb__b:hover .lp-vb__t::after { background-position: 25% 50%; }
+.lp .lp-vb__b:active .lp-vb__t::after { background-position: 50% 15%; --angle-2: -15deg; }
+@media (hover: none) and (pointer: coarse) {
+  .lp-vb__t::after, .lp .lp-vb__b:active .lp-vb__t::after { --angle-2: -45deg; }
 }
-.lp-botao:not(.lp-botao--escuro):hover::after { --lp-ang1: -125deg; }
-.lp-botao:not(.lp-botao--escuro):hover::before { background-position: 25% 50%; }
-.lp-botao:not(.lp-botao--escuro):active { transform: scale(.96); }
-.lp-botao:not(.lp-botao--escuro):active::after { --lp-ang1: -75deg; }
-.lp-botao:not(.lp-botao--escuro):active::before { background-position: 50% 15%; --lp-ang2: -15deg; }
-.lp-botao--p:not(.lp-botao--escuro) { box-shadow:
-    inset 0 2px 2px rgba(120,90,0,.10), inset 0 -2px 2px rgba(255,255,255,.6),
-    inset 0 0 2px 3px rgba(255,255,255,.22), 0 3px 2px -2px rgba(120,90,0,.3), 0 8px 16px -10px rgba(35,35,35,.28); }
-.lp-botao > *, .lp-botao { text-shadow: 0 2px 1px rgba(120,90,0,.12); }
+.lp .lp-vb__b::after {
+  content: ""; position: absolute; z-index: 1; inset: 0; border-radius: 999vw;
+  width: calc(100% + var(--border-width)); height: calc(100% + var(--border-width));
+  top: calc(0% - var(--border-width) / 2); left: calc(0% - var(--border-width) / 2);
+  padding: var(--border-width); box-sizing: border-box;
+  background: conic-gradient(from var(--angle-1) at 50% 50%,
+      rgba(0,0,0,.5), rgba(0,0,0,0) 5% 40%, rgba(0,0,0,.5) 50%, rgba(0,0,0,0) 60% 95%, rgba(0,0,0,.5)),
+    linear-gradient(180deg, rgba(255,255,255,.5), rgba(255,255,255,.5));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  transition: all var(--anim--hover-time) var(--anim--hover-ease), --angle-1 500ms ease;
+  box-shadow: inset 0 0 0 calc(var(--border-width) / 2) rgba(255,255,255,.5);
+}
+.lp .lp-vb__b:hover::after { --angle-1: -125deg; }
+.lp .lp-vb__b:active::after { --angle-1: -75deg; }
+@media (hover: none) and (pointer: coarse) {
+  .lp .lp-vb__b::after, .lp .lp-vb__b:hover::after, .lp .lp-vb__b:active::after { --angle-1: -75deg; }
+}
+.lp-vb:has(.lp-vb__b:hover) .lp-vb__s {
+  filter: blur(clamp(2px, 0.0625em, 6px));
+  transition: filter var(--anim--hover-time) var(--anim--hover-ease);
+}
+.lp-vb:has(.lp-vb__b:hover) .lp-vb__s::after { top: calc(var(--shadow-cuttoff-fix) - 0.875em); opacity: 1; }
+.lp-vb:has(.lp-vb__b:active) { transform: rotate3d(1, 0, 0, 25deg); }
+.lp-vb:has(.lp-vb__b:active) .lp-vb__b {
+  box-shadow: inset 0 0.125em 0.125em rgba(0,0,0,.05),
+    inset 0 -0.125em 0.125em rgba(255,255,255,.5),
+    0 0.125em 0.125em -0.125em rgba(0,0,0,.2),
+    0 0 0.1em 0.25em inset rgba(255,255,255,.2),
+    0 0.225em 0.05em 0 rgba(0,0,0,.05),
+    0 0.25em 0 0 rgba(255,255,255,.75),
+    inset 0 0.25em 0.05em 0 rgba(0,0,0,.15);
+}
+.lp-vb:has(.lp-vb__b:active) .lp-vb__s { filter: blur(clamp(2px, 0.125em, 12px)); }
+.lp-vb:has(.lp-vb__b:active) .lp-vb__s::after { top: calc(var(--shadow-cuttoff-fix) - 0.5em); opacity: .75; }
+.lp-vb:has(.lp-vb__b:active) .lp-vb__t { text-shadow: 0.025em 0.25em 0.05em rgba(0,0,0,.12); }
 @media (prefers-reduced-motion: reduce) {
-  .lp-botao:not(.lp-botao--escuro), .lp-botao:not(.lp-botao--escuro)::before, .lp-botao:not(.lp-botao--escuro)::after { transition: none; }
-  .lp-botao:not(.lp-botao--escuro):hover, .lp-botao:not(.lp-botao--escuro):active { transform: none; }
+  .lp-vb, .lp-vb *, .lp-vb *::after { transition: none !important; }
+  .lp-vb:has(.lp-vb__b:active) { transform: none; }
 }
-/* Texto e seta ficam acima do brilho e do contorno (camadas atrás do conteúdo, dentro do botão) */
-.lp-botao:not(.lp-botao--escuro) { isolation: isolate; }
-.lp-botao:not(.lp-botao--escuro)::before, .lp-botao:not(.lp-botao--escuro)::after { z-index: -1; }
+.lp-nav__links .lp-vb { margin-left: var(--lp-e2); }
+.lp-nav__links.aberto .lp-vb { margin: var(--lp-e2) 0 0; align-self: stretch; }
+.lp-nav__links.aberto .lp-vb__t { justify-content: center; }
