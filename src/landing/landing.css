@@ -286,3 +286,64 @@
   .lp [data-aparecer] { opacity: 0; transform: translateY(16px); transition: opacity 500ms ease-out, transform 500ms ease-out; }
   .lp [data-aparecer].visivel { opacity: 1; transform: none; }
 }
+
+/* ===== Volume leve (fake 3D), no estilo da imagem da seção 03 =====
+   Regras: nada de glow. Sombra só para baixo, neutra (cinza quente), nunca colorida.
+   Valores (os slides usam os mesmos):
+   - Cartão claro: fundo #FFFFFF, borda 1px rgba(35,35,35,.06), raio 16px,
+     brilho em cima: inset 0 1px 0 rgba(255,255,255,.9),
+     sombra: 0 1px 2px rgba(35,35,35,.06), 0 12px 24px -12px rgba(35,35,35,.18), 0 28px 48px -28px rgba(35,35,35,.14)
+   - Vidro fosco: fundo rgba(255,255,255,.72), desfoque 14px, saturação 140%, borda 1px rgba(255,255,255,.7)
+   - Amarelo com relevo: fundo #FFD21F, borda 1px #E6BC00, brilho em cima inset 0 1px 0 rgba(255,255,255,.55),
+     degrau embaixo 0 4px 0 #C9A400, sombra 0 10px 18px -8px rgba(35,35,35,.30)
+   - Celular: inclinado rotateY(-14deg) rotateX(6deg) rotateZ(2deg), perspectiva 1400px; sombra no chão: elipse rgba(35,35,35,.28) com desfoque 18px */
+.lp {
+  --lp-volume: inset 0 1px 0 rgba(255,255,255,.9), 0 1px 2px rgba(35,35,35,.06), 0 12px 24px -12px rgba(35,35,35,.18), 0 28px 48px -28px rgba(35,35,35,.14);
+  --lp-volume-escuro: inset 0 1px 0 rgba(255,255,255,.08), 0 1px 2px rgba(35,35,35,.10), 0 16px 32px -14px rgba(35,35,35,.35);
+  --lp-relevo: inset 0 1px 0 rgba(255,255,255,.55), 0 4px 0 #c9a400, 0 10px 18px -8px rgba(35,35,35,.30);
+  --lp-relevo-alto: inset 0 1px 0 rgba(255,255,255,.55), 0 6px 0 #c9a400, 0 14px 22px -8px rgba(35,35,35,.30);
+  --lp-relevo-baixo: inset 0 1px 0 rgba(255,255,255,.55), 0 1px 0 #c9a400, 0 4px 8px -4px rgba(35,35,35,.25);
+}
+
+/* Botão amarelo com relevo: degrau mais escuro embaixo */
+.lp-botao { border: 1px solid #e6bc00; box-shadow: var(--lp-relevo); }
+.lp-botao:hover { transform: translateY(-2px); box-shadow: var(--lp-relevo-alto); }
+.lp-botao:active { transform: translateY(3px); box-shadow: var(--lp-relevo-baixo); }
+.lp-botao--p { box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 3px 0 #c9a400; }
+.lp-botao--p:hover { transform: translateY(-1px); box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 4px 0 #c9a400; background: var(--lp-amarelo); }
+.lp-botao--escuro { border-color: #111; box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 4px 0 #000, 0 10px 18px -8px rgba(0,0,0,.35); }
+.lp-botao--escuro:hover { box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 6px 0 #000, 0 14px 22px -8px rgba(0,0,0,.35); }
+.lp-botao--escuro:active { box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 1px 0 #000; }
+
+/* Vidro fosco leve: menu e a ficha "Na fatura" */
+.lp-nav { border-bottom: 1px solid rgba(220,216,207,.8); }
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .lp-nav { background: rgba(243,241,237,.72); -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%); }
+  .lp-ficha--fatura { background: rgba(255,255,255,.72); -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%); }
+}
+.lp-nav__links.aberto { background: var(--lp-fundo); }
+
+/* Fichas do topo: cartões com volume, sem contorno preto */
+.lp-ficha { border: 1px solid rgba(255,255,255,.7); border-radius: 14px; box-shadow: var(--lp-volume); }
+.lp-ficha--loja { border-color: #e6bc00; box-shadow: var(--lp-relevo); }
+
+/* Celular inclinado com sombra no chão */
+.lp-palco { position: relative; isolation: isolate; perspective: 1400px; display: grid; place-items: center; }
+.lp-palco .lp-celular { transform: rotateY(-14deg) rotateX(6deg) rotateZ(2deg); transform-style: preserve-3d; box-shadow: inset 0 0 0 1px #3a3a3a, 18px 28px 40px -24px rgba(35,35,35,.45); }
+.lp-palco::after {
+  content: ""; position: absolute; left: 50%; bottom: -26px; width: 78%; height: 34px; transform: translateX(-46%);
+  background: rgba(35,35,35,.28); border-radius: 50%; filter: blur(18px); z-index: -1;
+}
+@media (max-width: 600px) { .lp-palco .lp-celular { transform: rotateY(-10deg) rotateX(4deg) rotateZ(1.5deg); } }
+.lp-ganho__visual--celular .lp-celular { box-shadow: inset 0 0 0 1px #3a3a3a, 0 24px 40px -22px rgba(35,35,35,.45); }
+
+/* Painéis e cartões com volume */
+.lp-ganho__visual--celular { background: #ebe7df; box-shadow: inset 0 1px 0 rgba(255,255,255,.8), inset 0 -1px 0 rgba(35,35,35,.05); }
+.lp-codigo { border-radius: 16px; box-shadow: var(--lp-volume-escuro); }
+.lp-passos__lista li { background: var(--lp-superficie); border: 1px solid rgba(35,35,35,.06); border-radius: 16px; padding: var(--lp-e4); box-shadow: var(--lp-volume); }
+.lp-final__caixa { border: 1px solid #e6bc00; box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 6px 0 #c9a400, 0 24px 40px -20px rgba(35,35,35,.30); }
+.lp-pergunta[open] .lp-pergunta__icone { box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 2px 0 #c9a400; }
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-botao, .lp-botao:hover, .lp-botao:active { transform: none; transition: none; }
+}
