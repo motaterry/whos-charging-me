@@ -128,5 +128,6 @@ Tercio Rodrigues Mota e Aline Costa.
 ## Páginas do site
 
 - `/` página inicial para bancos (landing page).
-- `/#/demo` a ferramenta funcionando: digitar o nome da fatura ou simular o banco.
-- `/#/prototipos` os protótipos clicáveis (dentro do app do banco e dentro de um app de finanças).
+- `/#/demo` a ferramenta funcionando, na aba "Testar API": digite o nome da fatura e a cidade.
+- `/#/demo/banco` a aba "Simular no banco": o protótipo clicável dentro do app de um banco, com dicas de onde tocar.
+- Endereços antigos (`/#/prototipos...`) levam para `/#/demo/banco`.
