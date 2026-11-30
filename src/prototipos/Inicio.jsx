@@ -1,8 +1,21 @@
 // Página que lista os protótipos. Endereço: /#/prototipos
+// Usa a marca nova e o estilo da demo (classes .demo de src/demo.css). As telas dos protótipos não mudam.
+import logo from "../landing/logo.svg";
+import "../demo.css";
+
 export default function Inicio() {
   return (
+    <div className="demo">
+    <div className="demo__manchas" aria-hidden="true"><span /><span /></div>
+    <header className="demo-nav">
+      <div className="demo-nav__dentro">
+        <a href="#/" className="demo-nav__logo" aria-label="Merchant Match, início">
+          <img src={logo} alt="Merchant Match" width="112" height="45" />
+        </a>
+        <a className="demo-nav__link" href="#/">← Voltar ao início</a>
+      </div>
+    </header>
     <main className="pagina">
-      <a className="botao botao--link" href="#/">← Voltar ao início</a>
       <h1>Protótipos</h1>
       <p className="subtitulo">Como a Merchant Match API chega às pessoas: dentro do app do banco ou dentro de um app de finanças. São telas clicáveis, com dados de exemplo. Conceito, sem vínculo com o banco.</p>
       <ul className="proto-escolha">
@@ -23,5 +36,6 @@ export default function Inicio() {
       </ul>
       <p className="ajuda-texto">A <a href="#/demo">demo</a> (digitar o nome ou simular banco) funciona com dados reais.</p>
     </main>
+    </div>
   );
 }
