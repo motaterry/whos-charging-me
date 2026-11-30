@@ -25,7 +25,7 @@ const PERGUNTAS = [
   },
   {
     p: "Quanto tempo leva uma consulta?",
-    r: "Nos nossos testes, 6,5 segundos em média. Os casos fáceis saem em cerca de 3 segundos. A consulta só roda quando o cliente toca em \"Quem cobrou?\".",
+    r: "Nos nossos testes, cerca de 8 segundos em média. Os casos fáceis saem em cerca de 4 segundos. A consulta só roda quando o cliente toca em \"Quem cobrou?\".",
   },
   {
     p: "Quanto custa?",
@@ -277,13 +277,13 @@ export default function Landing() {
               <p className="lp-etiqueta lp-etiqueta--escura">Nossos testes</p>
               <h2 id="prova-titulo" className="lp-titulo">Testamos com compras reais.</h2>
               <p className="lp-prova__texto">
-                10 compras de nome estranho feitas em Uberlândia (MG). Conferimos a resposta com o comprovante do Pix de cada compra.
-                Teste pequeno, feito pelo time em novembro de 2026.
+                30 compras de nome estranho feitas em Uberlândia (MG). Conferimos cada loja com o comprovante do Pix ou com quem fez a compra.
+                Nas 20 compras mais novas, quando não achou a loja, a ferramenta avisou com certeza baixa. Teste feito pelo time em novembro de 2026.
               </p>
             </div>
             <ul className="lp-prova__lista">
-              <li data-aparecer><strong>8 de 10</strong><span>lojas certas</span></li>
-              <li data-aparecer><strong>6,5 s</strong><span>em média por consulta</span></li>
+              <li data-aparecer><strong>25 de 30</strong><span>lojas certas</span></li>
+              <li data-aparecer><strong>~8 s</strong><span>em média por consulta</span></li>
               <li data-aparecer><strong>US$ 0,05</strong><span>de custo por consulta</span></li>
             </ul>
           </div>
