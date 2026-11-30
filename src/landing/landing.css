@@ -438,3 +438,150 @@
   .lp-nav::after { background: #f3f1ed; -webkit-backdrop-filter: none; backdrop-filter: none; -webkit-mask-image: none; mask-image: none; bottom: 0; }
 }
 @media (min-width: 960px) { .lp-ficha--fatura { left: -12%; top: 12%; } }
+
+/* ===== Direção de arte (ajuste fino) =====
+   Uma câmera e uma luz só: a luz vem de cima e da esquerda.
+   - Luz ambiente: amarelo #FFD21F a 15% no máximo, caindo para 0% do mesmo amarelo, em várias paradas.
+   - Vidro: transparência que varia na superfície, borda iluminada em gradiente, reflexo interno, sombra de contato + sombra ampla.
+   - Celular, fichas e chão na mesma perspectiva (a cena inteira gira junta).
+   - Materiais: grafite fosco (celular e código), amarelo sólido (botões), vidro branco e vidro amarelo (fichas).
+   Sem glow. */
+.lp {
+  --lp-luz: 255,210,31;            /* amarelo da marca em RGB */
+  --lp-sombra-contato: 0 1px 1px rgba(35,35,35,.06), 0 2px 4px -1px rgba(35,35,35,.08);
+  --lp-sombra-ampla: 0 18px 36px -18px rgba(35,35,35,.22), 0 40px 72px -36px rgba(35,35,35,.16);
+  --lp-vidro-fill: linear-gradient(150deg, rgba(255,255,255,.46) 0%, rgba(255,255,255,.22) 38%, rgba(255,255,255,.10) 72%, rgba(255,255,255,.16) 100%);
+  --lp-vidro-aresta: linear-gradient(150deg, rgba(255,255,255,.95) 0%, rgba(255,255,255,.35) 30%, rgba(255,255,255,.08) 60%, rgba(255,255,255,.55) 100%);
+  --lp-vidro-am-fill: linear-gradient(150deg, rgba(255,228,120,.58) 0%, rgba(var(--lp-luz),.34) 45%, rgba(var(--lp-luz),.20) 80%, rgba(var(--lp-luz),.28) 100%);
+  --lp-vidro-am-aresta: linear-gradient(150deg, rgba(255,250,225,.95) 0%, rgba(255,236,160,.55) 35%, rgba(230,188,0,.30) 70%, rgba(255,244,200,.7) 100%);
+}
+
+/* Luz ambiente do topo: uma fonte concentrada atrás do celular + difusão ampla + respiro neutro à esquerda */
+.lp-manchas { inset: -10% -20% -6% -30%; }
+.lp-manchas span { display: none; }
+.lp-manchas {
+  background:
+    radial-gradient(closest-side at 58% 40%, rgba(var(--lp-luz),.15) 0%, rgba(var(--lp-luz),.11) 28%, rgba(var(--lp-luz),.06) 55%, rgba(var(--lp-luz),.02) 78%, rgba(var(--lp-luz),0) 100%) 0 0 / 100% 100% no-repeat,
+    radial-gradient(ellipse 70% 55% at 62% 62%, rgba(var(--lp-luz),.08) 0%, rgba(var(--lp-luz),.04) 45%, rgba(var(--lp-luz),0) 80%),
+    radial-gradient(ellipse 34% 26% at 40% 18%, rgba(255,252,243,.85) 0%, rgba(255,252,243,.4) 45%, rgba(255,252,243,0) 100%);
+}
+.lp-hero__aneis span { border-color: rgba(35,35,35,.05); }
+
+/* Uma câmera só: a cena (celular + fichas) gira junta */
+.lp-hero__visual { perspective: 1600px; perspective-origin: 40% 30%; }
+.lp-cena {
+  position: absolute; inset: 0; z-index: 1;
+  display: grid; place-items: center;
+  transform: rotateY(-12deg) rotateX(5deg) rotateZ(1.5deg);
+}
+.lp-palco { perspective: none; }
+.lp-palco .lp-celular { transform: none; }
+.lp-palco::after { display: none; }
+@media (max-width: 600px) { .lp-cena { transform: rotateY(-8deg) rotateX(4deg) rotateZ(1deg); } }
+
+/* Sombra no chão, fora da cena: contato justo + sombra ampla */
+.lp-hero__visual::after, .lp-hero__visual::before {
+  content: ""; position: absolute; left: 50%; border-radius: 50%; pointer-events: none; z-index: 0;
+}
+.lp-hero__visual::before { bottom: 5%; width: 56%; height: 70px; transform: translateX(-44%); background: radial-gradient(closest-side, rgba(35,35,35,.16), rgba(35,35,35,.06) 60%, rgba(35,35,35,0)); filter: blur(10px); }
+.lp-hero__visual::after { bottom: 7.5%; width: 34%; height: 18px; transform: translateX(-36%); background: radial-gradient(closest-side, rgba(35,35,35,.30), rgba(35,35,35,0)); filter: blur(4px); }
+
+/* Celular: grafite fosco com espessura (degraus para a direita e para baixo, longe da luz) */
+.lp-celular {
+  background: linear-gradient(140deg, #4a4a4a 0%, #1c1c1c 18%, #121212 60%, #0a0a0a 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255,255,255,.10),
+    inset 1px 1px 0 rgba(255,255,255,.18),
+    1px 1px 0 #1d1d1d, 2px 2px 0 #181818, 3px 3px 0 #141414, 4px 4px 0 #101010,
+    var(--lp-sombra-contato), 24px 32px 48px -26px rgba(35,35,35,.45), 40px 60px 90px -50px rgba(35,35,35,.30);
+}
+.lp-palco .lp-celular { box-shadow:
+    inset 0 0 0 1px rgba(255,255,255,.10), inset 1px 1px 0 rgba(255,255,255,.18),
+    1px 1px 0 #1d1d1d, 2px 2px 0 #181818, 3px 3px 0 #141414, 4px 4px 0 #101010, 5px 5px 0 #0d0d0d,
+    var(--lp-sombra-contato), 24px 32px 48px -26px rgba(35,35,35,.45), 40px 60px 90px -50px rgba(35,35,35,.30); }
+.lp-celular img { box-shadow: inset 0 0 0 1px rgba(0,0,0,.4); }
+
+/* Vidro como material: superfície com transparência variável + aresta iluminada + reflexo interno */
+.lp-ficha {
+  border: 1px solid transparent;
+  background: var(--lp-vidro-fill) padding-box, var(--lp-vidro-aresta) border-box;
+  -webkit-backdrop-filter: blur(20px) saturate(165%); backdrop-filter: blur(20px) saturate(165%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.75), inset 0 -1px 0 rgba(35,35,35,.04), var(--lp-sombra-contato), var(--lp-sombra-ampla);
+  isolation: isolate; overflow: hidden;
+}
+.lp-ficha::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: -1; pointer-events: none;
+  background: linear-gradient(170deg, rgba(255,255,255,.38) 0%, rgba(255,255,255,.10) 34%, rgba(255,255,255,0) 52%);
+}
+.lp-ficha--fatura { background: var(--lp-vidro-fill) padding-box, var(--lp-vidro-aresta) border-box; }
+.lp-ficha--loja {
+  border: 1px solid transparent;
+  background: var(--lp-vidro-am-fill) padding-box, var(--lp-vidro-am-aresta) border-box;
+  box-shadow: inset 0 1px 0 rgba(255,250,225,.8), inset 0 -1px 0 rgba(150,120,0,.10), var(--lp-sombra-contato), var(--lp-sombra-ampla);
+}
+.lp-ficha--loja .lp-ficha__rotulo, .lp-ficha--loja .lp-ficha__ok { color: #3d3612; }
+
+/* Botão: amarelo sólido com face iluminada em cima (o centro é o amarelo exato) */
+.lp-botao:not(.lp-botao--escuro) { background: linear-gradient(180deg, #ffda44 0%, #ffd21f 48%, #f8cb14 100%); }
+.lp-botao--p:hover { background: linear-gradient(180deg, #ffda44 0%, #ffd21f 48%, #f8cb14 100%); }
+
+/* Código: grafite fosco, face iluminada em cima, sombra de contato + ampla */
+.lp-codigo {
+  background: linear-gradient(165deg, #2e2d2b 0%, #242322 40%, #1d1c1b 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.10), inset 0 0 0 1px rgba(255,255,255,.04), 0 2px 0 #151515, var(--lp-sombra-contato), var(--lp-sombra-ampla);
+}
+
+/* Como funciona: luz concentrada atrás do cartão do meio + difusão ampla + respiro neutro nas bordas */
+.lp-passos {
+  background:
+    radial-gradient(closest-side at 50% 66%, rgba(var(--lp-luz),.15) 0%, rgba(var(--lp-luz),.10) 30%, rgba(var(--lp-luz),.05) 58%, rgba(var(--lp-luz),.015) 82%, rgba(var(--lp-luz),0) 100%) 50% 0 / 80% 100% no-repeat,
+    radial-gradient(ellipse 60% 50% at 18% 78%, rgba(var(--lp-luz),.08) 0%, rgba(var(--lp-luz),.03) 50%, rgba(var(--lp-luz),0) 85%),
+    radial-gradient(ellipse 60% 50% at 84% 74%, rgba(var(--lp-luz),.08) 0%, rgba(var(--lp-luz),.03) 50%, rgba(var(--lp-luz),0) 85%),
+    linear-gradient(180deg, #fbf9f4 0%, #f8f5ee 100%);
+}
+.lp-passos__lista li {
+  position: relative; isolation: isolate; overflow: hidden;
+  border: 1px solid transparent;
+  background: var(--lp-vidro-fill) padding-box, var(--lp-vidro-aresta) border-box;
+  -webkit-backdrop-filter: blur(20px) saturate(165%); backdrop-filter: blur(20px) saturate(165%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.75), inset 0 -1px 0 rgba(35,35,35,.04), var(--lp-sombra-contato), var(--lp-sombra-ampla);
+}
+.lp-passos__lista li::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(170deg, rgba(255,255,255,.34) 0%, rgba(255,255,255,.08) 30%, rgba(255,255,255,0) 50%);
+}
+
+/* Caixa final: amarelo sólido com face iluminada e espessura */
+.lp-final__caixa { background: linear-gradient(170deg, #ffdb4a 0%, #ffd21f 40%, #fbcd18 100%); }
+
+@media (prefers-reduced-transparency: reduce) {
+  .lp-ficha, .lp-passos__lista li { background: #fff; border-color: var(--lp-linha); }
+  .lp-ficha--loja { background: var(--lp-amarelo); }
+}
+
+/* Ajustes depois de conferir nos prints:
+   - Desfoque de fundo (vidro) não funciona bem dentro de giro 3D no Chrome. A cena gira só no plano (2D), junta. */
+.lp-hero__visual { perspective: none; }
+.lp-cena { transform: rotate(2deg); }
+@media (max-width: 600px) { .lp-cena { transform: rotate(1.5deg); } }
+.lp-manchas { inset: -8% -16% -4% -16%; }
+.lp-manchas {
+  background:
+    radial-gradient(ellipse 50% 50% at 56% 46%, rgba(var(--lp-luz),.15) 0%, rgba(var(--lp-luz),.12) 25%, rgba(var(--lp-luz),.07) 50%, rgba(var(--lp-luz),.025) 75%, rgba(var(--lp-luz),0) 100%),
+    radial-gradient(ellipse 75% 60% at 60% 60%, rgba(var(--lp-luz),.08) 0%, rgba(var(--lp-luz),.04) 45%, rgba(var(--lp-luz),0) 80%),
+    radial-gradient(ellipse 30% 22% at 40% 16%, rgba(255,252,243,.85) 0%, rgba(255,252,243,.4) 45%, rgba(255,252,243,0) 100%);
+}
+.lp-palco .lp-celular::after { height: 18%; background: linear-gradient(to top, rgba(255,255,255,.25), rgba(255,255,255,0)); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.lp-ficha { -webkit-backdrop-filter: blur(24px) saturate(165%); backdrop-filter: blur(24px) saturate(165%); }
+.lp {
+  --lp-vidro-am-fill: linear-gradient(150deg, rgba(255,228,120,.66) 0%, rgba(var(--lp-luz),.44) 45%, rgba(var(--lp-luz),.30) 80%, rgba(var(--lp-luz),.38) 100%);
+}
+@media (min-width: 960px) { .lp-ficha--loja { right: -9%; } .lp-ficha--fatura { left: -14%; } }
+.lp-manchas {
+  background:
+    radial-gradient(ellipse 30% 34% at 56% 44%, rgba(var(--lp-luz),.15) 0%, rgba(var(--lp-luz),.11) 30%, rgba(var(--lp-luz),.05) 60%, rgba(var(--lp-luz),0) 100%),
+    radial-gradient(ellipse 50% 50% at 56% 46%, rgba(var(--lp-luz),.15) 0%, rgba(var(--lp-luz),.12) 25%, rgba(var(--lp-luz),.07) 50%, rgba(var(--lp-luz),.025) 75%, rgba(var(--lp-luz),0) 100%),
+    radial-gradient(ellipse 26% 30% at 74% 72%, rgba(var(--lp-luz),.15) 0%, rgba(var(--lp-luz),.07) 45%, rgba(var(--lp-luz),0) 100%),
+    radial-gradient(ellipse 75% 60% at 60% 60%, rgba(var(--lp-luz),.08) 0%, rgba(var(--lp-luz),.04) 45%, rgba(var(--lp-luz),0) 80%),
+    radial-gradient(ellipse 30% 22% at 40% 16%, rgba(255,252,243,.85) 0%, rgba(255,252,243,.4) 45%, rgba(255,252,243,0) 100%);
+}

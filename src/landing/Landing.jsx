@@ -136,17 +136,19 @@ export default function Landing() {
           <div className="lp-hero__visual" aria-label="Exemplo: da fatura para a loja">
             <div className="lp-manchas" aria-hidden="true"><span /><span /><span /></div>
             <div className="lp-hero__aneis" aria-hidden="true"><span /><span /><span /></div>
-            <div className="lp-palco">
-              <Celular src="/landing/tela-quem-cobrou.webp" alt="Tela do protótipo: o recibo da compra MP*PADARIABOMDIA mostra a loja Padaria Bom Dia, com certeza alta, conferida na Receita." />
-            </div>
-            <div className="lp-ficha lp-ficha--fatura" aria-hidden="true">
-              <span className="lp-ficha__rotulo">Na fatura</span>
-              <code>MP*PADARIABOMDIA</code>
-            </div>
-            <div className="lp-ficha lp-ficha--loja" aria-hidden="true">
-              <span className="lp-ficha__rotulo">A loja</span>
-              <strong>Padaria Bom Dia</strong>
-              <span className="lp-ficha__ok">CNPJ ativo na Receita</span>
+            <div className="lp-cena">
+              <div className="lp-palco">
+                <Celular src="/landing/tela-quem-cobrou.webp" alt="Tela do protótipo: o recibo da compra MP*PADARIABOMDIA mostra a loja Padaria Bom Dia, com certeza alta, conferida na Receita." />
+              </div>
+              <div className="lp-ficha lp-ficha--fatura" aria-hidden="true">
+                <span className="lp-ficha__rotulo">Na fatura</span>
+                <code>MP*PADARIABOMDIA</code>
+              </div>
+              <div className="lp-ficha lp-ficha--loja" aria-hidden="true">
+                <span className="lp-ficha__rotulo">A loja</span>
+                <strong>Padaria Bom Dia</strong>
+                <span className="lp-ficha__ok">CNPJ ativo na Receita</span>
+              </div>
             </div>
           </div>
           <p className="lp-legenda">Tela do nosso protótipo, imitando o app do C6. Conceito, sem vínculo com o banco.</p>
