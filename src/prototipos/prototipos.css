@@ -1083,13 +1083,6 @@
 /* ---------- Onboarding do protótipo (30/11) ----------
    Linha da dica acima do celular, cartão de boas-vindas e o anel que pulsa onde tocar.
    Sem brilho (glow): o anel é só uma borda que cresce e some. */
-.proto__dica {
-  display: flex; align-items: center; gap: var(--ep-3); width: min(420px, 100%); margin: 0 auto var(--ep-4);
-  padding: var(--ep-3) var(--ep-4); border-radius: 14px; background: #fff; border: 1px solid #e3e3e8;
-  color: #1d1d1f; font-size: 14px; line-height: 1.4;
-}
-.proto__dica strong { font-weight: 700; }
-.proto__dica-icone { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: #FFD21F; color: #232323; }
 .proto__aparelho { position: relative; }
 .proto__intro {
   position: absolute; inset: 0; z-index: 20; display: grid; place-items: center; padding: var(--ep-6);
@@ -1106,27 +1099,33 @@
 .proto__intro-botao:focus-visible { outline: 3px solid #FFD21F; outline-offset: 2px; }
 
 .tem-dica, .c6-destaque, .c6-extrato__item, .c6-opcao { position: relative; }
-.dica-pulso {
-  position: absolute; inset: 3px; border-radius: inherit; pointer-events: none;
-  border: 3px solid #1d1d1f; animation: dica-pulso 1.6s ease-out infinite;
+.dica-alvo { position: absolute; inset: 0; pointer-events: none; }
+
+/* Sala escura: escurece a tela do celular e deixa só o lugar de tocar claro. Sem brilho. */
+.ui-holofote { position: absolute; inset: 0; z-index: 60; pointer-events: none; overflow: hidden; border-radius: inherit; }
+.ui-holofote__furo {
+  position: absolute; box-shadow: 0 0 0 2000px rgba(10,10,12,.62), inset 0 0 0 2px rgba(255,255,255,.95);
+  transition: left .3s ease, top .3s ease, width .3s ease, height .3s ease;
 }
-.c6-extrato__item .dica-pulso, .c6-opcao .dica-pulso { border-radius: 10px; }
-.c6-redondo__bola .dica-pulso { inset: -5px; border-radius: 50%; }
-.ui-botao--principal .dica-pulso { inset: -5px; }
-.c6-destaque .dica-pulso { border-color: #FFD21F; inset: 4px; border-radius: 12px; }
-@keyframes dica-pulso {
-  0% { transform: scale(.96); opacity: 1; }
-  70% { transform: scale(1.03); opacity: .15; }
-  100% { transform: scale(.96); opacity: 1; }
+.ui-holofote__dica {
+  position: absolute; left: 12px; right: 12px; top: 58px; margin: 0;
+  display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 16px;
+  background: #fff; color: #1d1d1f; font-size: 14px; line-height: 1.4; font-family: "DM Sans", system-ui, sans-serif;
+  border: 1px solid #e3e3e8;
 }
-@media (prefers-reduced-motion: reduce) { .dica-pulso { animation: none; } }
+.ui-holofote__dica--embaixo { top: auto; bottom: 40px; }
+.ui-holofote__dica strong { font-weight: 700; }
+.ui-holofote__icone { flex: none; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: #FFD21F; color: #232323; }
+@media (prefers-reduced-motion: reduce) { .ui-holofote__furo { transition: none; } }
+@media (max-width: 480px) {
+  .ui-holofote__dica { top: 12px; }
+  .ui-holofote__dica--embaixo { top: auto; bottom: 16px; }
+}
 
 /* Protótipo dentro da demo (aba "Simular no banco") */
 .proto--embutido { min-height: 0; padding: 0; background: none; display: block; }
 .proto--embutido .proto__faixa-topo { position: static; border-radius: 14px; margin-bottom: var(--ep-4); }
 @media (max-width: 480px) {
-  .proto--com-dica:not(.proto--embutido) .ui-iphone { height: calc(100svh - 40px - 72px); height: calc(100dvh - 40px - 72px); }
-  .proto--com-dica:not(.proto--embutido) .proto__dica { margin: var(--ep-2) var(--ep-3); width: auto; }
   .proto__intro { border-radius: 0; }
   .proto--embutido { padding: 0; }
   .proto--embutido .proto__aparelho { width: 100%; }

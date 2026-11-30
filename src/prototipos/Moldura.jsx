@@ -31,7 +31,7 @@ export default function Moldura({
   useEffect(() => {
     const medir = () => {
       if (window.innerWidth <= 480) return setEscala(1);
-      const sobra = embutido ? 260 : 40 + 48 + 64; // faixa do topo, margens e a linha da dica
+      const sobra = embutido ? 200 : 40 + 48; // faixa do topo e margens
       setEscala(Math.max(0.6, Math.min(embutido ? 0.92 : 1, (window.innerHeight - sobra) / 876)));
     };
     medir();
@@ -86,16 +86,12 @@ export default function Moldura({
           </span>
         </header>
 
-        {dicas && dica && (
-          <p className="proto__dica" role="status">
-            <span className="proto__dica-icone" aria-hidden="true"><HandTap size={18} weight="regular" /></span>
-            <span><strong>Passo {indice + 1} de {telas.length}.</strong> {dica}</span>
-          </p>
-        )}
-
         <div className="proto__palco" style={{ zoom: escala }}>
           <div className="proto__aparelho">
-          <Iphone claro={claro} rotulo={`Tela do celular: ${tela.nome}`}>{children}</Iphone>
+          <Iphone claro={claro} rotulo={`Tela do celular: ${tela.nome}`}
+            sobre={dicas && dica && !intro ? <Holofote dica={dica} passo={`Passo ${indice + 1} de ${telas.length}.`} /> : null}>
+            {children}
+          </Iphone>
           {intro && (
             <div className="proto__intro" role="dialog" aria-modal="false" aria-labelledby="intro-titulo">
               <div className="proto__intro-cartao">
@@ -198,5 +194,77 @@ export default function Moldura({
         </AnimatePresence>
       </div>
     </MotionConfig>
+  );
+}
+
+// ---------- Sala escura (onboarding) ----------
+// Acha a marca ".dica-alvo" na tela do celular, rola a tela até ela (uma vez por alvo)
+// e escurece todo o resto. Só o lugar de tocar fica claro, com uma borda branca fina (sem brilho).
+// A dica fica no topo da tela do celular. Se o alvo estiver lá em cima, a dica desce para baixo.
+// A camada não pega toques: a pessoa toca no app normalmente.
+function Holofote({ dica, passo }) {
+  const ref = useRef(null);
+  const [furo, setFuro] = useState(null);
+  const [embaixo, setEmbaixo] = useState(false);
+  useEffect(() => {
+    const tela = ref.current?.parentElement;
+    if (!tela) return;
+    const menos = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let ultimoAlvo = null;
+    let espera = null;
+    let anterior = "";
+    function rolar(alvo) {
+      const caixa = alvo.closest(".ui-rolagem");
+      if (!caixa) return;
+      const c = caixa.getBoundingClientRect();
+      const a = alvo.getBoundingClientRect();
+      const z = c.height / caixa.clientHeight || 1;
+      const topo = (a.top - c.top) / z;
+      const alt = a.height / z;
+      // Já está bem visível (fora da área da dica)? Não rola.
+      if (topo > 150 && topo + alt < caixa.clientHeight - 90) return;
+      caixa.scrollTo({ top: caixa.scrollTop + topo - caixa.clientHeight / 2 + alt / 2, behavior: menos ? "auto" : "smooth" });
+    }
+    function medir() {
+      const alvos = [...tela.querySelectorAll(".dica-alvo")].filter((a) => a.getClientRects().length);
+      if (!alvos.length) { if (anterior !== "") { anterior = ""; setFuro(null); setEmbaixo(false); } ultimoAlvo = null; return; }
+      const chave = alvos.map((a) => a.parentElement.textContent).join("|");
+      if (chave !== ultimoAlvo) {
+        ultimoAlvo = chave;
+        clearTimeout(espera);
+        espera = setTimeout(() => rolar(alvos[0].parentElement), 450);
+      }
+      const t = tela.getBoundingClientRect();
+      const z = t.width / tela.offsetWidth || 1;
+      let l = Infinity, tp = Infinity, r = -Infinity, b = -Infinity;
+      alvos.forEach((a) => {
+        const q = a.parentElement.getBoundingClientRect();
+        l = Math.min(l, q.left); tp = Math.min(tp, q.top); r = Math.max(r, q.right); b = Math.max(b, q.bottom);
+      });
+      const raio = getComputedStyle(alvos[0].parentElement).borderRadius;
+      const f = {
+        x: Math.round((l - t.left) / z) - 6, y: Math.round((tp - t.top) / z) - 6,
+        w: Math.round((r - l) / z) + 12, h: Math.round((b - tp) / z) + 12,
+        raio: alvos.length === 1 && raio.includes("50%") ? "50%" : alvos.length === 1 && parseFloat(raio) > 0 ? `${parseFloat(raio) + 6}px` : "14px",
+      };
+      const nova = JSON.stringify(f);
+      if (nova !== anterior) { anterior = nova; setFuro(f); setEmbaixo(f.y < 190); }
+    }
+    medir();
+    const id = setInterval(medir, 120);
+    return () => { clearInterval(id); clearTimeout(espera); };
+  }, []);
+
+  return (
+    <div ref={ref} className="ui-holofote" aria-hidden={false}>
+      {furo && (
+        <span className="ui-holofote__furo" aria-hidden="true"
+          style={{ left: furo.x, top: furo.y, width: furo.w, height: furo.h, borderRadius: furo.raio }} />
+      )}
+      <p className={`ui-holofote__dica${embaixo ? " ui-holofote__dica--embaixo" : ""}`} role="status">
+        <span className="ui-holofote__icone" aria-hidden="true"><HandTap size={18} weight="regular" /></span>
+        <span><strong>{passo}</strong> {dica}</span>
+      </p>
+    </div>
   );
 }

@@ -48,14 +48,14 @@ const COMPRAS = [
   ] },
 ];
 
-// Dica de onboarding: um anel que pulsa por cima do lugar onde a pessoa deve tocar (sem brilho).
-// Quem pediu menos movimento no sistema vê o anel parado.
-function Pulso() { return <span className="dica-pulso" aria-hidden="true" />; }
+// Dica de onboarding: marca o lugar onde a pessoa deve tocar. A Moldura acha esta marca,
+// rola a tela até ela e escurece o resto da tela ("sala escura"), deixando só este lugar claro.
+function Pulso() { return <span className="dica-alvo" aria-hidden="true" />; }
 
 // Texto da dica que aparece acima do celular, em cada tela.
 function textoDica(tela, fase, erro) {
   if (tela === "inicio") return "Toque em \"Não reconhece uma compra?\".";
-  if (tela === "cartao") return "Role a fatura para baixo e toque na compra de nome estranho \"MP*PADARIABOMDIA\".";
+  if (tela === "cartao") return "Toque na compra de nome estranho \"MP*PADARIABOMDIA\".";
   if (tela === "detalhe") {
     if (fase === "inicial") return "Toque em \"Quem cobrou?\". A API vai procurar a loja.";
     if (fase === "analisando") return "Aguarde. A API está procurando a loja.";
@@ -578,7 +578,7 @@ export function Detalhe({ erro, caso, movida, aoMover, aoTentarDeNovo, aoVoltar,
               </>
             ) : (
               <>
-                <Toque className="ui-botao ui-botao--contorno tem-dica" onClick={aoContestar}>Não reconheço{dicas && <Pulso />}</Toque>
+                <Toque className="ui-botao ui-botao--contorno" onClick={aoContestar}>Não reconheço</Toque>
               </>
             )}
           </div>
