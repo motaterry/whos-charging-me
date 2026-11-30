@@ -227,7 +227,7 @@ function C6Barra({ titulo, aoVoltar, rotuloVoltar = "Voltar" }) {
 }
 
 // Caixa com borda fina, como "Número do cartão" no app do C6.
-function C6Caixa({ rotulo, children, acao }) {
+export function C6Caixa({ rotulo, children, acao }) {
   return (
     <div className="c6-caixa">
       <span className="c6-caixa__texto"><small>{rotulo}</small><strong>{children}</strong></span>
