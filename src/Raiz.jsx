@@ -1,17 +1,20 @@
 // Escolhe a página pelo endereço depois do "#".
-// "#/demo" abre a ferramenta (digitar o nome ou simular banco). "#/prototipos..." abre os protótipos.
+// "#/demo" abre a ferramenta na aba "Testar API". "#/demo/banco" abre na aba "Simular no banco" (o protótipo do app do banco).
+// Endereços antigos "#/prototipos..." levam para "#/demo/banco" (Terry, 30/11: os materiais não usam mais o endereço antigo).
 // Qualquer outro endereço abre a página inicial para bancos (Landing).
 // Usamos "#" para não precisar mudar nada na Vercel.
 import { useEffect, useState } from "react";
 import App from "./App.jsx";
 import Landing from "./landing/Landing.jsx";
-import Inicio from "./prototipos/Inicio.jsx";
-import Cenario1 from "./prototipos/Cenario1.jsx";
-import Cenario2 from "./prototipos/Cenario2.jsx";
 import "./prototipos/prototipos.css";
 
 function lerEndereco() {
-  return window.location.hash.replace(/^#/, "") || "/";
+  const e = window.location.hash.replace(/^#/, "") || "/";
+  if (e.startsWith("/prototipos")) {
+    window.history.replaceState(null, "", "#/demo/banco");
+    return "/demo/banco";
+  }
+  return e;
 }
 
 export default function Raiz() {
@@ -27,9 +30,6 @@ export default function Raiz() {
     return () => window.removeEventListener("hashchange", mudou);
   }, []);
 
-  if (endereco === "/prototipos/cenario-1") return <Cenario1 />;
-  if (endereco === "/prototipos/cenario-2") return <Cenario2 />;
-  if (endereco.startsWith("/prototipos")) return <Inicio />;
   if (endereco === "/demo") return <App key="api" />;
   if (endereco === "/demo/banco") return <App key="banco" modoInicial="banco" />;
   return <Landing />;

@@ -452,7 +452,7 @@ export default function Landing() {
           <p>Projeto do HackBrasil 2026, por Tercio Rodrigues Mota e Aline Costa.</p>
           <nav aria-label="Links do rodapé">
             <a href="#/demo">Demo</a>
-            <a href="#/prototipos">Protótipos</a>
+            <a href="#/demo/banco">Simular no banco</a>
             <a href={REPO} target="_blank" rel="noreferrer">Código no GitHub</a>
           </nav>
         </div>

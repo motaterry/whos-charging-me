@@ -1,4 +1,4 @@
-// Animação do topo da landing: a jornada do protótipo de verdade (/#/prototipos/cenario-1), tocando sozinha.
+// Animação do topo da landing: a jornada do protótipo de verdade (/#/demo/banco), tocando sozinha.
 // Usa as mesmas telas do protótipo (Cartao e Detalhe), não uma cópia simplificada.
 // 1) Fatura do cartão  2) A tela rola até PAG*ROSAMARIAPEREIRA e "toca" nela  3) Recibo da compra
 // 4) "Toca" em "Quem cobrou?"  5) Passos da busca  6) Loja achada com o selo de certeza animado.
