@@ -35,15 +35,15 @@ O site é feito em **React** (uma biblioteca para montar telas com peças reutil
 
 ## Testes e custo
 
-Testamos 10 nomes reais de faturas, de compras em Uberlândia. A resposta certa veio do Pix no extrato, que mostra o nome oficial e o CNPJ da mesma loja.
+Testamos 30 nomes reais de faturas, de compras em Uberlândia. Nos 10 primeiros, a resposta certa veio do Pix no extrato, que mostra o nome oficial e o CNPJ da mesma loja. Nos outros 20, a pessoa dona da fatura conferiu cada loja. Detalhes em `hackbrasil/testes-30.md` (pasta do projeto).
 
-| | Só Claude (26/11) | Só DeepSeek (29/11) | Cascata (29/11) |
+| | Só Claude | Só DeepSeek | Cascata |
 |---|---|---|---|
-| Acerto do CNPJ | 8 de 10 | 5 de 10 | **8 de 10** |
-| Tempo médio | 13 s | 3,7 s | **6,5 s** |
-| Custo por consulta (estimativa) | cerca de US$ 0,11 | menos de US$ 0,01 | **cerca de US$ 0,05** |
+| Lojas certas | 25 de 30 | 5 de 10 (só nos 10 primeiros) | **25 de 30 (83%)** |
+| Tempo médio | cerca de 11 s | 3,7 s (só nos 10 primeiros) | **cerca de 8 s** |
+| Custo por consulta (estimativa) | cerca de US$ 0,11 | menos de US$ 0,01 | **cerca de US$ 0,05** (medido nos 10 primeiros) |
 
-Na cascata, a DeepSeek resolveu 6 casos sozinha. O Claude entrou em 4 e acertou 3.
+Na cascata, a DeepSeek resolveu sozinha 16 dos 30 casos (6 dos 10 primeiros e 10 dos 20 novos). Nos 20 novos, as 3 sem loja vieram com certeza baixa: a ferramenta avisou que não sabia.
 
 **Custo total da solução (estimativa):**
 
