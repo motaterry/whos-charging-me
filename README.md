@@ -121,6 +121,8 @@ O código usa a licença [PolyForm Noncommercial 1.0.0](LICENSE).
 
 Os slides do pitch do HackBrasil 2026 estão em PDF: [docs/pitch/merchant-match-pitch-slides.pdf](docs/pitch/merchant-match-pitch-slides.pdf).
 
+A documentação do produto (visão, escopo, testes, LGPD, latência e limites do protótipo) também está em PDF: [docs/documentacao/merchant-match-api-documentacao.pdf](docs/documentacao/merchant-match-api-documentacao.pdf).
+
 ## Time
 
 Tercio Rodrigues Mota e Aline Costa.
