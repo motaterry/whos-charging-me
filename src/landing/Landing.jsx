@@ -38,19 +38,48 @@ const PERGUNTAS = [
   },
 ];
 
-// Faz as seções aparecerem com um leve movimento quando entram na tela.
+// Faz as seções aparecerem quando entram na tela (sobem e ganham opacidade, em sequência).
+// Os números marcados com data-contar contam de 0 até o valor final.
+// Quem pede menos movimento no sistema vê tudo pronto, sem animação.
+const MENOS_MOVIMENTO = () => window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+
+function contar(el) {
+  const final = el.dataset.final || el.textContent;
+  el.dataset.final = final;
+  el.setAttribute("aria-label", final);
+  const m = final.match(/\d+(?:,\d+)?/);
+  if (!m || MENOS_MOVIMENTO()) return;
+  const alvo = parseFloat(m[0].replace(",", "."));
+  const casas = (m[0].split(",")[1] || "").length;
+  const antes = final.slice(0, m.index), depois = final.slice(m.index + m[0].length);
+  const dur = 1400, t0 = performance.now();
+  const passo = (t) => {
+    const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+    el.textContent = antes + (alvo * e).toFixed(casas).replace(".", ",") + depois;
+    if (k < 1) requestAnimationFrame(passo); else el.textContent = final;
+  };
+  el.textContent = antes + (0).toFixed(casas).replace(".", ",") + depois;
+  requestAnimationFrame(passo);
+}
+
 function useAparecer() {
   useEffect(() => {
     const itens = document.querySelectorAll(".lp [data-aparecer]");
-    if (!("IntersectionObserver" in window)) {
-      itens.forEach((el) => el.classList.add("visivel"));
-      return;
-    }
+    // Itens irmãos entram em sequência, um pouco depois do anterior
+    itens.forEach((el) => {
+      const irmaos = [...(el.parentElement?.children || [])].filter((x) => x.hasAttribute("data-aparecer"));
+      el.style.setProperty("--lp-atraso", `${Math.min(irmaos.indexOf(el), 5) * 90}ms`);
+    });
+    const mostrar = (el) => {
+      el.classList.add("visivel");
+      el.querySelectorAll("[data-contar]").forEach(contar);
+    };
+    if (!("IntersectionObserver" in window)) { itens.forEach(mostrar); return; }
     const obs = new IntersectionObserver(
       (entradas) => entradas.forEach((e) => {
-        if (e.isIntersecting) { e.target.classList.add("visivel"); obs.unobserve(e.target); }
+        if (e.isIntersecting) { mostrar(e.target); obs.unobserve(e.target); }
       }),
-      { rootMargin: "0px 0px -10% 0px" }
+      { rootMargin: "0px 0px -12% 0px" }
     );
     itens.forEach((el) => obs.observe(el));
     return () => obs.disconnect();
@@ -184,22 +213,22 @@ export default function Landing() {
             <h2 id="numeros-titulo" className="lp-numeros__titulo" data-aparecer>Quem não lembra a compra, liga. E ligação custa.</h2>
             <ul className="lp-numeros__lista">
               <li data-aparecer>
-                <strong>97 mi</strong>
+                <strong data-contar>97 mi</strong>
                 <span>ligações para os bancos em 2025.</span>
                 <a href={FONTE_FEBRABAN} target="_blank" rel="noreferrer">Fonte: Febraban, Relatório de Ouvidorias 2025</a>
               </li>
               <li data-aparecer>
-                <strong>1 em 3</strong>
+                <strong data-contar>1 em 3</strong>
                 <span>dessas ligações era sobre cartão de crédito, o assunto número 1.</span>
                 <a href={FONTE_FEBRABAN} target="_blank" rel="noreferrer">Fonte: Febraban, Relatório de Ouvidorias 2025</a>
               </li>
               <li data-aparecer>
-                <strong>78%</strong>
+                <strong data-contar>78%</strong>
                 <span>das pessoas ligam para o banco quando não reconhecem uma compra.</span>
                 <a href={FONTE_MASTERCARD} target="_blank" rel="noreferrer">Fonte: Mastercard e Kantar, 2021</a>
               </li>
               <li data-aparecer>
-                <strong>253,8 mi</strong>
+                <strong data-contar>253,8 mi</strong>
                 <span>cartões de crédito ativos no Brasil.</span>
                 <a href={FONTE_BCB} target="_blank" rel="noreferrer">Fonte: Banco Central, 2º semestre de 2025</a>
               </li>
@@ -311,9 +340,9 @@ export default function Landing() {
               </p>
             </div>
             <ul className="lp-prova__lista">
-              <li data-aparecer><strong>25 de 30</strong><span>lojas certas</span></li>
-              <li data-aparecer><strong>~8 s</strong><span>em média por consulta</span></li>
-              <li data-aparecer><strong>US$ 0,05</strong><span>de custo por consulta</span></li>
+              <li data-aparecer><strong data-contar>25 de 30</strong><span>lojas certas</span></li>
+              <li data-aparecer><strong data-contar>~8 s</strong><span>em média por consulta</span></li>
+              <li data-aparecer><strong data-contar>US$ 0,05</strong><span>de custo por consulta</span></li>
             </ul>
           </div>
         </section>

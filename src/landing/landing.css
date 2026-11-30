@@ -889,3 +889,16 @@
    Título do hero em ExtraBold (800). */
 .lp h1, .lp h2, .lp h3 { font-family: var(--lp-headline); }
 .lp .lp-hero__titulo { font-weight: 800; letter-spacing: -0.03em; }
+
+/* Entrada das seções ao rolar, mais visível (Terry, 30/11): sobem 40px, em sequência, com curva suave.
+   Quem pede menos movimento vê tudo pronto. */
+@media (prefers-reduced-motion: no-preference) {
+  .lp [data-aparecer] {
+    opacity: 0; transform: translateY(40px);
+    transition: opacity 700ms cubic-bezier(0.22, 1, 0.36, 1), transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--lp-atraso, 0ms);
+  }
+  .lp [data-aparecer].visivel { opacity: 1; transform: none; }
+}
+/* Números que contam: largura fixa por dígito, para o texto não tremer */
+.lp [data-contar] { font-variant-numeric: tabular-nums; }
