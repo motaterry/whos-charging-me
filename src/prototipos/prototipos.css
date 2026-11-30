@@ -1079,3 +1079,58 @@
 /* "Quem cobrou?" desativado depois que a busca começa (Terry, 30/11): a busca já foi feita, não dá para tocar de novo */
 .c6-redondo:disabled { cursor: default; color: #8e8e93; }
 .c6-redondo--destaque:disabled .c6-redondo__bola { background: #f0f0f2; color: #aeaeb2; box-shadow: none; }
+
+/* ---------- Onboarding do protótipo (30/11) ----------
+   Linha da dica acima do celular, cartão de boas-vindas e o anel que pulsa onde tocar.
+   Sem brilho (glow): o anel é só uma borda que cresce e some. */
+.proto__dica {
+  display: flex; align-items: center; gap: var(--ep-3); width: min(420px, 100%); margin: 0 auto var(--ep-4);
+  padding: var(--ep-3) var(--ep-4); border-radius: 14px; background: #fff; border: 1px solid #e3e3e8;
+  color: #1d1d1f; font-size: 14px; line-height: 1.4;
+}
+.proto__dica strong { font-weight: 700; }
+.proto__dica-icone { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: #FFD21F; color: #232323; }
+.proto__aparelho { position: relative; }
+.proto__intro {
+  position: absolute; inset: 0; z-index: 20; display: grid; place-items: center; padding: var(--ep-6);
+  background: rgba(20,20,22,.55); border-radius: 64px;
+}
+.proto__intro-cartao { width: min(330px, 100%); padding: var(--ep-6); border-radius: 22px; background: #fff; color: #1d1d1f; text-align: left; }
+.proto__intro-icone { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: #FFD21F; color: #232323; margin-bottom: var(--ep-3); }
+.proto__intro h2 { margin: 0 0 var(--ep-3); font-size: 20px; font-weight: 700; letter-spacing: -0.3px; }
+.proto__intro ol { margin: 0 0 var(--ep-5); padding-left: 20px; display: grid; gap: var(--ep-2); font-size: 15px; line-height: 1.45; }
+.proto__intro-botao {
+  width: 100%; min-height: 48px; border: 0; border-radius: 99px; background: #1d1d1f; color: #fff;
+  font: inherit; font-size: 16px; font-weight: 600; cursor: pointer;
+}
+.proto__intro-botao:focus-visible { outline: 3px solid #FFD21F; outline-offset: 2px; }
+
+.tem-dica, .c6-destaque, .c6-extrato__item, .c6-opcao { position: relative; }
+.dica-pulso {
+  position: absolute; inset: 3px; border-radius: inherit; pointer-events: none;
+  border: 3px solid #1d1d1f; animation: dica-pulso 1.6s ease-out infinite;
+}
+.c6-extrato__item .dica-pulso, .c6-opcao .dica-pulso { border-radius: 10px; }
+.c6-redondo__bola .dica-pulso { inset: -5px; border-radius: 50%; }
+.ui-botao--principal .dica-pulso { inset: -5px; }
+.c6-destaque .dica-pulso { border-color: #FFD21F; inset: 4px; border-radius: 12px; }
+@keyframes dica-pulso {
+  0% { transform: scale(.96); opacity: 1; }
+  70% { transform: scale(1.03); opacity: .15; }
+  100% { transform: scale(.96); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .dica-pulso { animation: none; } }
+
+/* Protótipo dentro da demo (aba "Simular no banco") */
+.proto--embutido { min-height: 0; padding: 0; background: none; display: block; }
+.proto--embutido .proto__faixa-topo { position: static; border-radius: 14px; margin-bottom: var(--ep-4); }
+@media (max-width: 480px) {
+  .proto--com-dica:not(.proto--embutido) .ui-iphone { height: calc(100svh - 40px - 72px); height: calc(100dvh - 40px - 72px); }
+  .proto--com-dica:not(.proto--embutido) .proto__dica { margin: var(--ep-2) var(--ep-3); width: auto; }
+  .proto__intro { border-radius: 0; }
+  .proto--embutido { padding: 0; }
+  .proto--embutido .proto__aparelho { width: 100%; }
+  .proto--embutido .ui-iphone { width: 100%; height: 78svh; border-radius: 20px; overflow: hidden; border: 1px solid #e3e3e8; }
+  .proto--embutido .ui-iphone__tela { border-radius: 20px; }
+  .proto--embutido .proto__intro { border-radius: 20px; }
+}

@@ -28,9 +28,8 @@ export const RESPOSTA_PADARIA = {
 
 // O que o banco manda e o que recebe (para mostrar ao júri, em "ver por trás").
 export const API_PEDIDO = {
+  // Só o nome da fatura e o local da compra. Nada do cliente, nem valor ou data (documentação, seção 3.5).
   nome_fatura: "MP*PADARIABOMDIA",
-  valor: 32.5,
-  data: "2026-11-24",
   local: { cidade: "Cidade Exemplo", lat: -10.0001, lon: -40.0002 },
 };
 export const API_RESPOSTA = {

@@ -8,13 +8,19 @@
 import { useEffect, useRef, useState } from "react";
 import { MotionConfig, motion, AnimatePresence } from "motion/react";
 import Iphone from "./ui/Iphone.jsx";
+import { HandTap } from "@phosphor-icons/react";
 
 const MOLA = { type: "spring", stiffness: 420, damping: 38, mass: 0.9 };
 
 export default function Moldura({
   titulo, subtitulo, telas, atual, irPara, aoVoltar, podeVoltar, aoRecomecar,
   nota, erros = [], erroAtual, claro = true, aviso, children,
+  // Onboarding: "dica" é o texto do próximo toque (aparece acima do celular). "dicas" liga e desliga as dicas.
+  // "boasVindas" mostra, na primeira vez, um cartão que explica como usar o protótipo.
+  // "embutido": o protótipo fica dentro de outra página (a demo), sem ocupar a tela toda.
+  dica, dicas = false, aoDicas, boasVindas = false, embutido = false,
 }) {
+  const [intro, setIntro] = useState(boasVindas);
   const indice = Math.max(0, telas.findIndex((t) => t.id === atual));
   const tela = telas[indice];
   const [guia, setGuia] = useState(false);
@@ -23,11 +29,15 @@ export default function Moldura({
   // No computador, o celular diminui para caber inteiro na altura da janela (sem rolar a página).
   const [escala, setEscala] = useState(1);
   useEffect(() => {
-    const medir = () => setEscala(window.innerWidth <= 480 ? 1 : Math.min(1, (window.innerHeight - 40 - 48) / 876));
+    const medir = () => {
+      if (window.innerWidth <= 480) return setEscala(1);
+      const sobra = embutido ? 260 : 40 + 48 + 64; // faixa do topo, margens e a linha da dica
+      setEscala(Math.max(0.6, Math.min(embutido ? 0.92 : 1, (window.innerHeight - sobra) / 876)));
+    };
     medir();
     window.addEventListener("resize", medir);
     return () => window.removeEventListener("resize", medir);
-  }, []);
+  }, [embutido]);
   const fechar = () => { setGuia(false); botaoGuia.current?.focus(); };
   const escolher = (acao) => () => { acao(); setGuia(false); };
 
@@ -42,12 +52,14 @@ export default function Moldura({
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="proto">
+      <div className={`proto${embutido ? " proto--embutido" : ""}${dicas && dica ? " proto--com-dica" : ""}`}>
         <header className="proto__faixa-topo">
-          <a className="proto__sair" href="#/">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
-            Sair<span className="proto__faixa-texto"> do protótipo</span>
-          </a>
+          {embutido ? <span /> : (
+            <a className="proto__sair" href="#/">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
+              Sair<span className="proto__faixa-texto"> do protótipo</span>
+            </a>
+          )}
           <button type="button" className="proto__onde-faixa" onClick={() => setGuia(true)} aria-label={`Tela ${indice + 1} de ${telas.length}: ${tela.nome}. Abrir guia`}>
             <span className="proto__onde-num">{indice + 1}/{telas.length}</span>
             <AnimatePresence mode="wait" initial={false}>
@@ -57,7 +69,13 @@ export default function Moldura({
             </AnimatePresence>
           </button>
           <span className="proto__faixa-direita">
-            {aviso && <span className="proto__aviso-conceito">{aviso}</span>}
+            {aviso && !embutido && <span className="proto__aviso-conceito">{aviso}</span>}
+            {aoDicas && (
+              <button type="button" className="proto__faixa-botao" onClick={() => aoDicas(!dicas)} aria-pressed={dicas}>
+                <HandTap size={14} weight="regular" aria-hidden="true" />
+                <span className="proto__faixa-texto">{dicas ? "Esconder dicas" : "Mostrar dicas"}</span>
+              </button>
+            )}
             <button type="button" className="proto__faixa-botao" onClick={aoRecomecar} disabled={!podeVoltar && !erroAtual} aria-label="Recomeçar do início">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 109-9 9.5 9.5 0 00-6.7 2.7L3 8 M3 3v5h5" /></svg>
               <span className="proto__faixa-texto">Recomeçar</span>
@@ -68,8 +86,32 @@ export default function Moldura({
           </span>
         </header>
 
+        {dicas && dica && (
+          <p className="proto__dica" role="status">
+            <span className="proto__dica-icone" aria-hidden="true"><HandTap size={18} weight="regular" /></span>
+            <span><strong>Passo {indice + 1} de {telas.length}.</strong> {dica}</span>
+          </p>
+        )}
+
         <div className="proto__palco" style={{ zoom: escala }}>
+          <div className="proto__aparelho">
           <Iphone claro={claro} rotulo={`Tela do celular: ${tela.nome}`}>{children}</Iphone>
+          {intro && (
+            <div className="proto__intro" role="dialog" aria-modal="false" aria-labelledby="intro-titulo">
+              <div className="proto__intro-cartao">
+                <span className="proto__intro-icone" aria-hidden="true"><HandTap size={32} weight="regular" /></span>
+                <h2 id="intro-titulo">Como usar este protótipo</h2>
+                <ol>
+                  <li>Este é o app de um banco. Toque na tela como no seu celular.</li>
+                  <li>O círculo que pulsa mostra onde tocar.</li>
+                  <li>A dica acima do celular diz o próximo passo.</li>
+                  <li>Em "Guia", veja todas as telas e os casos de erro.</li>
+                </ol>
+                <button type="button" className="proto__intro-botao" onClick={() => setIntro(false)} autoFocus={!embutido}>Começar</button>
+              </div>
+            </div>
+          )}
+          </div>
         </div>
 
         <AnimatePresence>

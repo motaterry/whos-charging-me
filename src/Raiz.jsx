@@ -30,6 +30,7 @@ export default function Raiz() {
   if (endereco === "/prototipos/cenario-1") return <Cenario1 />;
   if (endereco === "/prototipos/cenario-2") return <Cenario2 />;
   if (endereco.startsWith("/prototipos")) return <Inicio />;
-  if (endereco === "/demo") return <App />;
+  if (endereco === "/demo") return <App key="api" />;
+  if (endereco === "/demo/banco") return <App key="banco" modoInicial="banco" />;
   return <Landing />;
 }

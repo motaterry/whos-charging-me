@@ -6,14 +6,18 @@ Projeto do hackathon HackBrasil 2026.
 
 **O problema:** a pessoa vê um nome estranho na fatura do cartão (ex.: `MP*CASADOPAODEQUEIJO`) e não sabe que compra é essa.
 
-**A solução:** a pessoa digita o nome. O site descobre qual é a loja, mostra a fonte e o quanto tem certeza, e sugere uma categoria. Se a pessoa não reconhecer a compra, o site ajuda a contestar.
+**A solução:** uma API para bancos (B2B). O banco manda o nome que aparece na fatura e, quando tiver, a cidade da compra. A API sugere qual é a loja, mostra as fontes e o quanto tem certeza, e sugere uma categoria. É uma sugestão, não uma confirmação: a API não decide se a compra é legítima nem se a pessoa deve contestar.
+
+No site, a página `/#/demo` mostra a API funcionando: dá para digitar o nome ou simular o banco.
 
 ## Como funciona
 
 1. **Limpar o nome.** Tiramos o prefixo da maquininha (ex.: `MP*` = Mercado Pago).
 2. **Achar a loja.** A IA procura na internet o nome + a cidade e tenta achar o CNPJ, em cascata: primeiro a DeepSeek, rápida e barata. Se a Receita não confirmar o CNPJ, ou se a certeza for baixa, o Claude (pelo OpenRouter) tenta de novo.
-3. **Conferir na Receita.** Confirmamos o CNPJ na [BrasilAPI](https://brasilapi.com.br), que usa dados públicos da Receita Federal.
-4. **Mostrar o resultado.** Loja, endereço, fonte e grau de certeza.
+3. **Conferir na Receita.** Confirmamos o CNPJ em dados públicos da Receita Federal, nesta ordem: [BrasilAPI](https://brasilapi.com.br), CNPJ.ws e CNPJá (uma é reserva da outra, até 4 segundos cada). Depois comparamos a cidade da Receita com a cidade da compra.
+4. **Mostrar o resultado.** Loja, categoria, fontes e grau de certeza (alta, média ou baixa). Para empresa comum, endereço e telefone da Receita. Para MEI, só os 2 primeiros nomes do dono, o bairro e a cidade.
+
+O protótipo não usa nenhuma API do Google. O mapa usa o Nominatim (OpenStreetMap).
 
 ## Arquivos
 
@@ -43,7 +47,11 @@ Testamos 30 nomes reais de faturas, de compras em Uberlândia. Nos 10 primeiros,
 | Tempo médio | cerca de 11 s | 3,7 s (só nos 10 primeiros) | **cerca de 8 s** |
 | Custo por consulta (estimativa) | cerca de US$ 0,11 | menos de US$ 0,01 | **cerca de US$ 0,05** (medido nos 10 primeiros) |
 
-Na cascata, a DeepSeek resolveu sozinha 16 dos 30 casos (6 dos 10 primeiros e 10 dos 20 novos). Nos 20 novos, as 3 sem loja vieram com certeza baixa: a ferramenta avisou que não sabia.
+Na cascata, a DeepSeek resolveu sozinha 16 dos 30 casos (6 dos 10 primeiros e 10 dos 20 novos). Nos 20 novos, a certeza veio alta em 16 e baixa em 4. As 3 sem loja vieram com certeza baixa: a ferramenta avisou que não sabia. Nenhuma loja errada veio com certeza alta.
+
+Os 5 erros foram casos sem loja encontrada, como um MEI que vende por maquininha e a filial de uma rede. Ponto a melhorar: no Skinão (bar e churrascaria), a marca veio certa, mas cada rodada indicou um CNPJ diferente.
+
+A amostra é pequena e não tem marketplace, delivery, assinatura nem compra internacional. O resultado mostra o protótipo de hoje, não a precisão em produção.
 
 **Custo total da solução (estimativa):**
 
@@ -51,6 +59,20 @@ Na cascata, a DeepSeek resolveu sozinha 16 dos 30 casos (6 dos 10 primeiros e 10
 - Fixo: hospedagem na Vercel, plano Pro, US$ 20 por mês.
 - Grátis: dados da Receita (BrasilAPI, CNPJ.ws e CNPJá) e mapa (OpenStreetMap).
 - 1.000 consultas por mês: cerca de US$ 70.
+
+## Privacidade (LGPD)
+
+- A API não recebe nome, CPF, número do cartão, valor da compra nem histórico do cliente. Só o nome da fatura e a cidade (ou o endereço) da compra.
+- MEI: mostramos só os 2 primeiros nomes do dono, o bairro e a cidade. Sem sobrenome, CPF, telefone ou rua.
+- A DeepSeek recebe só o nome da fatura, a maquininha e a cidade. Ela é uma empresa chinesa e guarda os dados na China. Isso é transferência internacional, que o banco avalia pela LGPD. Se o banco não aceitar, a cascata pode usar só o Claude ou outro fornecedor aprovado.
+
+## Limites atuais do protótipo
+
+- As fontes grátis de CNPJ aceitam poucas consultas (cerca de 3 a 5 por minuto). Em produção, será preciso uma fonte paga ou uma cópia própria da base da Receita.
+- A API ainda não pede chave do banco. Autenticação e limite por cliente ficam para a produção.
+- A resposta traz certeza, loja, CNPJ conferido e fontes. Os estados "identificado", "ambíguo" e "sem resultado" ainda não estão no código.
+- A IA pode dar respostas diferentes em rodadas diferentes (caso Skinão).
+- Não há SLA (acordo de tempo de resposta e tempo no ar). O código espera no máximo 55 segundos por IA.
 
 ## API para bancos
 
