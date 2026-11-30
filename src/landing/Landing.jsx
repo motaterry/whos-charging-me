@@ -262,7 +262,7 @@ export default function Landing() {
               </p>
             </div>
             <div className="lp-ganho__visual lp-ganho__visual--celular">
-              <Celular src="/landing/tela-inicio-banco.webp" alt="Tela inicial do protótipo no estilo do app do C6, com o destaque: Não reconhece uma compra? Descubra quem cobrou antes de contestar." />
+              <Celular src="/landing/tela-quem-cobrou.webp" alt="Recibo da compra no protótipo no estilo do app do C6, depois da busca: na fatura aparece MP*PADARIABOMDIA e a tela mostra a loja Padaria Bom Dia, padaria e confeitaria, conferida na Receita, com certeza alta." />
             </div>
           </div>
 
