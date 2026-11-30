@@ -88,6 +88,21 @@ export default function Landing() {
 
   const fechar = () => setMenuAberto(false);
 
+  // A pill do menu fica mais opaca quando passa sobre a faixa escura, para o texto continuar legível.
+  const [sobreEscuro, setSobreEscuro] = useState(false);
+  useEffect(() => {
+    const ver = () => {
+      const faixa = document.querySelector(".lp-numeros");
+      if (!faixa) return;
+      const r = faixa.getBoundingClientRect();
+      setSobreEscuro(r.top < 48 && r.bottom > 48);
+    };
+    ver();
+    window.addEventListener("scroll", ver, { passive: true });
+    window.addEventListener("resize", ver);
+    return () => { window.removeEventListener("scroll", ver); window.removeEventListener("resize", ver); };
+  }, []);
+
   return (
     <div className="lp">
       <a className="lp-pular" href="#conteudo" onClick={(e) => { e.preventDefault(); document.getElementById("conteudo")?.focus(); }}>
@@ -95,7 +110,7 @@ export default function Landing() {
       </a>
 
       {/* 1. Menu fixo */}
-      <header className="lp-nav">
+      <header className={`lp-nav${sobreEscuro ? " lp-nav--sobre-escuro" : ""}`}>
         <div className="lp-nav__dentro">
           <a href="#/" className="lp-nav__logo" aria-label="Merchant Match, início">
             <img src={logo} alt="Merchant Match" width="124" height="50" />
