@@ -149,7 +149,7 @@ export default function Landing() {
           <div className="lp-hero__texto" data-aparecer>
             <p className="lp-etiqueta">API para bancos e emissores de cartão</p>
             <h1 className="lp-hero__titulo">
-              A compra era dele. Ele só <mark>não lembra</mark>.
+              A compra era dele. Ele só não lembra.
             </h1>
             <p className="lp-hero__sub">
               Muitas vezes, o nome estranho na fatura é de uma compra que o próprio cliente fez. A Merchant Match mostra a loja real,
