@@ -61,6 +61,7 @@ function useAparecer() {
 function BotaoVidro({ href, pequeno, children }) {
   return (
     <span className={`lp-vb${pequeno ? " lp-vb--p" : ""}`}>
+      <span className="lp-vb__mancha" aria-hidden="true" />
       <a className="lp-vb__b" href={href}><span className="lp-vb__t">{children}</span></a>
       <span className="lp-vb__s" aria-hidden="true" />
     </span>

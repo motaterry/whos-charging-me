@@ -803,3 +803,21 @@
 .lp-nav__links .lp-vb { margin-left: var(--lp-e2); }
 .lp-nav__links.aberto .lp-vb { margin: var(--lp-e2) 0 0; align-self: stretch; }
 .lp-nav__links.aberto .lp-vb__t { justify-content: center; }
+
+/* Mancha amarela desfocada atrás do vidro, dentro do botão (ideia da Terry, 30/11).
+   O vidro continua transparente; o amarelo vem de trás, como luz vista através dele. */
+.lp-vb__mancha {
+  position: absolute; z-index: 2; inset: 0; border-radius: 999vw;
+  overflow: hidden; pointer-events: none;
+  transition: transform var(--anim--hover-time) var(--anim--hover-ease);
+}
+.lp-vb__mancha::before {
+  content: ""; position: absolute; inset: -20% -10%;
+  background:
+    radial-gradient(ellipse 45% 70% at 32% 55%, rgba(255,210,31,.95), rgba(255,210,31,0) 70%),
+    radial-gradient(ellipse 40% 60% at 72% 45%, rgba(255,196,0,.75), rgba(255,196,0,0) 70%);
+  filter: blur(0.5em);
+  transition: transform calc(var(--anim--hover-time) * 1.5) var(--anim--hover-ease);
+}
+.lp-vb:has(.lp-vb__b:hover) .lp-vb__mancha { transform: scale(.975); }
+.lp-vb:has(.lp-vb__b:hover) .lp-vb__mancha::before { transform: translateX(6%); }
