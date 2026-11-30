@@ -1,6 +1,6 @@
 /* Landing page (endereço "/"). Tudo começa com .lp para não mexer no resto do site.
    Cores: fundo creme, texto quase preto, um único destaque amarelo (o da logo).
-   Fontes: Archivo nos títulos, DM Sans no texto. Espaços: 4/8/16/24/48/96. Sem glow, sem degradê. */
+   Fontes: Archivo nos títulos, DM Sans no texto. Espaços: 4/8/16/24/48/96. Sem glow. Degradê só nas manchas de fundo atrás do vidro. */
 .lp {
   --lp-fundo: #f3f1ed;
   --lp-superficie: #ffffff;
@@ -347,3 +347,95 @@
 @media (prefers-reduced-motion: reduce) {
   .lp-botao, .lp-botao:hover, .lp-botao:active { transform: none; transition: none; }
 }
+
+/* ===== Glassmorphism (vidro de verdade) =====
+   1) Manchas de cor desfocadas atrás do vidro, para o vidro ter o que mostrar.
+   2) Vidro bem transparente: o fundo colorido aparece através dele.
+   3) Progressive blur: desfoque que aumenta aos poucos (menu e base do celular).
+   Sem glow: nenhuma luz colorida em volta. Sombra só neutra, para baixo. */
+.lp {
+  --lp-vidro: linear-gradient(135deg, rgba(255,255,255,.34) 0%, rgba(255,255,255,.10) 100%);
+  --lp-vidro-amarelo: linear-gradient(135deg, rgba(255,236,150,.42) 0%, rgba(255,210,31,.14) 100%);
+  --lp-vidro-desfoque: blur(18px) saturate(170%);
+  --lp-vidro-borda: 1px solid rgba(255,255,255,.65);
+  --lp-vidro-sombra: inset 0 1px 0 rgba(255,255,255,.85), inset 0 -1px 0 rgba(255,255,255,.18), 0 16px 32px -16px rgba(35,35,35,.28);
+}
+
+/* 1. Manchas de cor no topo */
+.lp-hero { position: relative; }
+.lp-manchas { position: absolute; inset: -12% -18%; pointer-events: none; z-index: 0; }
+.lp-manchas span { position: absolute; border-radius: 50%; filter: blur(48px); }
+.lp-manchas span:nth-child(1) { width: 56%; aspect-ratio: 1; left: 0; top: 2%; background: #ffd21f; opacity: .9; }
+.lp-manchas span:nth-child(2) { width: 52%; aspect-ratio: 1; right: 4%; bottom: 6%; background: #f2a900; opacity: .55; }
+.lp-manchas span:nth-child(3) { width: 58%; aspect-ratio: 1; right: 0; top: 0; background: #fff1c2; opacity: .95; }
+.lp-hero__aneis, .lp-palco { z-index: 1; }
+.lp-hero__aneis span { border-color: rgba(255,255,255,.55); }
+@media (prefers-reduced-motion: no-preference) {
+  .lp-manchas span:nth-child(1) { animation: lp-flutua 18s ease-in-out infinite alternate; }
+  .lp-manchas span:nth-child(2) { animation: lp-flutua 22s ease-in-out -6s infinite alternate-reverse; }
+}
+@keyframes lp-flutua { from { transform: translate(0,0); } to { transform: translate(6%, 5%); } }
+
+/* 2. Fichas de vidro */
+.lp-ficha {
+  background: var(--lp-vidro);
+  -webkit-backdrop-filter: var(--lp-vidro-desfoque); backdrop-filter: var(--lp-vidro-desfoque);
+  border: var(--lp-vidro-borda); border-radius: 16px; box-shadow: var(--lp-vidro-sombra);
+}
+.lp-ficha--fatura { background: var(--lp-vidro); }
+.lp-ficha--loja { background: var(--lp-vidro-amarelo); border: 1px solid rgba(255,240,170,.8); box-shadow: var(--lp-vidro-sombra); }
+.lp-ficha__rotulo { color: #3f3b35; }
+
+/* Como funciona: cartões de vidro sobre manchas suaves */
+.lp-passos {
+  background:
+    radial-gradient(22% 34% at 22% 72%, rgba(255,210,31,.95), transparent 75%),
+    radial-gradient(20% 32% at 52% 62%, rgba(242,169,0,.55), transparent 75%),
+    radial-gradient(24% 36% at 82% 74%, rgba(255,210,31,.85), transparent 75%),
+    radial-gradient(45% 60% at 60% 10%, rgba(255,241,194,.9), transparent 70%),
+    #fbf8f1;
+}
+.lp-passos__lista li {
+  background: var(--lp-vidro);
+  -webkit-backdrop-filter: var(--lp-vidro-desfoque); backdrop-filter: var(--lp-vidro-desfoque);
+  border: var(--lp-vidro-borda); box-shadow: var(--lp-vidro-sombra);
+}
+.lp-passos__lista p { color: #4a463f; }
+
+/* 3. Progressive blur no menu: forte em cima, some aos poucos embaixo */
+.lp-nav {
+  background: transparent; border-bottom: 0;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+.lp-nav::before, .lp-nav::after { content: ""; position: absolute; left: 0; right: 0; top: 0; z-index: -1; pointer-events: none; }
+.lp-nav::before {
+  bottom: -40px;
+  -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 100%); mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+}
+.lp-nav::after {
+  bottom: -16px;
+  background: linear-gradient(to bottom, rgba(243,241,237,.66) 0%, rgba(243,241,237,.40) 70%, rgba(243,241,237,0) 100%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%); backdrop-filter: blur(16px) saturate(160%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 50%, transparent 100%); mask-image: linear-gradient(to bottom, #000 50%, transparent 100%);
+}
+.lp-nav__links.aberto { background: #f3f1ed; border-bottom: 1px solid var(--lp-linha); }
+
+/* Progressive blur na base da tela do celular do topo */
+.lp-palco .lp-celular { transform-style: flat; }
+.lp-palco .lp-celular::after {
+  content: ""; position: absolute; left: 8px; right: 8px; bottom: 8px; height: 26%;
+  border-radius: 0 0 32px 32px; pointer-events: none;
+  background: linear-gradient(to top, rgba(255,255,255,.45), rgba(255,255,255,0));
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  -webkit-mask-image: linear-gradient(to top, #000 20%, transparent 100%); mask-image: linear-gradient(to top, #000 20%, transparent 100%);
+}
+
+/* Quem pede menos transparência no sistema vê fundos sólidos */
+@media (prefers-reduced-transparency: reduce) {
+  .lp-ficha, .lp-passos__lista li { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .lp-ficha--loja { background: var(--lp-amarelo); }
+  .lp-nav::before, .lp-palco .lp-celular::after { display: none; }
+  .lp-nav::after { background: #f3f1ed; -webkit-backdrop-filter: none; backdrop-filter: none; -webkit-mask-image: none; mask-image: none; bottom: 0; }
+}
+@media (min-width: 960px) { .lp-ficha--fatura { left: -12%; top: 12%; } }
