@@ -933,3 +933,31 @@
   .lp-nav--sobre-escuro .lp-nav__links a:not(.lp-botao):not(.lp-vb__b):focus-visible { background: rgba(255,255,255,.1); }
   .lp-nav--sobre-escuro .lp-nav__links a:focus-visible { outline-color: #f3f1ed; }
 }
+
+/* ===== Ícones Phosphor, peso regular (Terry, 30/11) =====
+   Círculo de vidro claro com o ícone escuro. Na faixa escura, vidro escuro com ícone claro. Sem sombra e sem glow. */
+.lp-icone {
+  display: inline-grid; place-items: center; flex: none;
+  width: 44px; height: 44px; border-radius: 999px; color: var(--lp-escuro);
+  border: 1px solid transparent;
+  background: linear-gradient(160deg, rgba(255,255,255,.7), rgba(255,255,255,.3)) padding-box,
+    linear-gradient(160deg, rgba(255,255,255,.95), rgba(35,35,35,.12)) border-box;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.8);
+}
+.lp-icone--claro {
+  color: #f3f1ed;
+  background: linear-gradient(160deg, rgba(255,255,255,.12), rgba(255,255,255,.03)) padding-box,
+    linear-gradient(160deg, rgba(255,255,255,.3), rgba(255,255,255,.05)) border-box;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.12);
+}
+.lp-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+.lp-link--icone { display: inline-flex; align-items: center; gap: 8px; }
+.lp-numeros__lista a { display: inline; }
+.lp-numeros__lista a svg { vertical-align: -2px; margin-left: 4px; }
+.lp-privacidade__lista li { align-items: start; }
+.lp-ganho__topo, .lp-passos__topo { display: flex; align-items: center; justify-content: space-between; gap: var(--lp-e3); margin-bottom: var(--lp-e3); }
+.lp-ganho__topo .lp-ganho__num, .lp-passos__topo .lp-passos__num { margin-bottom: 0; }
+.lp-prova__rotulo { display: inline-flex; align-items: center; gap: 10px; }
+.lp-prova__rotulo .lp-icone { width: 36px; height: 36px; }
+.lp-prova__rotulo .lp-icone svg { width: 20px; height: 20px; }
+.lp-com-icone { display: flex; align-items: center; gap: 12px; }

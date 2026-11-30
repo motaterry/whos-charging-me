@@ -5,6 +5,11 @@ import DemoCelular from "./DemoCelular.jsx";
 import { useEffect, useRef, useState } from "react";
 import logo from "./logo.svg";
 import logoClaro from "./logo-claro.svg";
+import {
+  ArrowRight, ArrowSquareOut, DeviceMobile, PhoneCall, CreditCard, Question, Cards,
+  ChatCircleText, Storefront, CodeBlock, PaperPlaneTilt, MagnifyingGlass, SealCheck,
+  CheckCircle, Timer, Coins, UserMinus, ShieldCheck, Globe, FileX,
+} from "@phosphor-icons/react";
 import "./landing.css";
 
 const FONTE_FEBRABAN = "https://cmsarquivos.autorregulacaobancaria.com.br/Arquivos/documentos/PDF/Febraban%20-%20RAO%202025-2026_Vers%C3%A3oEnvio19_03.pdf";
@@ -99,11 +104,12 @@ function BotaoVidro({ href, pequeno, children }) {
 }
 
 function Seta() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M5 12h14M13 6l6 6-6 6" />
-    </svg>
-  );
+  return <ArrowRight size={18} weight="regular" aria-hidden="true" />;
+}
+
+// Ícone Phosphor (peso regular) dentro de um círculo de vidro
+function Icone({ icone: I, claro }) {
+  return <span className={`lp-icone${claro ? " lp-icone--claro" : ""}`} aria-hidden="true"><I size={24} weight="regular" /></span>;
 }
 
 function Celular({ src, alt }) {
@@ -187,7 +193,7 @@ export default function Landing() {
             </p>
             <div className="lp-hero__acoes">
               <BotaoVidro href="#/demo">Ver a demo <Seta /></BotaoVidro>
-              <a className="lp-link" href="#/prototipos/cenario-1">Ver dentro do app de um banco</a>
+              <a className="lp-link lp-link--icone" href="#/prototipos/cenario-1"><DeviceMobile size={20} weight="regular" aria-hidden="true" />Ver dentro do app de um banco</a>
             </div>
           </div>
 
@@ -214,24 +220,28 @@ export default function Landing() {
             <h2 id="numeros-titulo" className="lp-numeros__titulo" data-aparecer>Quem não lembra a compra, liga. E ligação custa.</h2>
             <ul className="lp-numeros__lista">
               <li data-aparecer>
+                <Icone icone={PhoneCall} claro />
                 <strong data-contar>97 mi</strong>
                 <span>ligações para os bancos em 2025.</span>
-                <a href={FONTE_FEBRABAN} target="_blank" rel="noreferrer">Fonte: Febraban, Relatório de Ouvidorias 2025</a>
+                <a href={FONTE_FEBRABAN} target="_blank" rel="noreferrer">Fonte: Febraban, Relatório de Ouvidorias 2025<ArrowSquareOut size={14} weight="regular" aria-hidden="true" /><span className="lp-sr"> (abre em nova aba)</span></a>
               </li>
               <li data-aparecer>
+                <Icone icone={CreditCard} claro />
                 <strong data-contar>1 em 3</strong>
                 <span>dessas ligações era sobre cartão de crédito, o assunto número 1.</span>
-                <a href={FONTE_FEBRABAN} target="_blank" rel="noreferrer">Fonte: Febraban, Relatório de Ouvidorias 2025</a>
+                <a href={FONTE_FEBRABAN} target="_blank" rel="noreferrer">Fonte: Febraban, Relatório de Ouvidorias 2025<ArrowSquareOut size={14} weight="regular" aria-hidden="true" /><span className="lp-sr"> (abre em nova aba)</span></a>
               </li>
               <li data-aparecer>
+                <Icone icone={Question} claro />
                 <strong data-contar>78%</strong>
                 <span>das pessoas ligam para o banco quando não reconhecem uma compra.</span>
-                <a href={FONTE_MASTERCARD} target="_blank" rel="noreferrer">Fonte: Mastercard e Kantar, 2021</a>
+                <a href={FONTE_MASTERCARD} target="_blank" rel="noreferrer">Fonte: Mastercard e Kantar, 2021<ArrowSquareOut size={14} weight="regular" aria-hidden="true" /><span className="lp-sr"> (abre em nova aba)</span></a>
               </li>
               <li data-aparecer>
+                <Icone icone={Cards} claro />
                 <strong data-contar>253,8 mi</strong>
                 <span>cartões de crédito ativos no Brasil.</span>
-                <a href={FONTE_BCB} target="_blank" rel="noreferrer">Fonte: Banco Central, 2º semestre de 2025</a>
+                <a href={FONTE_BCB} target="_blank" rel="noreferrer">Fonte: Banco Central, 2º semestre de 2025<ArrowSquareOut size={14} weight="regular" aria-hidden="true" /><span className="lp-sr"> (abre em nova aba)</span></a>
               </li>
             </ul>
           </div>
@@ -244,7 +254,7 @@ export default function Landing() {
 
           <div className="lp-ganho" data-aparecer>
             <div className="lp-ganho__texto">
-              <span className="lp-ganho__num">01</span>
+              <span className="lp-ganho__topo"><span className="lp-ganho__num">01</span><Icone icone={ChatCircleText} /></span>
               <h3>O cliente lembra o que comprou, sem ligar</h3>
               <p>
                 Um destaque na tela inicial ou no recibo da compra: "Não reconhece uma compra?". O cliente toca, vê a loja e lembra da compra.
@@ -258,7 +268,7 @@ export default function Landing() {
 
           <div className="lp-ganho lp-ganho--inverso" data-aparecer>
             <div className="lp-ganho__texto">
-              <span className="lp-ganho__num">02</span>
+              <span className="lp-ganho__topo"><span className="lp-ganho__num">02</span><Icone icone={Storefront} /></span>
               <h3>Contestação vira exceção</h3>
               <p>
                 Com a loja na tela, o cliente lembra da compra e não abre contestação.
@@ -288,7 +298,7 @@ export default function Landing() {
 
           <div className="lp-ganho" data-aparecer>
             <div className="lp-ganho__texto">
-              <span className="lp-ganho__num">03</span>
+              <span className="lp-ganho__topo"><span className="lp-ganho__num">03</span><Icone icone={CodeBlock} /></span>
               <h3>A sua marca, não a nossa</h3>
               <p>
                 A Merchant Match é uma API. Ela roda por trás, sem link externo e sem o nosso nome.
@@ -311,17 +321,17 @@ export default function Landing() {
             <h2 id="passos-titulo" className="lp-titulo" data-aparecer>Uma chamada de API. Três passos.</h2>
             <ol className="lp-passos__lista">
               <li data-aparecer>
-                <span className="lp-passos__num">1</span>
+                <span className="lp-passos__topo"><span className="lp-passos__num">1</span><Icone icone={PaperPlaneTilt} /></span>
                 <h3>O banco manda o nome e o local</h3>
                 <p>O nome que está na fatura e a cidade da compra. Nada sobre o cliente.</p>
               </li>
               <li data-aparecer>
-                <span className="lp-passos__num">2</span>
+                <span className="lp-passos__topo"><span className="lp-passos__num">2</span><Icone icone={MagnifyingGlass} /></span>
                 <h3>A IA procura a loja</h3>
                 <p>Tira o prefixo da maquininha e busca a loja na internet.</p>
               </li>
               <li data-aparecer>
-                <span className="lp-passos__num">3</span>
+                <span className="lp-passos__topo"><span className="lp-passos__num">3</span><Icone icone={SealCheck} /></span>
                 <h3>A Receita confere</h3>
                 <p>Checamos o CNPJ e a cidade. A resposta volta com loja, certeza e fontes.</p>
               </li>
@@ -341,9 +351,9 @@ export default function Landing() {
               </p>
             </div>
             <ul className="lp-prova__lista">
-              <li data-aparecer><strong data-contar>25 de 30</strong><span>lojas certas</span></li>
-              <li data-aparecer><strong data-contar>~8 s</strong><span>em média por consulta</span></li>
-              <li data-aparecer><strong data-contar>US$ 0,05</strong><span>de custo por consulta</span></li>
+              <li data-aparecer><strong data-contar>25 de 30</strong><span className="lp-prova__rotulo"><Icone icone={CheckCircle} />lojas certas</span></li>
+              <li data-aparecer><strong data-contar>~8 s</strong><span className="lp-prova__rotulo"><Icone icone={Timer} />em média por consulta</span></li>
+              <li data-aparecer><strong data-contar>US$ 0,05</strong><span className="lp-prova__rotulo"><Icone icone={Coins} />de custo por consulta</span></li>
             </ul>
           </div>
         </section>
@@ -356,19 +366,19 @@ export default function Landing() {
           </div>
           <ul className="lp-privacidade__lista">
             <li data-aparecer>
-              <h3>Nada do cliente</h3>
+              <h3 className="lp-com-icone"><Icone icone={UserMinus} />Nada do cliente</h3>
               <p>A API recebe só o nome da fatura e o local. Não recebe nome, CPF ou conta do cliente.</p>
             </li>
             <li data-aparecer>
-              <h3>Dono de MEI protegido</h3>
+              <h3 className="lp-com-icone"><Icone icone={ShieldCheck} />Dono de MEI protegido</h3>
               <p>Quando a loja é de uma pessoa só (MEI), mostramos os 2 primeiros nomes do dono, o bairro e a cidade. Sem sobrenome, CPF, telefone ou rua.</p>
             </li>
             <li data-aparecer>
-              <h3>Só dados públicos</h3>
+              <h3 className="lp-com-icone"><Icone icone={Globe} />Só dados públicos</h3>
               <p>Usamos a base pública da Receita Federal e a internet. Toda resposta mostra o link da fonte.</p>
             </li>
             <li data-aparecer>
-              <h3>Nada fica guardado</h3>
+              <h3 className="lp-com-icone"><Icone icone={FileX} />Nada fica guardado</h3>
               <p>A consulta não grava os dados da compra.</p>
             </li>
           </ul>
