@@ -213,7 +213,6 @@ export default function Landing() {
             <a href="#como-funciona" onClick={(e) => { e.preventDefault(); fechar(); document.getElementById("como-funciona")?.scrollIntoView(); }}>Como funciona</a>
             <a href="#privacidade" onClick={(e) => { e.preventDefault(); fechar(); document.getElementById("privacidade")?.scrollIntoView(); }}>Privacidade</a>
             <a href="#perguntas" onClick={(e) => { e.preventDefault(); fechar(); document.getElementById("perguntas")?.scrollIntoView(); }}>Perguntas</a>
-            <a href="#/prototipos/cenario-1" onClick={fechar}>Protótipo</a>
             <BotaoVidro pequeno href="#/demo">Ver a demo</BotaoVidro>
           </nav>
         </div>
@@ -233,7 +232,7 @@ export default function Landing() {
             </p>
             <div className="lp-hero__acoes">
               <BotaoVidro href="#/demo">Ver a demo <Seta /></BotaoVidro>
-              <a className="lp-link lp-link--icone" href="#/prototipos/cenario-1"><DeviceMobile size={20} weight="regular" aria-hidden="true" />Ver dentro do app de um banco</a>
+              <a className="lp-link lp-link--icone" href="#/demo/banco"><DeviceMobile size={20} weight="regular" aria-hidden="true" />Ver dentro do app de um banco</a>
             </div>
           </div>
 

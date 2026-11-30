@@ -4,17 +4,18 @@ import { useState } from "react";
 import Aviso from "./componentes/Aviso.jsx";
 import Ilustracao from "./componentes/Ilustracao.jsx";
 import Busca from "./telas/Busca.jsx";
-import SimularBanco from "./telas/SimularBanco.jsx";
+import Cenario1 from "./prototipos/Cenario1.jsx";
 import Resultado from "./telas/Resultado.jsx";
 import Contestar from "./telas/Contestar.jsx";
 import { identificar } from "./api.js";
 import logo from "./landing/logo.svg";
 import "./demo.css";
-import { ArrowLeft, Keyboard, Bank } from "@phosphor-icons/react";
+import { ArrowLeft, Code, DeviceMobile } from "@phosphor-icons/react";
 
-export default function App() {
+// modoInicial: "#/demo/banco" abre direto a aba "Simular no banco".
+export default function App({ modoInicial = "digitar" }) {
   const [tela, setTela] = useState("busca"); // "busca" ou "contestar"
-  const [modo, setModo] = useState("digitar"); // "digitar" ou "banco"
+  const [modo, setModo] = useState(modoInicial); // "digitar" (Testar API) ou "banco" (Simular no banco)
   const [nome, setNome] = useState("");
   const [cidade, setCidade] = useState("");
   const [carregando, setCarregando] = useState(false);
@@ -67,10 +68,12 @@ export default function App() {
         <div>
           <h1>Merchant Match API</h1>
           <p className="subtitulo">
-            Viu um nome estranho na fatura do cartão? Digite aqui. A gente descobre qual é a loja.
+            {modo === "banco"
+              ? "Veja a API dentro do app de um banco (conceito no estilo do C6, sem vínculo). Toque na tela como no celular e siga as dicas."
+              : "Viu um nome estranho na fatura do cartão? Digite aqui. A gente descobre qual é a loja."}
           </p>
         </div>
-        {tela === "busca" && !resultado && <Ilustracao nome="cartoes" tamanho="m" />}
+        {tela === "busca" && modo === "digitar" && !resultado && <Ilustracao nome="cartoes" tamanho="m" />}
       </header>
 
       {tela === "contestar" ? (
@@ -83,10 +86,10 @@ export default function App() {
         <>
           <div className="modos" role="tablist" aria-label="Como buscar">
             <button type="button" role="tab" aria-selected={modo === "digitar"} className="modos__item" onClick={() => trocarModo("digitar")}>
-              <Keyboard size={18} weight="regular" aria-hidden="true" />Digitar o nome
+              <Code size={18} weight="regular" aria-hidden="true" />Testar API
             </button>
             <button type="button" role="tab" aria-selected={modo === "banco"} className="modos__item" onClick={() => trocarModo("banco")}>
-              <Bank size={18} weight="regular" aria-hidden="true" />Simular banco
+              <DeviceMobile size={18} weight="regular" aria-hidden="true" />Simular no banco
             </button>
           </div>
           {modo === "digitar" ? (
@@ -95,20 +98,13 @@ export default function App() {
               carregando={carregando} aoBuscar={buscar} aoLimpar={limpar}
             />
           ) : (
-            <SimularBanco
-              carregando={carregando}
-              aoEscolher={(c) => { setNome(c.nome); setCidade(c.local?.cidade || ""); buscar(c.nome, c.local?.cidade || "", c.local); }}
-            />
+            <Cenario1 embutido />
           )}
           {carregando && <Aviso tipo="carregando">Procurando a loja na internet e na Receita. Leva cerca de 8 segundos, às vezes um pouco mais...</Aviso>}
           {erro && <Aviso tipo="erro">{erro}</Aviso>}
           {resultado && <Resultado key={resultado.loja} r={resultado} aoContestar={() => setTela("contestar")} />}
         </>
       )}
-
-      <p className="link-prototipos">
-        <a href="#/prototipos">Ver os protótipos: no app de um banco e no nosso app →</a>
-      </p>
 
       <footer className="rodape">
         Usamos dados públicos da Receita Federal e busca na internet. Sempre mostramos a fonte e o quanto temos certeza.

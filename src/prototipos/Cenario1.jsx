@@ -48,8 +48,29 @@ const COMPRAS = [
   ] },
 ];
 
-export default function Cenario1() {
+// Dica de onboarding: um anel que pulsa por cima do lugar onde a pessoa deve tocar (sem brilho).
+// Quem pediu menos movimento no sistema vê o anel parado.
+function Pulso() { return <span className="dica-pulso" aria-hidden="true" />; }
+
+// Texto da dica que aparece acima do celular, em cada tela.
+function textoDica(tela, fase, erro) {
+  if (tela === "inicio") return "Toque em \"Não reconhece uma compra?\".";
+  if (tela === "cartao") return "Role a fatura para baixo e toque na compra de nome estranho \"MP*PADARIABOMDIA\".";
+  if (tela === "detalhe") {
+    if (fase === "inicial") return "Toque em \"Quem cobrou?\". A API vai procurar a loja.";
+    if (fase === "analisando") return "Aguarde. A API está procurando a loja.";
+    if (erro === "api") return "A busca falhou. Toque em \"Tentar de novo\".";
+    return "Esta é a loja. Para contestar, role até o fim e toque em \"Não reconheço\".";
+  }
+  if (tela === "contestar") return "Escolha o que aconteceu, toque em \"Revisar e enviar\" e depois em \"Enviar contestação\".";
+  return "Pronto, a contestação foi enviada. Toque em \"Voltar para o cartão\" ou em Recomeçar.";
+}
+
+// embutido: o protótipo aparece dentro da página da demo (aba "Simular no banco"), sem ocupar a tela toda.
+export default function Cenario1({ embutido = false }) {
   const nav = usePilha("inicio");
+  const [dicas, setDicas] = useState(true);
+  const [fase, setFase] = useState("inicial"); // fase do recibo: "inicial", "analisando" ou "pronto"
   const [movida, setMovida] = useState(false);
   const [reconhecida, setReconhecida] = useState(false);
   const [contestada, setContestada] = useState(false);
@@ -62,7 +83,7 @@ export default function Cenario1() {
   const caso = CASOS[casoId];
   const fecharAviso = useCallback(() => setAviso(null), []);
 
-  function recomecar() { nav.trocar("inicio"); setErro(null); setMovida(false); setReconhecida(false); setContestada(false); setAviso(null); setCompra("padaria"); setMarcadaEm("padaria"); }
+  function recomecar() { setFase("inicial"); nav.trocar("inicio"); setErro(null); setMovida(false); setReconhecida(false); setContestada(false); setAviso(null); setCompra("padaria"); setMarcadaEm("padaria"); }
   function comErro(tela, e) { return () => { setErro(e); setCompra("padaria"); nav.trocar("inicio"); nav.ir("cartao"); if (tela !== "cartao") nav.ir("detalhe"); if (tela === "contestar") nav.ir("contestar"); }; }
   function irPara(t) { setErro(null); nav.trocar("inicio"); const ordem = TELAS.map((x) => x.id); ordem.slice(1, ordem.indexOf(t) + 1).forEach((x) => nav.ir(x)); }
 
@@ -81,29 +102,31 @@ export default function Cenario1() {
       telas={TELAS} atual={nav.atual} irPara={irPara}
       aoVoltar={nav.voltar} podeVoltar={nav.tamanho > 1} aoRecomecar={recomecar}
       nota={NOTAS[nav.atual]} erros={ERROS} erroAtual={erro} claro={nav.atual !== "inicio"}
+      embutido={embutido} dicas={dicas} aoDicas={setDicas} dica={textoDica(nav.atual, fase, erro)}
+      boasVindas
     >
       <div className="b1 c6" style={coresCss(BANCO_FICTICIO)}>
         <Aviso texto={aviso?.texto} acao={aviso?.acao} aoAcao={aviso?.aoAcao} aoFechar={fecharAviso} />
         <Telas chave={nav.atual + (erro || "")} direcao={nav.direcao}>
           {nav.atual === "inicio" && (
-            <InicioBanco aoDestaque={() => nav.ir("cartao")}
+            <InicioBanco dicas={dicas} aoDestaque={() => nav.ir("cartao")}
               aoBloqueado={() => setAviso({ texto: "No protótipo, toque no destaque \"Não reconhece uma compra?\"." })} />
           )}
           {nav.atual === "cartao" && (
-            <Cartao marcadaEm={marcadaEm} movida={movida} reconhecida={reconhecida} contestada={contestada}
+            <Cartao dicas={dicas} marcadaEm={marcadaEm} movida={movida} reconhecida={reconhecida} contestada={contestada}
               aoTocar={(id) => { setCompra(id); nav.ir("detalhe"); }} aoInicio={nav.voltar}
               aoBloqueado={() => setAviso({ texto: "No protótipo, só abrem as compras de nome estranho." })} />
           )}
           {nav.atual === "detalhe" && (
-            <Detalhe erro={erro} caso={caso} movida={movida && marcadaEm === casoId}
+            <Detalhe dicas={dicas} aoFase={setFase} erro={erro} caso={caso} movida={movida && marcadaEm === casoId}
               aoMover={() => { setMovida(true); setMarcadaEm(casoId); setAviso({ texto: `Movida para ${caso.categoria}`, acao: "Desfazer", aoAcao: () => { setMovida(false); setAviso(null); } }); }}
               aoTentarDeNovo={() => setErro(null)}
               aoVoltar={nav.voltar}
               aoContestar={() => { setAviso(null); nav.ir("contestar"); }}
               aoBloqueado={() => setAviso({ texto: "No protótipo, este botão não abre nada." })} />
           )}
-          {nav.atual === "contestar" && <Contestar erro={erro} baixa={erro === "baixa"} caso={caso} aoVoltar={nav.voltar} aoEnviado={() => nav.ir("enviado")} />}
-          {nav.atual === "enviado" && <Enviado caso={caso} aoFim={() => { setContestada(true); setMarcadaEm(casoId); nav.trocar("inicio"); nav.ir("cartao"); setErro(null); }} />}
+          {nav.atual === "contestar" && <Contestar dicas={dicas} erro={erro} baixa={erro === "baixa"} caso={caso} aoVoltar={nav.voltar} aoEnviado={() => nav.ir("enviado")} />}
+          {nav.atual === "enviado" && <Enviado dicas={dicas} caso={caso} aoFim={() => { setContestada(true); setMarcadaEm(casoId); nav.trocar("inicio"); nav.ir("cartao"); setErro(null); }} />}
         </Telas>
       </div>
     </Moldura>
@@ -132,7 +155,7 @@ function BarraC6({ ativa, claro = false, aoIr = {}, aoBloqueado }) {
 
 // ---------- Tela 0: tela inicial do banco (estilo C6) ----------
 // Topo preto com saudação e saldo. Embaixo, a folha branca com atalhos, "Pra você" (o nosso destaque) e Pix.
-function InicioBanco({ aoDestaque, aoBloqueado }) {
+function InicioBanco({ aoDestaque, aoBloqueado, dicas }) {
   const [verSaldo, setVerSaldo] = useState(false);
   return (
     <div className="ui-rolagem c6-inicio">
@@ -189,6 +212,7 @@ function InicioBanco({ aoDestaque, aoBloqueado }) {
             <span className="c6-destaque__texto">Descubra quem cobrou antes de contestar.</span>
             <span className="c6-destaque__seta" aria-hidden="true"><Icone nome="seta" tamanho={18} traco={2.6} /></span>
             <span className="c6-destaque__lupa" aria-hidden="true"><Icone nome="busca" tamanho={64} traco={1.4} /></span>
+            {dicas && <Pulso />}
           </motion.button>
           <button type="button" className="c6-oferta" onClick={aoBloqueado} aria-label="Oferta: benefícios para clientes">
             <strong>Benefícios para clientes</strong>
@@ -248,7 +272,7 @@ function CartaoCarbon({ pequeno = false }) {
 }
 
 // ---------- Tela 1: cartão e fatura ----------
-export function Cartao({ marcadaEm, movida, reconhecida, contestada, aoTocar, aoInicio, aoBloqueado }) {
+export function Cartao({ marcadaEm, movida, reconhecida, contestada, aoTocar, aoInicio, aoBloqueado, dicas = false }) {
   const identificada = movida || reconhecida || contestada;
   return (
     <div className="ui-rolagem ui-rolagem--com-tabs c6-tela">
@@ -306,6 +330,7 @@ export function Cartao({ marcadaEm, movida, reconhecida, contestada, aoTocar, ao
                           <small>{c.hora} · Crédito{c.id === marcadaEm && contestada ? " · Em contestação" : ""}</small>
                         </span>
                         <span className="c6-extrato__valor">R$ {c.valor}</span>
+                        {dicas && c.id === "padaria" && <Pulso />}
                       </button>
                     </motion.li>
                   );
@@ -396,7 +421,7 @@ const R_BAIXA = {
 // Embaixo, os campos: Estabelecimento, Nome original, Cartão e Categoria.
 // Depois que a loja é achada, esses campos somem: o bloco "Quem cobrou" já mostra tudo.
 // faseInicial e autoBusca: usados só pela animação da página inicial (landing), que mostra a jornada sozinha.
-export function Detalhe({ erro, caso, movida, aoMover, aoTentarDeNovo, aoVoltar, aoContestar, aoBloqueado, faseInicial, autoBusca }) {
+export function Detalhe({ erro, caso, movida, aoMover, aoTentarDeNovo, aoVoltar, aoContestar, aoBloqueado, faseInicial, autoBusca, dicas = false, aoFase }) {
   // "inicial": a busca só começa quando a pessoa toca em "Quem cobrou?".
   // Nos casos de erro do Guia, a busca já começa sozinha para mostrar o erro.
   const [fase, setFase] = useState(faseInicial || (erro ? "analisando" : "inicial"));
@@ -406,6 +431,7 @@ export function Detalhe({ erro, caso, movida, aoMover, aoTentarDeNovo, aoVoltar,
     return () => clearTimeout(t);
   }, [autoBusca]);
   const terminar = useCallback(() => setFase("pronto"), []);
+  useEffect(() => { aoFase?.(fase); }, [fase, aoFase]);
   const falhou = erro === "api";
   const baixa = erro === "baixa";
   const pronto = fase === "pronto";
@@ -433,7 +459,7 @@ export function Detalhe({ erro, caso, movida, aoMover, aoTentarDeNovo, aoVoltar,
         <ul className="c6-redondos" aria-label="Ações da compra">
           <li>
             <button type="button" className="c6-redondo c6-redondo--destaque" onClick={() => setFase("analisando")} disabled={fase !== "inicial"}>
-              <span className="c6-redondo__bola"><Icone nome="busca" tamanho={24} /></span>
+              <span className="c6-redondo__bola tem-dica"><Icone nome="busca" tamanho={24} />{dicas && fase === "inicial" && <Pulso />}</span>
               <span>Quem cobrou?</span>
             </button>
           </li>
@@ -547,12 +573,12 @@ export function Detalhe({ erro, caso, movida, aoMover, aoTentarDeNovo, aoVoltar,
           <div className="c6-acoes-fim">
             {falhou ? (
               <>
-                <Toque className="ui-botao ui-botao--principal" onClick={() => { setFase("analisando"); aoTentarDeNovo(); }}>Tentar de novo</Toque>
+                <Toque className="ui-botao ui-botao--principal tem-dica" onClick={() => { setFase("analisando"); aoTentarDeNovo(); }}>Tentar de novo{dicas && <Pulso />}</Toque>
                 <Toque className="ui-botao ui-botao--contorno" onClick={aoContestar}>Contestar mesmo assim</Toque>
               </>
             ) : (
               <>
-                <Toque className="ui-botao ui-botao--contorno" onClick={aoContestar}>Não reconheço</Toque>
+                <Toque className="ui-botao ui-botao--contorno tem-dica" onClick={aoContestar}>Não reconheço{dicas && <Pulso />}</Toque>
               </>
             )}
           </div>
@@ -563,7 +589,7 @@ export function Detalhe({ erro, caso, movida, aoMover, aoTentarDeNovo, aoVoltar,
 }
 
 // ---------- Tela 3: contestar com provas ----------
-function Contestar({ erro, baixa, caso, aoVoltar, aoEnviado }) {
+function Contestar({ erro, baixa, caso, aoVoltar, aoEnviado, dicas = false }) {
   const [tipo, setTipo] = useState("");
   const [aviso, setAviso] = useState("");
   const [folha, setFolha] = useState(false);
@@ -612,6 +638,7 @@ function Contestar({ erro, baixa, caso, aoVoltar, aoEnviado }) {
                 className={`c6-opcao${tipo === v ? " c6-opcao--ativa" : ""}`} onClick={() => { setTipo(v); setAviso(""); }}>
                 <span className="c6-opcao__icone"><Icone nome={i} tamanho={20} /></span>
                 <span className="c6-opcao__texto"><strong>{t}</strong><small>{d}</small></span>
+                {dicas && !tipo && <Pulso />}
                 <span className="c6-opcao__radio" aria-hidden="true">{tipo === v && <motion.span initial={{ scale: 0 }} animate={{ scale: 1 }} transition={MOLA} />}</span>
               </button>
             ))}
@@ -644,7 +671,7 @@ function Contestar({ erro, baixa, caso, aoVoltar, aoEnviado }) {
         </div>
 
         <div className="ui-acoes-fixas c6-acoes">
-          <Toque className="ui-botao ui-botao--principal" onClick={revisar}>Revisar e enviar</Toque>
+          <Toque className="ui-botao ui-botao--principal tem-dica" onClick={revisar}>Revisar e enviar{dicas && tipo && !folha && <Pulso />}</Toque>
         </div>
       </div>
 
@@ -665,8 +692,9 @@ function Contestar({ erro, baixa, caso, aoVoltar, aoEnviado }) {
           )}
         </AnimatePresence>
         <div className="ui-folha__acoes">
-          <Toque className="ui-botao ui-botao--principal" disabled={enviando} onClick={enviar}>
+          <Toque className="ui-botao ui-botao--principal tem-dica" disabled={enviando} onClick={enviar}>
             {enviando ? <><span className="ui-girando" /> Enviando...</> : falhouEnvio ? "Tentar de novo" : "Enviar contestação"}
+            {dicas && !enviando && <Pulso />}
           </Toque>
           <Toque className="ui-botao ui-botao--contorno" disabled={enviando} onClick={() => setFolha(false)}>Voltar e mudar</Toque>
         </div>
@@ -676,7 +704,7 @@ function Contestar({ erro, baixa, caso, aoVoltar, aoEnviado }) {
 }
 
 // ---------- Tela 4: enviado ----------
-function Enviado({ caso, aoFim }) {
+function Enviado({ caso, aoFim, dicas = false }) {
   const [copiado, setCopiado] = useState(false);
   return (
     <div className="ui-rolagem c6-tela">
@@ -706,7 +734,7 @@ function Enviado({ caso, aoFim }) {
           ))}
         </motion.ol>
         <div className="ui-acoes-fixas c6-acoes">
-          <Toque className="ui-botao ui-botao--principal" onClick={aoFim}>Voltar para o cartão</Toque>
+          <Toque className="ui-botao ui-botao--principal tem-dica" onClick={aoFim}>Voltar para o cartão{dicas && <Pulso />}</Toque>
         </div>
       </div>
     </div>
