@@ -31,20 +31,17 @@ const NOTAS = {
   enviado: "O banco recebe a contestação com provas. A pessoa vê o protocolo e o andamento no próprio app.",
 };
 
+// Só as compras de nome estranho, que abrem no protótipo (Terry, 30/11: evita tocar em compra que não abre).
 const COMPRAS = [
-  { grupo: "Hoje", itens: [{ id: "mercado", nome: "Supermercado Ideal", cat: "Mercado", valor: "187,40", icone: "carrinho", cor: "#5aa9ff", hora: "13:21" }] },
   { grupo: "Ontem", itens: [
     { id: "rosa", nome: "PAG*ROSAMARIAPEREIRA", cat: "Outros", valor: "45,00", estranho: true, hora: "16:30" },
     { id: "padaria", nome: "MP*PADARIABOMDIA", cat: "Outros", valor: "32,50", estranho: true, hora: "08:12" },
   ] },
   { grupo: "23 nov", itens: [
     { id: "ifood", nome: "IFD*SBRCASAREFEICOES", cat: "Outros", valor: "58,70", estranho: true, hora: "20:45" },
-    { id: "posto", nome: "Posto Avenida", cat: "Transporte", valor: "150,00", icone: "combustivel", cor: "#ffa93a", hora: "18:40" },
   ] },
   { grupo: "22 nov", itens: [
-    { id: "lanches", nome: "PAG*LANCHESDOZE", cat: "Outros", valor: "24,00", estranho: true, hora: "12:05" },
     { id: "apple", nome: "APPLE.COM/BILL", cat: "Outros", valor: "14,90", estranho: true, hora: "03:10" },
-    { id: "farmacia", nome: "Farmácia Saúde Mais", cat: "Saúde", valor: "58,90", icone: "remedio", cor: "#ff6fa5", hora: "09:30" },
   ] },
 ];
 
