@@ -1,6 +1,7 @@
 // Página inicial do site (endereço "/"). Público: gerentes de produto e de atendimento de bancos.
 // Mostra o problema, a solução, como funciona e leva para a demo (/#/demo).
 // Números: só os que têm fonte (ver hackbrasil/numeros-contestacao.md e mercado-numeros.md).
+import DemoCelular from "./DemoCelular.jsx";
 import { useEffect, useRef, useState } from "react";
 import logo from "./logo.svg";
 import "./landing.css";
@@ -56,6 +57,17 @@ function useAparecer() {
   }, []);
 }
 
+/* Botão amarelo de vidro líquido: mesma estrutura do código de referência (invólucro, botão, texto e sombra separada) */
+function BotaoVidro({ href, pequeno, children }) {
+  return (
+    <span className={`lp-vb${pequeno ? " lp-vb--p" : ""}`}>
+      <span className="lp-vb__mancha" aria-hidden="true" />
+      <a className="lp-vb__b" href={href}><span className="lp-vb__t">{children}</span></a>
+      <span className="lp-vb__s" aria-hidden="true" />
+    </span>
+  );
+}
+
 function Seta() {
   return (
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -87,6 +99,22 @@ export default function Landing() {
 
   const fechar = () => setMenuAberto(false);
 
+  // A pill do menu fica mais opaca quando passa sobre a faixa escura, para o texto continuar legível.
+  const [sobreEscuro, setSobreEscuro] = useState(false);
+  const [lojaAchada, setLojaAchada] = useState(false);
+  useEffect(() => {
+    const ver = () => {
+      const faixa = document.querySelector(".lp-numeros");
+      if (!faixa) return;
+      const r = faixa.getBoundingClientRect();
+      setSobreEscuro(r.top < 48 && r.bottom > 48);
+    };
+    ver();
+    window.addEventListener("scroll", ver, { passive: true });
+    window.addEventListener("resize", ver);
+    return () => { window.removeEventListener("scroll", ver); window.removeEventListener("resize", ver); };
+  }, []);
+
   return (
     <div className="lp">
       <a className="lp-pular" href="#conteudo" onClick={(e) => { e.preventDefault(); document.getElementById("conteudo")?.focus(); }}>
@@ -94,7 +122,7 @@ export default function Landing() {
       </a>
 
       {/* 1. Menu fixo */}
-      <header className="lp-nav">
+      <header className={`lp-nav${sobreEscuro ? " lp-nav--sobre-escuro" : ""}`}>
         <div className="lp-nav__dentro">
           <a href="#/" className="lp-nav__logo" aria-label="Merchant Match, início">
             <img src={logo} alt="Merchant Match" width="124" height="50" />
@@ -110,7 +138,7 @@ export default function Landing() {
             <a href="#privacidade" onClick={(e) => { e.preventDefault(); fechar(); document.getElementById("privacidade")?.scrollIntoView(); }}>Privacidade</a>
             <a href="#perguntas" onClick={(e) => { e.preventDefault(); fechar(); document.getElementById("perguntas")?.scrollIntoView(); }}>Perguntas</a>
             <a href="#/prototipos/cenario-1" onClick={fechar}>Protótipo</a>
-            <a className="lp-botao lp-botao--p" href="#/demo">Ver a demo</a>
+            <BotaoVidro pequeno href="#/demo">Ver a demo</BotaoVidro>
           </nav>
         </div>
       </header>
@@ -128,7 +156,7 @@ export default function Landing() {
               conferida na Receita Federal, com fontes e grau de certeza. O cliente lembra no app, sem ligar e sem contestar. Tudo com a sua marca.
             </p>
             <div className="lp-hero__acoes">
-              <a className="lp-botao" href="#/demo">Ver a demo <Seta /></a>
+              <BotaoVidro href="#/demo">Ver a demo <Seta /></BotaoVidro>
               <a className="lp-link" href="#/prototipos/cenario-1">Ver dentro do app de um banco</a>
             </div>
           </div>
@@ -138,20 +166,16 @@ export default function Landing() {
             <div className="lp-hero__aneis" aria-hidden="true"><span /><span /><span /></div>
             <div className="lp-cena">
               <div className="lp-palco">
-                <Celular src="/landing/tela-quem-cobrou.webp" alt="Tela do protótipo: o recibo da compra MP*PADARIABOMDIA mostra a loja Padaria Bom Dia, com certeza alta, conferida na Receita." />
+                <DemoCelular aoResultado={setLojaAchada} />
               </div>
-              <div className="lp-ficha lp-ficha--fatura" aria-hidden="true">
-                <span className="lp-ficha__rotulo">Na fatura</span>
-                <code>MP*PADARIABOMDIA</code>
-              </div>
-              <div className="lp-ficha lp-ficha--loja" aria-hidden="true">
+              <div className={`lp-ficha lp-ficha--loja${lojaAchada ? " lp-ficha--mostra" : ""}`} aria-hidden="true">
                 <span className="lp-ficha__rotulo">A loja</span>
-                <strong>Padaria Bom Dia</strong>
+                <strong>Doces da Rosa</strong>
                 <span className="lp-ficha__ok">CNPJ ativo na Receita</span>
               </div>
             </div>
           </div>
-          <p className="lp-legenda">Tela do nosso protótipo, imitando o app do C6. Conceito, sem vínculo com o banco.</p>
+          <p className="lp-legenda">O nosso protótipo, imitando o app do C6, tocando sozinho. Conceito, sem vínculo com o banco. Dados de exemplo.</p>
         </section>
 
         {/* 3. Números com fonte */}
