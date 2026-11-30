@@ -2,6 +2,7 @@
 // Usa a marca nova e o estilo da demo (classes .demo de src/demo.css). As telas dos protótipos não mudam.
 import logo from "../landing/logo.svg";
 import "../demo.css";
+import { ArrowLeft, Bank, Wallet } from "@phosphor-icons/react";
 
 export default function Inicio() {
   return (
@@ -12,7 +13,7 @@ export default function Inicio() {
         <a href="#/" className="demo-nav__logo" aria-label="Merchant Match, início">
           <img src={logo} alt="Merchant Match" width="112" height="45" />
         </a>
-        <a className="demo-nav__link" href="#/">← Voltar ao início</a>
+        <a className="demo-nav__link" href="#/"><ArrowLeft size={18} weight="regular" aria-hidden="true" />Voltar ao início</a>
       </div>
     </header>
     <main className="pagina">
@@ -21,6 +22,7 @@ export default function Inicio() {
       <ul className="proto-escolha">
         <li>
           <a className="proto-escolha__item" href="#/prototipos/cenario-1">
+            <span className="demo-icone" aria-hidden="true"><Bank size={24} weight="regular" /></span>
             <span className="proto-escolha__tag">Para bancos (B2B) · estilo C6</span>
             <strong>Dentro do app do banco</strong>
             <span>A jornada começa na tela inicial do banco. A pessoa toca em "Não reconhece uma compra?", escolhe a compra e vê a loja. Pode contestar com as provas já preenchidas.</span>
@@ -28,6 +30,7 @@ export default function Inicio() {
         </li>
         <li>
           <a className="proto-escolha__item" href="#/prototipos/cenario-2">
+            <span className="demo-icone" aria-hidden="true"><Wallet size={24} weight="regular" /></span>
             <span className="proto-escolha__tag">Para pessoas (B2C)</span>
             <strong>Dentro do app de finanças</strong>
             <span>A pessoa cria conta, conecta os bancos pelo Open Finance e o app acha sozinho as compras de nome estranho.</span>
