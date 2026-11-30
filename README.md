@@ -95,6 +95,10 @@ O código usa a licença [PolyForm Noncommercial 1.0.0](LICENSE).
 - Pode usar para fins não comerciais, como estudo, pesquisa ou uso pessoal.
 - Para uso comercial, por exemplo dentro de um banco ou de um produto pago, fale com o time.
 
+## Apresentação (pitch)
+
+Os slides do pitch do HackBrasil 2026 estão em PDF: [docs/pitch/merchant-match-pitch-slides.pdf](docs/pitch/merchant-match-pitch-slides.pdf).
+
 ## Time
 
 Tercio Rodrigues Mota e Aline Costa.
