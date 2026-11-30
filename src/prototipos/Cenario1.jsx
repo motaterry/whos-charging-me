@@ -432,7 +432,7 @@ export function Detalhe({ erro, caso, movida, aoMover, aoTentarDeNovo, aoVoltar,
 
         <ul className="c6-redondos" aria-label="Ações da compra">
           <li>
-            <button type="button" className="c6-redondo c6-redondo--destaque" onClick={() => fase === "inicial" && setFase("analisando")} aria-pressed={fase !== "inicial"}>
+            <button type="button" className="c6-redondo c6-redondo--destaque" onClick={() => setFase("analisando")} disabled={fase !== "inicial"}>
               <span className="c6-redondo__bola"><Icone nome="busca" tamanho={24} /></span>
               <span>Quem cobrou?</span>
             </button>
