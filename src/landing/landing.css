@@ -13,6 +13,7 @@
   --lp-e1: 4px; --lp-e2: 8px; --lp-e3: 16px; --lp-e4: 24px; --lp-e5: 48px; --lp-e6: 96px;
   --lp-largura: 1160px;
   --lp-titulos: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --lp-headline: "Outfit", "Archivo", "Helvetica Neue", Arial, sans-serif;
   --lp-corpo: "DM Sans", "Helvetica Neue", Arial, sans-serif;
 
   background: var(--lp-fundo);
@@ -882,3 +883,9 @@
 .lp-nav__links a:not(.lp-botao):not(.lp-vb__b) { isolation: isolate; }
 .lp-nav__links a:not(.lp-botao):not(.lp-vb__b)::before,
 .lp-nav__links a:not(.lp-botao):not(.lp-vb__b)::after { z-index: -1; }
+
+/* Headlines (h1, h2, h3) em Outfit, token --lp-headline (Terry, 30/11: "só nas headlines").
+   Botões, números e texto seguem como antes. Outfit é grátis no Google Fonts, uso comercial liberado.
+   Título do hero em ExtraBold (800). */
+.lp h1, .lp h2, .lp h3 { font-family: var(--lp-headline); }
+.lp .lp-hero__titulo { font-weight: 800; letter-spacing: -0.03em; }
