@@ -134,8 +134,11 @@ export default function Landing() {
           </div>
 
           <div className="lp-hero__visual" aria-label="Exemplo: da fatura para a loja">
+            <div className="lp-manchas" aria-hidden="true"><span /><span /><span /></div>
             <div className="lp-hero__aneis" aria-hidden="true"><span /><span /><span /></div>
-            <Celular src="/landing/tela-quem-cobrou.webp" alt="Tela do protótipo: o recibo da compra MP*PADARIABOMDIA mostra a loja Padaria Bom Dia, com certeza alta, conferida na Receita." />
+            <div className="lp-palco">
+              <Celular src="/landing/tela-quem-cobrou.webp" alt="Tela do protótipo: o recibo da compra MP*PADARIABOMDIA mostra a loja Padaria Bom Dia, com certeza alta, conferida na Receita." />
+            </div>
             <div className="lp-ficha lp-ficha--fatura" aria-hidden="true">
               <span className="lp-ficha__rotulo">Na fatura</span>
               <code>MP*PADARIABOMDIA</code>
