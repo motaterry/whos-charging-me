@@ -100,7 +100,7 @@ export default function App() {
               aoEscolher={(c) => { setNome(c.nome); setCidade(c.local?.cidade || ""); buscar(c.nome, c.local?.cidade || "", c.local); }}
             />
           )}
-          {carregando && <Aviso tipo="carregando">Procurando a loja na internet e na Receita. Leva uns 10 segundos...</Aviso>}
+          {carregando && <Aviso tipo="carregando">Procurando a loja na internet e na Receita. Leva cerca de 8 segundos, às vezes um pouco mais...</Aviso>}
           {erro && <Aviso tipo="erro">{erro}</Aviso>}
           {resultado && <Resultado key={resultado.loja} r={resultado} aoContestar={() => setTela("contestar")} />}
         </>

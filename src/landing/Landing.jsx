@@ -42,6 +42,10 @@ const PERGUNTAS = [
     r: "Hoje, cada consulta custa para nós cerca de US$ 0,05. Uma IA rápida e barata responde primeiro, e uma IA mais forte só entra quando a Receita não confirma. O preço por consulta para o banco ainda vamos definir com cada parceiro.",
   },
   {
+    p: "Quais IAs vocês usam? Os dados saem do Brasil?",
+    r: "Primeiro a DeepSeek busca a loja na web. Se a Receita não confirma ou a certeza é baixa, o Claude tenta de novo. As duas recebem só o nome da fatura, a maquininha e a cidade. A DeepSeek é uma empresa chinesa e guarda os dados na China. Isso é transferência internacional, que o banco avalia pela LGPD. Se o banco não aceitar, usamos só o Claude ou outro fornecedor aprovado.",
+  },
+  {
     p: "Quais maquininhas a API entende?",
     r: "Ela reconhece os prefixos mais comuns na fatura, como MP* (Mercado Pago), PAG* (PagBank), SUMUP*, TON*, IFD* (iFood), PAYPAL* e JIM.COM* (InfinitePay), e tira o prefixo antes de buscar.",
   },
@@ -383,7 +387,7 @@ export default function Landing() {
               <h2 id="prova-titulo" className="lp-titulo">Testamos com compras reais.</h2>
               <p className="lp-prova__texto">
                 30 compras de nome estranho feitas em Uberlândia (MG). Conferimos cada loja com o comprovante do Pix ou com quem fez a compra.
-                Nas 20 compras mais novas, quando não achou a loja, a ferramenta avisou com certeza baixa. Teste feito pelo time em novembro de 2026.
+                Nas 20 compras mais novas, quando não achou a loja, a ferramenta avisou com certeza baixa. Nenhuma loja errada veio com certeza alta. Teste feito pelo time em novembro de 2026.
               </p>
             </div>
             <ul className="lp-prova__lista">
