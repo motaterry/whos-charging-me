@@ -1,0 +1,158 @@
+/* Página da demo (#/demo) com a marca nova e o estilo da landing (Terry, 30/11).
+   Tudo fica dentro de .demo. A busca e as telas não mudam: só cores, fontes e materiais.
+   - Fundo creme com manchas amarelas leves.
+   - Menu em pill de vidro, sem sombra.
+   - Títulos em Outfit, texto em DM Sans.
+   - Botão principal: vidro líquido transparente com mancha amarela atrás. Secundário: o mesmo vidro, sem mancha.
+   - Nunca glow. */
+@property --demo-ang { syntax: "<angle>"; inherits: false; initial-value: -75deg; }
+
+.demo {
+  --cor-fundo: #f3f1ed;
+  --cor-superficie: rgba(255, 255, 255, 0.72);
+  --cor-texto: #232323;
+  --cor-texto-suave: #5e5a52;
+  --cor-linha: #dcd8cf;
+  --cor-destaque: #232323;
+  --cor-destaque-foco: #232323;
+  --cor-sobre-destaque: #232323;
+  --demo-amarelo: #ffd21f;
+  --fonte: "DM Sans", "Helvetica Neue", Arial, sans-serif;
+  --demo-titulos: "Outfit", "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --raio-g: 20px;
+  --sombra-cartao: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  --demo-tempo: 400ms;
+  --demo-curva: cubic-bezier(0.25, 1, 0.5, 1);
+
+  position: relative; min-height: 100vh; overflow-x: clip;
+  background: var(--cor-fundo); color: var(--cor-texto);
+  font-family: var(--fonte);
+}
+body:has(.demo) { background: #f3f1ed; }
+.demo .pagina { position: relative; z-index: 1; padding-top: var(--espaco-6); }
+
+/* Manchas amarelas leves no fundo (15% para 0%) */
+.demo__manchas { position: absolute; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.demo__manchas span { position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(255,210,31,.15) 0%, rgba(255,210,31,0) 70%); }
+.demo__manchas span:nth-child(1) { width: 900px; aspect-ratio: 1; right: -260px; top: -240px; }
+.demo__manchas span:nth-child(2) { width: 760px; aspect-ratio: 1; left: -320px; top: 520px; }
+
+/* Menu do topo: pill de vidro, sem sombra externa */
+.demo-nav { position: sticky; top: 12px; z-index: 10; padding: 12px 16px 0; }
+.demo-nav__dentro {
+  max-width: 1160px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 8px 8px 8px 20px; border-radius: 999px;
+  border: 1px solid transparent;
+  background:
+    linear-gradient(135deg, rgba(255,255,255,.34), rgba(255,255,255,.08)) padding-box,
+    linear-gradient(135deg, rgba(255,255,255,.95), rgba(220,216,207,.6) 40%, rgba(255,255,255,.3) 70%, rgba(220,216,207,.8)) border-box;
+  -webkit-backdrop-filter: blur(20px) saturate(140%); backdrop-filter: blur(20px) saturate(140%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.7);
+}
+.demo-nav__logo { display: flex; }
+.demo-nav__logo img { display: block; height: 40px; width: auto; }
+.demo-nav__link {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px;
+  color: var(--cor-texto); text-decoration: none; font-weight: 500; font-size: 15px;
+}
+.demo-nav__link:hover { background: rgba(255,255,255,.5); }
+
+/* Títulos */
+.demo h1, .demo h2, .demo h3 { font-family: var(--demo-titulos); letter-spacing: -0.02em; }
+.demo h1 { font-weight: 800; font-size: clamp(36px, 6vw, 52px); line-height: 1.02; letter-spacing: -0.03em; }
+.demo h2 { font-weight: 700; }
+.demo .subtitulo { font-size: 19px; line-height: 1.45; }
+
+/* Links: escuros e sublinhados, como na landing */
+.demo a { color: var(--cor-texto); text-underline-offset: 3px; }
+.demo .botao--link { color: var(--cor-texto); text-decoration: underline; text-decoration-color: rgba(35,35,35,.35); }
+.demo .botao--link:hover { text-decoration-color: currentColor; }
+.demo .fontes summary { color: var(--cor-texto); }
+
+/* Campos */
+.demo .campo input, .demo .campo select {
+  background: rgba(255,255,255,.75); border-color: var(--cor-linha); border-radius: 14px;
+}
+.demo .campo input:focus, .demo .campo select:focus {
+  border-color: var(--cor-texto); box-shadow: 0 0 0 3px rgba(255,210,31,.45);
+}
+
+/* Cartões e itens: vidro claro com borda fina, sem sombra externa */
+.demo .cartao, .demo .aviso, .demo .opcao, .demo .fatura__item {
+  background: rgba(255,255,255,.62); border: 1px solid rgba(255,255,255,.9);
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.8), 0 0 0 1px rgba(220,216,207,.55);
+}
+.demo .aviso--erro { background: var(--cor-erro-fundo); }
+.demo .fatura__item:hover:not(:disabled) { border-color: rgba(35,35,35,.5); }
+.demo .opcao--escolhida { border-color: var(--cor-texto); }
+.demo .opcao input { accent-color: #232323; }
+
+/* Abas: trilho de vidro, aba ativa em vidro branco */
+.demo .modos { background: rgba(255,255,255,.4); border: 1px solid rgba(220,216,207,.8); padding: 3px; }
+.demo .modos__item { min-height: 38px; }
+.demo .modos__item[aria-selected="true"] {
+  background: linear-gradient(-75deg, rgba(255,255,255,.7), rgba(255,255,255,.95), rgba(255,255,255,.7));
+  box-shadow: inset 0 -1px 1px rgba(255,255,255,.8), 0 0 0 1px rgba(220,216,207,.9);
+}
+
+/* Andamento: amarelo da marca */
+.demo .girando { border-top-color: var(--demo-amarelo); }
+.demo .passos__barra span { background: var(--demo-amarelo); }
+.demo .lista__numero { background: rgba(255,210,31,.35); color: var(--cor-texto); }
+
+/* ===== Botões: vidro líquido (mesma receita do botão da landing) ===== */
+.demo .botao--principal, .demo .botao--secundario {
+  --borda: 1px;
+  position: relative; isolation: isolate; border: 0; color: var(--cor-texto);
+  font-weight: 700; font-family: "Archivo", var(--fonte); padding: 12px 24px;
+  background: linear-gradient(-75deg, rgba(255,255,255,.05), rgba(255,255,255,.2), rgba(255,255,255,.05));
+  box-shadow: inset 0 2px 2px rgba(0,0,0,.05), inset 0 -2px 2px rgba(255,255,255,.5),
+    0 4px 2px -2px rgba(0,0,0,.2), inset 0 0 2px 4px rgba(255,255,255,.2);
+  -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px);
+  transition: transform var(--demo-tempo) var(--demo-curva), box-shadow var(--demo-tempo) var(--demo-curva);
+}
+/* Mancha amarela atrás do vidro (só no principal): uma no centro e uma embaixo */
+.demo .botao--principal {
+  background:
+    radial-gradient(ellipse 50% 45% at 50% 100%, rgba(255,210,31,.55), rgba(255,210,31,.3) 55%, rgba(255,210,31,0) 100%),
+    radial-gradient(ellipse 62% 75% at 50% 55%, rgba(255,210,31,.55), rgba(255,210,31,.3) 55%, rgba(255,210,31,0) 100%),
+    linear-gradient(-75deg, rgba(255,255,255,.05), rgba(255,255,255,.2), rgba(255,255,255,.05));
+}
+/* Contorno cônico que gira ao passar o mouse */
+.demo .botao--principal::after, .demo .botao--secundario::after {
+  content: ""; position: absolute; inset: calc(var(--borda) / -2); z-index: -1; pointer-events: none;
+  border-radius: 999px; padding: var(--borda); box-sizing: border-box;
+  background: conic-gradient(from var(--demo-ang) at 50% 50%,
+      rgba(0,0,0,.5), rgba(0,0,0,0) 5% 40%, rgba(0,0,0,.5) 50%, rgba(0,0,0,0) 60% 95%, rgba(0,0,0,.5)),
+    linear-gradient(180deg, rgba(255,255,255,.5), rgba(255,255,255,.5));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  transition: --demo-ang 500ms ease;
+}
+/* Faixa de brilho que corre */
+.demo .botao--principal::before, .demo .botao--secundario::before {
+  content: ""; position: absolute; inset: 1px; z-index: -1; pointer-events: none; border-radius: 999px;
+  background: linear-gradient(-45deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.5) 40% 50%, rgba(255,255,255,0) 55%);
+  background-size: 200% 200%; background-position: 0% 50%; background-repeat: no-repeat;
+  mix-blend-mode: screen;
+  transition: background-position calc(var(--demo-tempo) * 1.25) var(--demo-curva);
+}
+.demo .botao--principal:hover:not(:disabled), .demo .botao--secundario:hover:not(:disabled) {
+  transform: scale(.975);
+  box-shadow: inset 0 2px 2px rgba(0,0,0,.05), inset 0 -2px 2px rgba(255,255,255,.5),
+    0 2px 1px -1px rgba(0,0,0,.25), inset 0 0 1px 2px rgba(255,255,255,.5);
+}
+.demo .botao--principal:hover:not(:disabled)::after, .demo .botao--secundario:hover:not(:disabled)::after { --demo-ang: -125deg; }
+.demo .botao--principal:hover:not(:disabled)::before, .demo .botao--secundario:hover:not(:disabled)::before { background-position: 25% 50%; }
+.demo .botao--principal:active:not(:disabled), .demo .botao--secundario:active:not(:disabled) { transform: scale(.96); }
+.demo .botao--principal:focus-visible, .demo .botao--secundario:focus-visible { outline: 3px solid #232323; outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .demo .botao--principal, .demo .botao--secundario,
+  .demo .botao--principal::before, .demo .botao--secundario::before,
+  .demo .botao--principal::after, .demo .botao--secundario::after { transition: none; }
+  .demo .botao--principal:hover, .demo .botao--secundario:hover,
+  .demo .botao--principal:active, .demo .botao--secundario:active { transform: none; }
+}
