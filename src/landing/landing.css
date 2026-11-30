@@ -669,7 +669,7 @@
 /* ===== Botões amarelos: vidro líquido (cópia fiel do código que a Terry mandou em 30/11) =====
    Mesma estrutura do original: um invólucro (.lp-vb), o botão (.lp-vb__b), o texto (.lp-vb__t)
    e uma sombra separada e desfocada (.lp-vb__s). Mesmas medidas em em, mesmos tempos e curvas.
-   Única mudança: o vidro tem um tom amarelo (o original é branco). A variante --claro é o original sem tom. */
+   Vidro transparente, como no original (Terry preferiu sem camada amarela, 30/11). */
 @property --angle-1 { syntax: "<angle>"; inherits: false; initial-value: -75deg; }
 @property --angle-2 { syntax: "<angle>"; inherits: false; initial-value: -45deg; }
 .lp {
@@ -677,8 +677,8 @@
   --anim--hover-ease: cubic-bezier(0.25, 1, 0.5, 1);
 }
 .lp-vb {
-  --vb-tom-1: rgba(255, 208, 20, 0.70);
-  --vb-tom-2: rgba(255, 226, 110, 0.85);
+  --vb-tom-1: rgba(255,255,255,.05);
+  --vb-tom-2: rgba(255,255,255,.2);
   position: relative; z-index: 2; display: inline-block;
   border-radius: 999vw; background: transparent; pointer-events: none;
   font-family: var(--lp-titulos); font-size: 17px;
