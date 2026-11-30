@@ -1,6 +1,6 @@
 // Celular de mentira, bem parecido com um de verdade: ilha no topo, hora, sinal, bateria e a barrinha de baixo.
 // No celular de verdade (tela pequena), a moldura some e o protótipo ocupa a tela toda.
-export default function Iphone({ claro = true, children, rotulo }) {
+export default function Iphone({ claro = true, children, rotulo, sobre }) {
   return (
     <div className="ui-iphone" aria-label={rotulo}>
       <div className="ui-iphone__tela">
@@ -16,6 +16,8 @@ export default function Iphone({ claro = true, children, rotulo }) {
         <div className="ui-iphone__conteudo">{children}</div>
         {/* Camada por cima de tudo: a folha que sobe de baixo aparece aqui (não rola junto com a tela) */}
         <div id="ui-camada" className="ui-camada" />
+        {/* Camada das dicas do protótipo (sala escura e texto da dica), por cima de tudo */}
+        {sobre}
         <div className="ui-iphone__barra" aria-hidden="true" />
       </div>
     </div>
