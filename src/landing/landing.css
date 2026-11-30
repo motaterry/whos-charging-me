@@ -814,7 +814,8 @@
 .lp-vb__mancha::before {
   content: ""; position: absolute; inset: -10% -4%;
   background:
-    radial-gradient(ellipse 62% 75% at 50% 55%, rgba(255,210,31,.95), rgba(255,210,31,.55) 55%, rgba(255,210,31,0) 100%);
+    radial-gradient(ellipse 50% 45% at 50% 100%, rgba(255,210,31,.55), rgba(255,210,31,.3) 55%, rgba(255,210,31,0) 100%),
+    radial-gradient(ellipse 62% 75% at 50% 55%, rgba(255,210,31,.55), rgba(255,210,31,.3) 55%, rgba(255,210,31,0) 100%);
   filter: blur(0.5em);
   transition: transform calc(var(--anim--hover-time) * 1.5) var(--anim--hover-ease);
 }
