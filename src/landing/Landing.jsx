@@ -11,7 +11,7 @@ import { BANCO_FICTICIO, coresCss } from "../prototipos/marca.js";
 import {
   ArrowRight, ArrowSquareOut, DeviceMobile, PhoneCall, CreditCard, Question, Cards,
   ChatCircleText, Storefront, CodeBlock, PaperPlaneTilt, MagnifyingGlass, SealCheck,
-  CheckCircle, Timer, Coins, UserMinus, ShieldCheck, Globe, FileX,
+  CheckCircle, Timer, Coins, UserMinus, ShieldCheck, Globe, FileX, List, X,
 } from "@phosphor-icons/react";
 import "./landing.css";
 
@@ -200,9 +200,10 @@ export default function Landing() {
           </a>
           <button
             type="button" className="lp-nav__abrir" aria-expanded={menuAberto} aria-controls="lp-menu"
+            aria-label={menuAberto ? "Fechar o menu" : "Abrir o menu"}
             onClick={() => setMenuAberto((v) => !v)}
           >
-            {menuAberto ? "Fechar" : "Menu"}
+            {menuAberto ? <X size={24} weight="regular" aria-hidden="true" /> : <List size={24} weight="regular" aria-hidden="true" />}
           </button>
           <nav id="lp-menu" ref={menuRef} className={`lp-nav__links${menuAberto ? " aberto" : ""}`} aria-label="Seções da página">
             <a href="#como-funciona" onClick={(e) => { e.preventDefault(); fechar(); document.getElementById("como-funciona")?.scrollIntoView(); }}>Como funciona</a>

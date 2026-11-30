@@ -991,3 +991,6 @@
 .lp .lp-res__c6 .c6-rotulo-fino { font-size: 13.5px; line-height: 1.4; }
 .lp .lp-res__c6 .c6-importante { margin: 12px 0; font-size: 14px; line-height: 1.45; }
 .lp .lp-res__c6 .c6-caixas { display: grid; gap: 8px; }
+
+/* Botão do menu no celular: ícone de 3 linhas para abrir e X para fechar (Terry, 30/11). Área de toque de 44px. */
+.lp .lp-nav__abrir { width: 44px; min-width: 44px; height: 44px; padding: 0; display: grid; place-items: center; border-radius: 999px; }
