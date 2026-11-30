@@ -1075,3 +1075,7 @@
 .c6-cartao-topo { color: #1d1d1f; padding-bottom: var(--ep-4); }
 .c6-cartao-topo__info { color: var(--c6-suave); }
 .c6-cartao-topo__info span { color: #1d1d1f; }
+
+/* "Quem cobrou?" desativado depois que a busca começa (Terry, 30/11): a busca já foi feita, não dá para tocar de novo */
+.c6-redondo:disabled { cursor: default; color: #8e8e93; }
+.c6-redondo--destaque:disabled .c6-redondo__bola { background: #f0f0f2; color: #aeaeb2; box-shadow: none; }

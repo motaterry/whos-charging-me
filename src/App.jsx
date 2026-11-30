@@ -8,6 +8,9 @@ import SimularBanco from "./telas/SimularBanco.jsx";
 import Resultado from "./telas/Resultado.jsx";
 import Contestar from "./telas/Contestar.jsx";
 import { identificar } from "./api.js";
+import logo from "./landing/logo.svg";
+import "./demo.css";
+import { ArrowLeft, Keyboard, Bank } from "@phosphor-icons/react";
 
 export default function App() {
   const [tela, setTela] = useState("busca"); // "busca" ou "contestar"
@@ -49,8 +52,17 @@ export default function App() {
   }
 
   return (
+    <div className="demo">
+    <div className="demo__manchas" aria-hidden="true"><span /><span /></div>
+    <header className="demo-nav">
+      <div className="demo-nav__dentro">
+        <a href="#/" className="demo-nav__logo" aria-label="Merchant Match, início">
+          <img src={logo} alt="Merchant Match" width="112" height="45" />
+        </a>
+        <a className="demo-nav__link" href="#/"><ArrowLeft size={18} weight="regular" aria-hidden="true" />Voltar ao início</a>
+      </div>
+    </header>
     <main className="pagina">
-      <a className="botao botao--link" href="#/">← Voltar ao início</a>
       <header className={tela === "busca" ? "cabecalho cabecalho--com-ilustracao" : "cabecalho"}>
         <div>
           <h1>Merchant Match API</h1>
@@ -71,10 +83,10 @@ export default function App() {
         <>
           <div className="modos" role="tablist" aria-label="Como buscar">
             <button type="button" role="tab" aria-selected={modo === "digitar"} className="modos__item" onClick={() => trocarModo("digitar")}>
-              Digitar o nome
+              <Keyboard size={18} weight="regular" aria-hidden="true" />Digitar o nome
             </button>
             <button type="button" role="tab" aria-selected={modo === "banco"} className="modos__item" onClick={() => trocarModo("banco")}>
-              Simular banco
+              <Bank size={18} weight="regular" aria-hidden="true" />Simular banco
             </button>
           </div>
           {modo === "digitar" ? (
@@ -102,5 +114,6 @@ export default function App() {
         Usamos dados públicos da Receita Federal e busca na internet. Sempre mostramos a fonte e o quanto temos certeza.
       </footer>
     </main>
+    </div>
   );
 }

@@ -1,7 +1,7 @@
 // Protótipo B2B: a Merchant Match API dentro do app de um banco. O visual imita o app do C6 Bank (conceito, sem vínculo).
 // O banco já sabe o nome e o local da compra. A pessoa só toca na compra.
 // Jornada: tela inicial (destaque "Não reconhece uma compra?") -> cartão -> detalhe (loja achada) -> contestar -> enviado.
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { motion, AnimatePresence, LayoutGroup } from "motion/react";
 import Moldura from "./Moldura.jsx";
 import Icone from "./ui/Icone.jsx";
@@ -227,7 +227,7 @@ function C6Barra({ titulo, aoVoltar, rotuloVoltar = "Voltar" }) {
 }
 
 // Caixa com borda fina, como "Número do cartão" no app do C6.
-function C6Caixa({ rotulo, children, acao }) {
+export function C6Caixa({ rotulo, children, acao }) {
   return (
     <div className="c6-caixa">
       <span className="c6-caixa__texto"><small>{rotulo}</small><strong>{children}</strong></span>
@@ -248,7 +248,7 @@ function CartaoCarbon({ pequeno = false }) {
 }
 
 // ---------- Tela 1: cartão e fatura ----------
-function Cartao({ marcadaEm, movida, reconhecida, contestada, aoTocar, aoInicio, aoBloqueado }) {
+export function Cartao({ marcadaEm, movida, reconhecida, contestada, aoTocar, aoInicio, aoBloqueado }) {
   const identificada = movida || reconhecida || contestada;
   return (
     <div className="ui-rolagem ui-rolagem--com-tabs c6-tela">
@@ -326,7 +326,7 @@ const PASSOS = ["Limpando o nome da maquininha", "Procurando o CNPJ na Receita F
 // reconhecer a compra: razão social, nome da loja, categoria, cidade e país.
 // CNPJ, endereço, dono e situação na Receita vão para o banco na API,
 // mas não aparecem aqui (decisão de 27/11). Tudo é inventado, menos as marcas iFood e Apple.
-const CASOS = {
+export const CASOS = {
   padaria: {
     cru: "MP*PADARIABOMDIA", valor: "32,50", data: "24 NOV 2026 08:12", curta: "ontem, 08:12", dataCurta: "24/11, 08:12",
     loja: "Padaria Bom Dia", razao: "PADARIA BOM DIA COMERCIO DE ALIMENTOS LTDA",
@@ -395,10 +395,16 @@ const R_BAIXA = {
 // Botões redondos: "Quem cobrou?" (a nossa função), "Preciso de ajuda" (contestar) e "Comprovante".
 // Embaixo, os campos: Estabelecimento, Nome original, Cartão e Categoria.
 // Depois que a loja é achada, esses campos somem: o bloco "Quem cobrou" já mostra tudo.
-function Detalhe({ erro, caso, movida, aoMover, aoTentarDeNovo, aoVoltar, aoContestar, aoBloqueado }) {
+// faseInicial e autoBusca: usados só pela animação da página inicial (landing), que mostra a jornada sozinha.
+export function Detalhe({ erro, caso, movida, aoMover, aoTentarDeNovo, aoVoltar, aoContestar, aoBloqueado, faseInicial, autoBusca }) {
   // "inicial": a busca só começa quando a pessoa toca em "Quem cobrou?".
   // Nos casos de erro do Guia, a busca já começa sozinha para mostrar o erro.
-  const [fase, setFase] = useState(erro ? "analisando" : "inicial");
+  const [fase, setFase] = useState(faseInicial || (erro ? "analisando" : "inicial"));
+  useEffect(() => {
+    if (!autoBusca) return;
+    const t = setTimeout(() => setFase((f) => (f === "inicial" ? "analisando" : f)), autoBusca);
+    return () => clearTimeout(t);
+  }, [autoBusca]);
   const terminar = useCallback(() => setFase("pronto"), []);
   const falhou = erro === "api";
   const baixa = erro === "baixa";
@@ -426,7 +432,7 @@ function Detalhe({ erro, caso, movida, aoMover, aoTentarDeNovo, aoVoltar, aoCont
 
         <ul className="c6-redondos" aria-label="Ações da compra">
           <li>
-            <button type="button" className="c6-redondo c6-redondo--destaque" onClick={() => fase === "inicial" && setFase("analisando")} aria-pressed={fase !== "inicial"}>
+            <button type="button" className="c6-redondo c6-redondo--destaque" onClick={() => setFase("analisando")} disabled={fase !== "inicial"}>
               <span className="c6-redondo__bola"><Icone nome="busca" tamanho={24} /></span>
               <span>Quem cobrou?</span>
             </button>
