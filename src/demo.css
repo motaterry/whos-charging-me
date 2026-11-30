@@ -156,3 +156,19 @@ body:has(.demo) { background: #f3f1ed; }
   .demo .botao--principal:hover, .demo .botao--secundario:hover,
   .demo .botao--principal:active, .demo .botao--secundario:active { transform: none; }
 }
+
+/* Página de protótipos (#/prototipos): cartões de escolha em vidro claro */
+.demo .proto-escolha__item {
+  background: rgba(255,255,255,.62); border: 1px solid rgba(255,255,255,.9); border-radius: var(--raio-g);
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.8), 0 0 0 1px rgba(220,216,207,.55);
+  color: var(--cor-texto); text-decoration: none;
+  transition: transform var(--demo-tempo) var(--demo-curva), box-shadow var(--demo-tempo) var(--demo-curva);
+}
+.demo .proto-escolha__item:hover { transform: scale(.99); box-shadow: inset 0 1px 0 rgba(255,255,255,.8), 0 0 0 1px rgba(35,35,35,.45); border-color: rgba(255,255,255,.9); }
+.demo .proto-escolha__item strong { font-family: var(--demo-titulos); font-weight: 700; font-size: 22px; letter-spacing: -0.02em; }
+.demo .proto-escolha__tag {
+  justify-self: start; color: var(--cor-texto); font-weight: 600;
+  background: rgba(255,210,31,.35); padding: 2px 10px; border-radius: 999px;
+}
+@media (prefers-reduced-motion: reduce) { .demo .proto-escolha__item, .demo .proto-escolha__item:hover { transition: none; transform: none; } }
