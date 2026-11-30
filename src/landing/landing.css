@@ -665,3 +665,51 @@
 .lp-ficha--loja { opacity: 0; transform: translateY(10px); transition: opacity .4s ease, transform .4s ease; animation: none !important; }
 .lp-ficha--loja.lp-ficha--mostra { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .lp-ficha--loja { transition: none; } }
+
+/* ===== Botões amarelos: vidro líquido (liquid glass) =====
+   Pedido da Terry (30/11): mais camadas e brilho interno, só nos botões amarelos.
+   Camadas, de cima para baixo: reflexo de luz no alto, luz interna na base, corpo amarelo translúcido,
+   borda em gradiente (clara em cima, mais quente embaixo), sombra macia e quente. O texto fica escuro (contraste alto). */
+.lp-botao:not(.lp-botao--escuro) {
+  position: relative; isolation: isolate; overflow: hidden;
+  border: 1.5px solid transparent;
+  background:
+    radial-gradient(90% 70% at 50% 118%, rgba(255,246,200,.95) 0%, rgba(255,240,170,.55) 35%, rgba(255,240,170,0) 70%) padding-box,
+    radial-gradient(60% 120% at 50% -30%, rgba(255,255,255,.55) 0%, rgba(255,255,255,0) 60%) padding-box,
+    linear-gradient(180deg, #ffe066 0%, #ffd21f 46%, #f5c400 78%, #ffd84a 100%) padding-box,
+    linear-gradient(180deg, rgba(255,255,255,.95) 0%, rgba(255,240,180,.7) 35%, rgba(214,165,0,.55) 70%, rgba(255,236,150,.9) 100%) border-box;
+  box-shadow:
+    inset 0 1px 1px rgba(255,255,255,.95),
+    inset 0 10px 14px -10px rgba(255,255,255,.85),
+    inset 0 -4px 10px -2px rgba(255,248,215,.85),
+    inset 0 0 0 1px rgba(255,255,255,.18),
+    0 1px 2px rgba(120,88,0,.22),
+    0 8px 18px -6px rgba(214,160,0,.42),
+    0 20px 34px -14px rgba(35,35,35,.20);
+  transition: transform 160ms ease-out, box-shadow 160ms ease-out, filter 160ms ease-out;
+}
+/* Reflexo especular: faixa clara em cima, como a luz batendo num vidro arredondado */
+.lp-botao:not(.lp-botao--escuro)::before {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  left: 10%; right: 10%; top: 2px; height: 46%; border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255,255,255,.9) 0%, rgba(255,255,255,.35) 55%, rgba(255,255,255,0) 100%);
+}
+/* Ponto de brilho no canto de cima */
+.lp-botao:not(.lp-botao--escuro)::after {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  left: 14%; top: 3px; width: 18px; height: 6px; border-radius: 999px;
+  background: radial-gradient(closest-side, rgba(255,255,255,1), rgba(255,255,255,0));
+}
+.lp-botao:not(.lp-botao--escuro):hover {
+  transform: translateY(-1px); filter: brightness(1.04) saturate(1.05);
+  box-shadow:
+    inset 0 1px 1px rgba(255,255,255,1), inset 0 10px 14px -10px rgba(255,255,255,.9),
+    inset 0 -4px 12px -2px rgba(255,250,225,.95), inset 0 0 0 1px rgba(255,255,255,.22),
+    0 1px 2px rgba(120,88,0,.22), 0 10px 22px -6px rgba(214,160,0,.5), 0 24px 38px -14px rgba(35,35,35,.22);
+}
+.lp-botao:not(.lp-botao--escuro):active { transform: translateY(1px) scale(.985); filter: brightness(.98); }
+.lp-botao--p:not(.lp-botao--escuro) { box-shadow:
+    inset 0 1px 1px rgba(255,255,255,.95), inset 0 8px 12px -8px rgba(255,255,255,.85),
+    inset 0 -3px 8px -2px rgba(255,248,215,.85), 0 1px 2px rgba(120,88,0,.2), 0 6px 14px -6px rgba(214,160,0,.4); }
+.lp-botao > * { position: relative; }
+@media (prefers-reduced-motion: reduce) { .lp-botao:not(.lp-botao--escuro), .lp-botao:not(.lp-botao--escuro):hover, .lp-botao:not(.lp-botao--escuro):active { transform: none; } }
