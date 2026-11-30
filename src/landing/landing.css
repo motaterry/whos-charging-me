@@ -827,3 +827,58 @@
 .lp-nav__dentro,
 .lp-nav--sobre-escuro .lp-nav__dentro { box-shadow: inset 0 1px 0 rgba(255,255,255,.7); }
 .lp-nav__links .lp-vb__s { display: none; }
+
+/* Links do menu do topo: o mesmo vidro líquido do botão, sem a mancha amarela (Terry, 30/11).
+   O vidro aparece só ao passar o mouse (e ao focar pelo teclado, para quem navega sem mouse). */
+.lp-nav__links a:not(.lp-botao):not(.lp-vb__b) {
+  --border-width: clamp(1px, 0.0625em, 4px);
+  position: relative; border-radius: 999vw; padding: 0 0.875em;
+  background: transparent; box-shadow: none;
+  transition: transform var(--anim--hover-time) var(--anim--hover-ease),
+    background var(--anim--hover-time) var(--anim--hover-ease),
+    box-shadow var(--anim--hover-time) var(--anim--hover-ease);
+}
+.lp-nav__links a:not(.lp-botao):not(.lp-vb__b)::after {
+  content: ""; position: absolute; inset: calc(var(--border-width) / -2);
+  border-radius: 999vw; padding: var(--border-width); box-sizing: border-box; pointer-events: none;
+  background: conic-gradient(from var(--angle-1) at 50% 50%,
+      rgba(0,0,0,.5), rgba(0,0,0,0) 5% 40%, rgba(0,0,0,.5) 50%, rgba(0,0,0,0) 60% 95%, rgba(0,0,0,.5)),
+    linear-gradient(180deg, rgba(255,255,255,.5), rgba(255,255,255,.5));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  box-shadow: inset 0 0 0 calc(var(--border-width) / 2) rgba(255,255,255,.5);
+  opacity: 0;
+  transition: opacity var(--anim--hover-time) var(--anim--hover-ease), --angle-1 500ms ease;
+}
+.lp-nav__links a:not(.lp-botao):not(.lp-vb__b)::before {
+  content: ""; position: absolute; inset: var(--border-width); border-radius: 999vw; pointer-events: none;
+  background: linear-gradient(var(--angle-2), rgba(255,255,255,0) 0%, rgba(255,255,255,.5) 40% 50%, rgba(255,255,255,0) 55%);
+  background-size: 200% 200%; background-position: 0% 50%; background-repeat: no-repeat;
+  mix-blend-mode: screen; opacity: 0;
+  transition: opacity var(--anim--hover-time) var(--anim--hover-ease),
+    background-position calc(var(--anim--hover-time) * 1.25) var(--anim--hover-ease),
+    --angle-2 calc(var(--anim--hover-time) * 1.25) var(--anim--hover-ease);
+}
+.lp-nav__links a:not(.lp-botao):not(.lp-vb__b):hover,
+.lp-nav__links a:not(.lp-botao):not(.lp-vb__b):focus-visible {
+  background: linear-gradient(-75deg, rgba(255,255,255,.05), rgba(255,255,255,.2), rgba(255,255,255,.05));
+  box-shadow: inset 0 0.125em 0.125em rgba(0,0,0,.05),
+    inset 0 -0.125em 0.125em rgba(255,255,255,.5),
+    0 0 0.05em 0.1em inset rgba(255,255,255,.5);
+  transform: scale(.975);
+}
+.lp-nav__links a:not(.lp-botao):not(.lp-vb__b):hover::after,
+.lp-nav__links a:not(.lp-botao):not(.lp-vb__b):focus-visible::after { opacity: 1; --angle-1: -125deg; }
+.lp-nav__links a:not(.lp-botao):not(.lp-vb__b):hover::before,
+.lp-nav__links a:not(.lp-botao):not(.lp-vb__b):focus-visible::before { opacity: 1; background-position: 25% 50%; }
+@media (prefers-reduced-motion: reduce) {
+  .lp-nav__links a:not(.lp-botao):not(.lp-vb__b),
+  .lp-nav__links a:not(.lp-botao):not(.lp-vb__b)::before,
+  .lp-nav__links a:not(.lp-botao):not(.lp-vb__b)::after { transition: none; }
+  .lp-nav__links a:not(.lp-botao):not(.lp-vb__b):hover { transform: none; }
+}
+/* Texto do link sempre nítido, acima do brilho */
+.lp-nav__links a:not(.lp-botao):not(.lp-vb__b) { isolation: isolate; }
+.lp-nav__links a:not(.lp-botao):not(.lp-vb__b)::before,
+.lp-nav__links a:not(.lp-botao):not(.lp-vb__b)::after { z-index: -1; }
