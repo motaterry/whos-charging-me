@@ -4,6 +4,7 @@
 import DemoCelular from "./DemoCelular.jsx";
 import { useEffect, useRef, useState } from "react";
 import logo from "./logo.svg";
+import logoClaro from "./logo-claro.svg";
 import "./landing.css";
 
 const FONTE_FEBRABAN = "https://cmsarquivos.autorregulacaobancaria.com.br/Arquivos/documentos/PDF/Febraban%20-%20RAO%202025-2026_Vers%C3%A3oEnvio19_03.pdf";
@@ -154,7 +155,7 @@ export default function Landing() {
       <header className={`lp-nav${sobreEscuro ? " lp-nav--sobre-escuro" : ""}`}>
         <div className="lp-nav__dentro">
           <a href="#/" className="lp-nav__logo" aria-label="Merchant Match, início">
-            <img src={logo} alt="Merchant Match" width="124" height="50" />
+            <img src={sobreEscuro ? logoClaro : logo} alt="Merchant Match" width="124" height="50" />
           </a>
           <button
             type="button" className="lp-nav__abrir" aria-expanded={menuAberto} aria-controls="lp-menu"
