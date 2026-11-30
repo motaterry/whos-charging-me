@@ -961,3 +961,46 @@
 .lp-prova__rotulo .lp-icone { width: 36px; height: 36px; }
 .lp-prova__rotulo .lp-icone svg { width: 20px; height: 20px; }
 .lp-com-icone { display: flex; align-items: center; gap: 12px; }
+
+/* ===== Ganho 01: botão "Quem cobrou?" + cartão de resultado em falso 3D (Terry, 30/11) =====
+   Mesmo estilo da ilustração do ganho 03: peças claras com uma borda grossa embaixo (dá volume) e sombra macia no chão. Sem glow. */
+.lp .lp-res { width: min(100%, 440px); display: grid; justify-items: center; padding: var(--lp-e4) 0; }
+.lp .lp-res__botao { display: grid; justify-items: center; gap: 10px; font-weight: 600; font-size: 15px; color: var(--lp-escuro); }
+.lp .lp-res__bola {
+  width: 76px; height: 76px; border-radius: 50%; display: grid; place-items: center;
+  background: linear-gradient(180deg, #ffdc4a, #ffd21f); color: #232323;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 6px 0 #e0b400, 0 22px 26px -14px rgba(35,35,35,.35);
+}
+.lp .lp-res__liga { height: 44px; display: grid; justify-items: center; position: relative; margin-top: 6px; }
+.lp .lp-res__liga::before { content: ""; width: 0; height: 100%; border-left: 2px dashed #b9b4aa; }
+.lp .lp-res__liga span { position: absolute; bottom: -5px; width: 10px; height: 10px; border-radius: 50%; background: #232323; box-shadow: 0 0 0 3px #f3f1ed; }
+.lp .lp-res__cartao {
+  width: 100%; text-align: left; border-radius: 26px; padding: 22px 22px 20px;
+  background: linear-gradient(180deg, #ffffff, #f8f6f2);
+  border: 1px solid #ebe7df;
+  box-shadow: inset 0 1px 0 #fff, 0 10px 0 #e3ded4, 0 11px 0 #d8d2c6, 0 40px 44px -26px rgba(35,35,35,.35);
+}
+.lp .lp-res__marca { display: flex; align-items: center; gap: 6px; margin: 0 0 14px; font-size: 11.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--lp-suave); }
+.lp .lp-res__cabeca { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.lp .lp-res__fatura { margin: 0 0 4px; font: 600 12.5px ui-monospace, "SF Mono", Menlo, monospace; color: var(--lp-suave); }
+.lp .lp-res__loja { margin: 0; font-family: var(--lp-headline); font-weight: 700; font-size: 24px; letter-spacing: -0.02em; color: var(--lp-escuro); }
+.lp .lp-res__cat { margin: 2px 0 0; font-size: 14px; color: var(--lp-suave); }
+.lp .lp-res__anel {
+  flex: none; width: 78px; height: 78px; border-radius: 50%; display: grid; place-items: center;
+  background: conic-gradient(from 200deg, #7fd88f, #22a447 55%, #1f8f3e 80%, #7fd88f);
+  box-shadow: 0 5px 0 #c9e8cf, 0 16px 18px -10px rgba(35,35,35,.3);
+}
+.lp .lp-res__anel span {
+  width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center;
+  background: radial-gradient(circle at 35% 30%, #4a4a4a, #111 70%); color: #fff;
+  font-family: var(--lp-headline); font-weight: 800; font-size: 17px;
+  box-shadow: inset 0 2px 2px rgba(255,255,255,.25), inset 0 -3px 4px rgba(0,0,0,.5);
+}
+.lp .lp-res__info { display: flex; gap: 8px; align-items: flex-start; margin: 16px 0 0; padding: 12px 14px; border-radius: 14px; background: #f1eee8; font-size: 14px; line-height: 1.4; color: var(--lp-escuro); }
+.lp .lp-res__info svg { flex: none; margin-top: 1px; color: #1f8f3e; }
+@media (max-width: 420px) { .lp .lp-res__cartao { padding: 18px 16px; } .lp .lp-res__loja { font-size: 21px; } .lp .lp-res__anel { width: 66px; height: 66px; } .lp .lp-res__anel span { width: 50px; height: 50px; font-size: 15px; } }
+.lp .lp-res__cabeca p { margin: 0; line-height: 1.25; }
+.lp .lp-res__cabeca .lp-res__fatura { margin-bottom: 6px; }
+.lp .lp-res__cabeca .lp-res__cat { margin-top: 2px; }
+.lp .lp-res__cartao .lp-res__info { margin: 16px 0 0; }
+.lp .lp-res__cartao .lp-res__marca { margin: 0 0 14px; }

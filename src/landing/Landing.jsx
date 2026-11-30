@@ -112,6 +112,31 @@ function Icone({ icone: I, claro }) {
   return <span className={`lp-icone${claro ? " lp-icone--claro" : ""}`} aria-hidden="true"><I size={24} weight="regular" /></span>;
 }
 
+// Ilustração do ganho 01: o botão "Quem cobrou?" e, embaixo, o cartão de resultado (estilo falso 3D, Terry 30/11)
+function CartaoResultado() {
+  return (
+    <div className="lp-res" role="img" aria-label="Ilustração: o cliente toca em Quem cobrou? e vê o resultado. Na fatura aparece MP*PADARIABOMDIA. A loja é a Padaria Bom Dia, padaria e confeitaria, conferida na Receita, com certeza alta.">
+      <div className="lp-res__botao" aria-hidden="true">
+        <span className="lp-res__bola"><MagnifyingGlass size={28} weight="regular" /></span>
+        <span>Quem cobrou?</span>
+      </div>
+      <div className="lp-res__liga" aria-hidden="true"><span /></div>
+      <div className="lp-res__cartao" aria-hidden="true">
+        <p className="lp-res__marca"><MagnifyingGlass size={14} weight="regular" /> Quem cobrou · conferido na Receita</p>
+        <div className="lp-res__cabeca">
+          <div>
+            <p className="lp-res__fatura">Na fatura: MP*PADARIABOMDIA</p>
+            <p className="lp-res__loja">Padaria Bom Dia</p>
+            <p className="lp-res__cat">Padaria e confeitaria</p>
+          </div>
+          <span className="lp-res__anel"><span>Alta</span></span>
+        </div>
+        <p className="lp-res__info"><SealCheck size={18} weight="regular" />O nome bate com uma empresa ativa na Receita, perto de onde o cartão foi usado.</p>
+      </div>
+    </div>
+  );
+}
+
 function Celular({ src, alt }) {
   return (
     <div className="lp-celular">
@@ -261,8 +286,8 @@ export default function Landing() {
                 O call center fica livre para vender e para os casos que precisam de gente.
               </p>
             </div>
-            <div className="lp-ganho__visual lp-ganho__visual--celular">
-              <Celular src="/landing/tela-quem-cobrou.webp" alt="Recibo da compra no protótipo no estilo do app do C6, depois da busca: na fatura aparece MP*PADARIABOMDIA e a tela mostra a loja Padaria Bom Dia, padaria e confeitaria, conferida na Receita, com certeza alta." />
+            <div className="lp-ganho__visual">
+              <CartaoResultado />
             </div>
           </div>
 
