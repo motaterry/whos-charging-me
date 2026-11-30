@@ -349,7 +349,7 @@
 }
 
 /* ===== Glassmorphism (vidro de verdade) =====
-   1) Manchas de cor desfocadas atrás do vidro, para o vidro ter o que mostrar.
+   1) Manchas de cor atrás do vidro: amarelo #FFD21F a 15% indo para 0%, para o vidro ter o que mostrar.
    2) Vidro bem transparente: o fundo colorido aparece através dele.
    3) Progressive blur: desfoque que aumenta aos poucos (menu e base do celular).
    Sem glow: nenhuma luz colorida em volta. Sombra só neutra, para baixo. */
@@ -364,10 +364,10 @@
 /* 1. Manchas de cor no topo */
 .lp-hero { position: relative; }
 .lp-manchas { position: absolute; inset: -12% -18%; pointer-events: none; z-index: 0; }
-.lp-manchas span { position: absolute; border-radius: 50%; filter: blur(48px); }
-.lp-manchas span:nth-child(1) { width: 56%; aspect-ratio: 1; left: 0; top: 2%; background: #ffd21f; opacity: .9; }
-.lp-manchas span:nth-child(2) { width: 52%; aspect-ratio: 1; right: 4%; bottom: 6%; background: #f2a900; opacity: .55; }
-.lp-manchas span:nth-child(3) { width: 58%; aspect-ratio: 1; right: 0; top: 0; background: #fff1c2; opacity: .95; }
+.lp-manchas span { position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(255,210,31,.15) 0%, rgba(255,210,31,0) 70%); }
+.lp-manchas span:nth-child(1) { width: 70%; aspect-ratio: 1; left: -6%; top: -4%; }
+.lp-manchas span:nth-child(2) { width: 64%; aspect-ratio: 1; right: -4%; bottom: 0; }
+.lp-manchas span:nth-child(3) { width: 60%; aspect-ratio: 1; right: 6%; top: -8%; }
 .lp-hero__aneis, .lp-palco { z-index: 1; }
 .lp-hero__aneis span { border-color: rgba(255,255,255,.55); }
 @media (prefers-reduced-motion: no-preference) {
@@ -389,10 +389,9 @@
 /* Como funciona: cartões de vidro sobre manchas suaves */
 .lp-passos {
   background:
-    radial-gradient(22% 34% at 22% 72%, rgba(255,210,31,.95), transparent 75%),
-    radial-gradient(20% 32% at 52% 62%, rgba(242,169,0,.55), transparent 75%),
-    radial-gradient(24% 36% at 82% 74%, rgba(255,210,31,.85), transparent 75%),
-    radial-gradient(45% 60% at 60% 10%, rgba(255,241,194,.9), transparent 70%),
+    radial-gradient(26% 40% at 22% 72%, rgba(255,210,31,.15), rgba(255,210,31,0) 100%),
+    radial-gradient(26% 40% at 52% 62%, rgba(255,210,31,.15), rgba(255,210,31,0) 100%),
+    radial-gradient(26% 40% at 82% 74%, rgba(255,210,31,.15), rgba(255,210,31,0) 100%),
     #fbf8f1;
 }
 .lp-passos__lista li {
