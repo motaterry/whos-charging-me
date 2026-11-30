@@ -1,7 +1,7 @@
 // Página inicial do site (endereço "/"). Público: gerentes de produto e de atendimento de bancos.
 // Mostra o problema, a solução, como funciona e leva para a demo (/#/demo).
 // Números: só os que têm fonte (ver hackbrasil/numeros-contestacao.md e mercado-numeros.md).
-import TelaBusca from "./TelaBusca.jsx";
+import DemoCelular from "./DemoCelular.jsx";
 import { useEffect, useRef, useState } from "react";
 import logo from "./logo.svg";
 import "./landing.css";
@@ -90,6 +90,7 @@ export default function Landing() {
 
   // A pill do menu fica mais opaca quando passa sobre a faixa escura, para o texto continuar legível.
   const [sobreEscuro, setSobreEscuro] = useState(false);
+  const [lojaAchada, setLojaAchada] = useState(false);
   useEffect(() => {
     const ver = () => {
       const faixa = document.querySelector(".lp-numeros");
@@ -154,16 +155,16 @@ export default function Landing() {
             <div className="lp-hero__aneis" aria-hidden="true"><span /><span /><span /></div>
             <div className="lp-cena">
               <div className="lp-palco">
-                <div className="lp-celular lp-celular--animado"><TelaBusca /></div>
+                <DemoCelular aoResultado={setLojaAchada} />
               </div>
-              <div className="lp-ficha lp-ficha--loja" aria-hidden="true">
+              <div className={`lp-ficha lp-ficha--loja${lojaAchada ? " lp-ficha--mostra" : ""}`} aria-hidden="true">
                 <span className="lp-ficha__rotulo">A loja</span>
                 <strong>Doces da Rosa</strong>
                 <span className="lp-ficha__ok">CNPJ ativo na Receita</span>
               </div>
             </div>
           </div>
-          <p className="lp-legenda">Animação do fluxo de busca dentro do app de um banco. Dados de exemplo.</p>
+          <p className="lp-legenda">O nosso protótipo, imitando o app do C6, tocando sozinho. Conceito, sem vínculo com o banco. Dados de exemplo.</p>
         </section>
 
         {/* 3. Números com fonte */}

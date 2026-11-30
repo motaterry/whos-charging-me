@@ -595,109 +595,6 @@
     var(--lp-sombra-contato), 24px 32px 48px -26px rgba(35,35,35,.45), 40px 60px 90px -50px rgba(35,35,35,.30);
 }
 
-/* Tela desenhada em HTML (não é imagem) */
-.lp-celular--animado { display: flex; }
-.lp-tela {
-  --t: 12s;                       /* duração do ciclo */
-  position: relative; flex: 1; overflow: hidden;
-  background: #fff; border-radius: 32px; color: #232323;
-  font-family: var(--lp-corpo); text-align: left;
-  display: flex; flex-direction: column;
-}
-.lp-tela__status { display: flex; align-items: center; justify-content: space-between; padding: 12px 20px 6px 24px; font: 600 12px var(--lp-corpo); }
-.lp-tela__ilha { width: 76px; height: 22px; border-radius: 999px; background: #0b0b0b; }
-.lp-tela__sinais { display: inline-flex; align-items: flex-end; gap: 2px; }
-.lp-tela__sinais i { display: block; width: 3px; background: #232323; border-radius: 1px; }
-.lp-tela__sinais i:nth-child(1) { height: 5px; } .lp-tela__sinais i:nth-child(2) { height: 7px; } .lp-tela__sinais i:nth-child(3) { height: 9px; }
-.lp-tela__sinais b { display: block; width: 18px; height: 9px; margin-left: 4px; border: 1.5px solid #232323; border-radius: 3px; background: linear-gradient(90deg, #232323 70%, transparent 70%) content-box; padding: 1px; }
-
-.lp-tela__corpo { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
-.lp-tela__titulo { font: 800 18px/1.1 var(--lp-titulos); letter-spacing: -0.02em; }
-.lp-tela__sub { font-size: 12px; color: #6b665d; margin-top: -6px !important; }
-
-.lp-tela__compra { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; padding: 10px; border-radius: 14px; background: #f6f4ef; }
-.lp-tela__icone { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; }
-.lp-tela__icone--cinza { background: #e6e2da; color: #4a463f; }
-.lp-tela__icone--amarelo { background: var(--lp-amarelo); color: #232323; }
-.lp-tela__nome { display: grid; min-width: 0; }
-.lp-tela__nome strong { font: 600 11px ui-monospace, "SF Mono", Menlo, monospace; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.lp-tela__nome small, .lp-resultado__nome small { font-size: 11px; color: #6b665d; }
-.lp-tela__valor { font: 700 12px var(--lp-corpo); }
-
-.lp-tela__botao {
-  align-self: flex-start; display: inline-flex; align-items: center; gap: 6px;
-  padding: 7px 12px; border-radius: 999px; font: 700 12px var(--lp-corpo);
-  background: var(--lp-amarelo); color: #232323; box-shadow: 0 2px 0 #c9a400;
-}
-
-.lp-tela__palco { position: relative; flex: 1; min-height: 190px; }
-.lp-fase { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: 14px; border: 1px solid #ece8e0; background: #fff; opacity: 0; }
-.lp-fase--1 { border-style: dashed; justify-content: center; align-items: center; text-align: center; }
-.lp-fase__dica { font-size: 12px; color: #6b665d; line-height: 1.4; }
-.lp-fase__titulo { display: flex; align-items: center; gap: 8px; font: 700 13px var(--lp-corpo); }
-.lp-fase__linha { font-size: 11px; color: #6b665d; }
-.lp-fase__item { display: flex; align-items: center; gap: 6px; font-size: 12px; }
-.lp-fase__item svg, .lp-fase__ok svg { color: #1e7b34; flex: none; }
-.lp-fase__rotulo { display: flex; align-items: center; gap: 5px; font-size: 9.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #6b665d; }
-.lp-resultado { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; }
-.lp-resultado__nome { display: grid; }
-.lp-resultado__nome strong { font: 800 15px/1.15 var(--lp-titulos); }
-.lp-certeza { padding: 4px 10px; border-radius: 999px; background: #1e7b34; color: #fff; font: 700 11px var(--lp-corpo); }
-.lp-fase__ok { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; }
-.lp-fase__fonte { font-size: 11px; color: #6b665d; margin-top: auto !important; }
-
-.lp-roda { width: 14px; height: 14px; border-radius: 50%; border: 2px solid #e6e2da; border-top-color: #232323; flex: none; }
-.lp-barra { display: block; height: 4px; border-radius: 999px; background: #efece5; overflow: hidden; margin-top: 4px; }
-.lp-barra span { display: block; height: 100%; width: 60%; background: var(--lp-amarelo); border-radius: inherit; }
-
-/* Sem animação (padrão e para quem pede menos movimento): só o resultado */
-.lp-fase--4 { opacity: 1; }
-
-@media (prefers-reduced-motion: no-preference) {
-  .lp-fase--1 { animation: lp-f1 var(--t) ease infinite; }
-  .lp-fase--2 { animation: lp-f2 var(--t) ease infinite; }
-  .lp-fase--3 { animation: lp-f3 var(--t) ease infinite; }
-  .lp-fase--4 { animation: lp-f4 var(--t) ease infinite; }
-  .lp-tela__botao { animation: lp-toque var(--t) ease infinite; }
-  .lp-roda { animation: lp-gira .8s linear infinite; }
-  .lp-barra span { animation: lp-barra var(--t) ease infinite; }
-  .lp-fase__item--a { animation: lp-item-a var(--t) ease infinite; }
-  .lp-fase__item--b { animation: lp-item-b var(--t) ease infinite; }
-  .lp-fase__item--c { animation: lp-item-c var(--t) ease infinite; }
-  .lp-ficha--loja { animation: lp-loja var(--lp-ciclo, 12s) ease infinite; }
-}
-@keyframes lp-f1 { 0%, 17% { opacity: 1; transform: none; } 20%, 97% { opacity: 0; transform: translateY(-6px); } 100% { opacity: 1; transform: none; } }
-@keyframes lp-f2 { 0%, 18% { opacity: 0; transform: translateY(8px); } 21%, 38% { opacity: 1; transform: none; } 41%, 100% { opacity: 0; transform: translateY(-6px); } }
-@keyframes lp-f3 { 0%, 39% { opacity: 0; transform: translateY(8px); } 42%, 59% { opacity: 1; transform: none; } 62%, 100% { opacity: 0; transform: translateY(-6px); } }
-@keyframes lp-f4 { 0%, 60% { opacity: 0; transform: translateY(8px); } 64%, 95% { opacity: 1; transform: none; } 98%, 100% { opacity: 0; transform: none; } }
-@keyframes lp-toque { 0%, 12% { transform: none; box-shadow: 0 2px 0 #c9a400; } 14%, 16% { transform: translateY(2px); box-shadow: 0 0 0 #c9a400; } 18%, 100% { transform: none; box-shadow: 0 2px 0 #c9a400; } }
-@keyframes lp-gira { to { transform: rotate(360deg); } }
-@keyframes lp-barra { 0%, 21% { width: 8%; } 38%, 100% { width: 100%; } }
-@keyframes lp-item-a { 0%, 44% { opacity: 0; } 46%, 100% { opacity: 1; } }
-@keyframes lp-item-b { 0%, 49% { opacity: 0; } 51%, 100% { opacity: 1; } }
-@keyframes lp-item-c { 0%, 54% { opacity: 0; } 56%, 100% { opacity: 1; } }
-@keyframes lp-loja { 0%, 62% { opacity: 0; transform: translateY(10px); } 66%, 95% { opacity: 1; transform: none; } 98%, 100% { opacity: 0; transform: translateY(10px); } }
-/* Ajustes da tela animada depois dos prints */
-.lp-tela__corpo { gap: 9px; flex: 1; }
-.lp-tela__total { display: grid; gap: 2px; padding: 2px 0 4px; }
-.lp-tela__total small { font-size: 11px; color: #6b665d; }
-.lp-tela__total strong { font: 800 22px/1.1 var(--lp-titulos); letter-spacing: -0.02em; }
-.lp-tela__nome strong { white-space: normal; word-break: break-all; line-height: 1.25; }
-.lp-tela__nome--claro { font: 600 12px var(--lp-corpo) !important; word-break: normal !important; }
-.lp-tela__compra--normal { background: transparent; padding: 4px 10px; }
-.lp-tela__compra:not(.lp-tela__compra--normal) { box-shadow: inset 0 0 0 1.5px var(--lp-amarelo); background: #fffbea; }
-.lp-tela__palco { flex: none; height: 196px; min-height: 0; }
-.lp-tela__abas { display: flex; justify-content: space-around; align-items: center; padding: 10px 24px 16px; border-top: 1px solid #efece5; margin-top: auto; }
-.lp-tela__abas i { width: 18px; height: 18px; border-radius: 6px; background: #e6e2da; }
-.lp-tela__abas i.ativa { background: #232323; }
-@media (min-width: 960px) { .lp-ficha--fatura { top: 31%; left: -26%; } }
-@media (max-width: 959px) { .lp-ficha--fatura { top: 30%; left: -2%; } }
-.lp-ficha code { white-space: nowrap; }
-/* A tela foi desenhada para o celular de 290px. Em telas menores, ela encolhe inteira (proporção igual). */
-@media (max-width: 959px) { .lp-tela { zoom: .89; } }
-@media (max-width: 400px) { .lp-tela { zoom: .78; } }
-.lp-tela__nome strong:not(.lp-tela__nome--claro) { font-size: 10px; white-space: nowrap; word-break: normal; letter-spacing: -0.01em; }
-
 /* ===== Menu do topo: pill flutuante de vidro =====
    Borda em gradiente (mais clara em cima e nos cantos) e preenchimento mais transparente que a borda. Sem glow. */
 .lp-nav { top: 12px; padding: 12px 16px 0; background: none; border: 0; pointer-events: none; }
@@ -746,3 +643,25 @@
 @media (prefers-reduced-transparency: reduce) {
   .lp-nav__dentro { background: #f3f1ed; -webkit-backdrop-filter: none; backdrop-filter: none; border-color: var(--lp-linha); }
 }
+
+/* ===== Animação do topo: o protótipo de verdade, tocando sozinho =====
+   O iPhone do protótipo tem 417 x 876 px. Aqui ele encolhe inteiro (zoom) para caber no topo. */
+.lp-demo { position: relative; zoom: .7; }
+@media (max-width: 959px) { .lp-demo { zoom: .62; } }
+@media (max-width: 400px) { .lp-demo { zoom: .55; } }
+.lp-demo__app { pointer-events: none; user-select: none; }
+/* Garante a moldura do iPhone em qualquer largura (no protótipo, em tela pequena, ela some) */
+.lp-demo .ui-iphone { width: 393px; height: 852px; padding: 12px; border-radius: 64px; box-sizing: content-box;
+  background: linear-gradient(145deg, #3a3a3c, #1c1c1e 40%, #2c2c2e);
+  box-shadow: 0 0 0 1.5px #5a5a5e inset, 0 2px 4px rgba(35,35,35,.10), 0 40px 70px -30px rgba(35,35,35,.45), 0 70px 120px -60px rgba(35,35,35,.30); }
+.lp-demo .ui-iphone__tela { border-radius: 52px; }
+.lp-demo .ui-status, .lp-demo .ui-iphone__barra, .lp-demo .ui-tela::after { display: flex; }
+.lp-demo .ui-iphone__barra, .lp-demo .ui-tela::after { display: block; }
+.lp-demo .ui-rolagem { padding-top: 54px; }
+/* "Toque" do dedo: a linha ou o botão afunda e escurece um pouco */
+.lp-demo__toque { transform: scale(.97); background-color: rgba(0,0,0,.06) !important; transition: transform .15s ease, background-color .15s ease; }
+
+/* A ficha "A loja" aparece quando a loja é achada */
+.lp-ficha--loja { opacity: 0; transform: translateY(10px); transition: opacity .4s ease, transform .4s ease; animation: none !important; }
+.lp-ficha--loja.lp-ficha--mostra { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .lp-ficha--loja { transition: none; } }
