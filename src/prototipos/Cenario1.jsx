@@ -136,7 +136,7 @@ function BarraC6({ ativa, claro = false, aoIr = {}, aoBloqueado }) {
   return (
     <nav className={`c6-tabs${claro ? " c6-tabs--claro" : ""}`} aria-label="Menu do banco">
       {abas.map(([i, n]) => {
-        if (i === "c6") return <button key={n} type="button" className="c6-tabs__marca" aria-label="Menu C6" onClick={aoBloqueado}><img src={logoC6} alt="" /></button>;
+        if (i === "c6") return <button key={n} type="button" className="c6-tabs__marca" aria-label="Menu C6" onClick={aoBloqueado}><img src={logoC6} alt="" width="162" height="96" /></button>;
         const ativo = n === ativa;
         return (
           <button key={n} type="button" className={`c6-tabs__item${ativo ? " c6-tabs__item--ativo" : ""}`}
@@ -262,7 +262,7 @@ function CartaoCarbon({ pequeno = false }) {
   return (
     <span className={`c6-carbon${pequeno ? " c6-carbon--pequeno" : ""}`} aria-hidden="true">
       <span className="c6-carbon__nome"><i>Carbon</i></span>
-      <img className="c6-carbon__logo" src={logoC6Bank} alt="" />
+      <img className="c6-carbon__logo" src={logoC6Bank} alt="" width="341" height="72" />
       <span className="c6-carbon__bandeira"><span /><span /></span>
     </span>
   );
