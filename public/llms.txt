@@ -7,7 +7,7 @@ Projeto do HackBrasil 2026, trilha Pagamentos e finanças. Time: Tercio Rodrigue
 ## Como funciona
 
 1. Limpa o nome da fatura e identifica o intermediador de pagamento (por exemplo, `MP*` = Mercado Pago).
-2. Uma IA com busca na web procura o estabelecimento e o CNPJ, em cascata: DeepSeek primeiro; Claude (via OpenRouter) quando a Receita não confirma o CNPJ ou a confiança é baixa.
+2. Uma IA com busca na web procura o estabelecimento e o CNPJ, em cascata: DeepSeek primeiro. Se a Receita não confirma o CNPJ, o código lê a página inicial do site da loja (Firecrawl) e procura o CNPJ lá. Claude (via OpenRouter) quando ainda não há CNPJ confirmado ou a confiança é baixa.
 3. O CNPJ é conferido em dados públicos da Receita Federal (BrasilAPI, CNPJ.ws e CNPJá).
 4. O código calcula a confiança final (cidade e, se o banco enviar, distância do local da compra) e aplica a proteção de dados de MEI.
 

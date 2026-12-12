@@ -15,7 +15,7 @@ No site, a página `/#/demo` mostra a API funcionando: dá para digitar o nome o
 ## Como funciona
 
 1. **Limpar o nome.** Tiramos o prefixo da maquininha (ex.: `MP*` = Mercado Pago).
-2. **Achar a loja.** A IA procura na internet o nome + a cidade e tenta achar o CNPJ, em cascata: primeiro a DeepSeek, rápida e barata. Se a Receita não confirmar o CNPJ, ou se a certeza for baixa, o Claude (pelo OpenRouter) tenta de novo.
+2. **Achar a loja.** A IA procura na internet o nome + a cidade e tenta achar o CNPJ, em cascata: primeiro a DeepSeek, rápida e barata. Se a Receita não confirmar o CNPJ e a DeepSeek tiver trazido o site da loja, lemos a página inicial do site com o [Firecrawl](https://www.firecrawl.dev) e procuramos o CNPJ lá (o código acha o número, confere os dígitos e confere na Receita). Se ainda assim não houver CNPJ confirmado, ou se a certeza for baixa, o Claude (pelo OpenRouter) tenta de novo.
 3. **Conferir na Receita.** Confirmamos o CNPJ em dados públicos da Receita Federal, nesta ordem: [BrasilAPI](https://brasilapi.com.br), CNPJ.ws e CNPJá (uma é reserva da outra, até 4 segundos cada). Depois comparamos a cidade da Receita com a cidade da compra.
 4. **Mostrar o resultado.** Loja, categoria, fontes e grau de certeza (alta, média ou baixa). Para empresa comum, endereço e telefone da Receita. Para MEI, só os 2 primeiros nomes do dono, o bairro e a cidade.
 
@@ -31,7 +31,8 @@ Função na Vercel (api/identificar.js)
    ├─ lib/seguranca.js   método, chave opcional, limite por IP, validação da entrada
    ├─ lib/limpar-nome.js tira o prefixo da maquininha
    ├─ lib/ia.js          DeepSeek com busca na web ─┐ cascata: o Claude (OpenRouter) só é chamado
-   │                                                │ se a Receita não confirmar ou a confiança for baixa
+   ├─ lib/firecrawl.js   CNPJ no site da loja       │ se a Receita não confirmar (nem pelo site da loja)
+   │                                                │ ou se a confiança for baixa
    ├─ lib/receita.js     CNPJ em BrasilAPI → CNPJ.ws → CNPJá
    ├─ confiança final    calculada pelo código (Receita, cidade, distância)
    └─ lib/privacidade.js MEI: sem sobrenome, CPF, telefone ou rua
@@ -78,6 +79,7 @@ O site é feito em **React** (uma biblioteca para montar telas com peças reutil
 | `api/contestar.js` | O servidor: monta o passo a passo do banco e o texto pronto |
 | `lib/limpar-nome.js` | Tira o prefixo da maquininha |
 | `lib/ia.js` | A IA em cascata: DeepSeek primeiro, Claude se precisar |
+| `lib/firecrawl.js` | Lê a página inicial do site da loja e procura o CNPJ (passo opcional, com `FIRECRAWL_API_KEY`) |
 | `lib/receita.js` | Confere o CNPJ em 3 fontes da Receita, uma de reserva da outra |
 
 ## Testes e custo
@@ -101,12 +103,14 @@ A amostra é pequena e não tem marketplace, delivery, assinatura nem compra int
 - Variável: cerca de US$ 0,05 por consulta (IA + busca na web).
 - Fixo: hospedagem na Vercel, plano Pro, US$ 20 por mês.
 - Grátis: dados da Receita (BrasilAPI, CNPJ.ws e CNPJá) e mapa (OpenStreetMap).
+- Firecrawl (leitura do site da loja): só quando a Receita não confirma o CNPJ da DeepSeek; custo ainda não medido nos testes.
 - 1.000 consultas por mês: cerca de US$ 70.
 
 ## Privacidade (LGPD)
 
 - A API não recebe nome, CPF, número do cartão, valor da compra nem histórico do cliente. Só o nome da fatura e a cidade (ou o endereço) da compra.
 - MEI: mostramos só os 2 primeiros nomes do dono, o bairro e a cidade. Sem sobrenome, CPF, telefone ou rua.
+- O Firecrawl recebe só o endereço do site da loja. Nenhum dado do cliente.
 - A DeepSeek recebe só o nome da fatura, a maquininha e a cidade. Ela é uma empresa chinesa e guarda os dados na China. Isso é transferência internacional, que o banco avalia pela LGPD. Se o banco não aceitar, a cascata pode usar só o Claude ou outro fornecedor aprovado.
 
 ## Limites atuais do protótipo
