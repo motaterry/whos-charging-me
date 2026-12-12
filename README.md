@@ -1,5 +1,7 @@
 # Merchant Match API
 
+[![Testes](https://github.com/motaterry/whos-charging-me/actions/workflows/testes.yml/badge.svg)](https://github.com/motaterry/whos-charging-me/actions/workflows/testes.yml)
+
 Antes se chamava "Quem me cobrou?" (whos-charging-me). O endereço do site e do repositório continuam iguais.
 
 Projeto do hackathon HackBrasil 2026.
@@ -19,6 +21,44 @@ No site, a página `/#/demo` mostra a API funcionando: dá para digitar o nome o
 
 O protótipo não usa nenhuma API do Google. O mapa usa o Nominatim (OpenStreetMap).
 
+## Arquitetura
+
+```
+Banco (ou o site, na demo)
+   │  POST /api/identificar  { nome, cidade, local? }
+   ▼
+Função na Vercel (api/identificar.js)
+   ├─ lib/seguranca.js   método, chave opcional, limite por IP, validação da entrada
+   ├─ lib/limpar-nome.js tira o prefixo da maquininha
+   ├─ lib/ia.js          DeepSeek com busca na web ─┐ cascata: o Claude (OpenRouter) só é chamado
+   │                                                │ se a Receita não confirmar ou a confiança for baixa
+   ├─ lib/receita.js     CNPJ em BrasilAPI → CNPJ.ws → CNPJá
+   ├─ confiança final    calculada pelo código (Receita, cidade, distância)
+   └─ lib/privacidade.js MEI: sem sobrenome, CPF, telefone ou rua
+   ▼
+Resposta: estabelecimento, categoria, confiança, explicação, fontes, dados públicos da Receita
+```
+
+- **Frontend:** React 19 + Vite 8, publicado como site estático na Vercel.
+- **Backend:** funções serverless da Vercel (Node 22), sem banco de dados e sem estado entre consultas.
+- **A IA sugere, o código decide a confiança.** A IA devolve um JSON; o código confere cada campo (CNPJ, links, categoria) e calcula a confiança final com dados da Receita.
+- **Chaves** só em variáveis de ambiente da Vercel. Nenhuma chave no repositório.
+
+## Segurança
+
+| Risco | O que o código faz | Onde |
+|---|---|---|
+| Uso indevido da API | Chave de acesso opcional (`API_KEY`, cabeçalho `x-api-key`). O site da demo segue liberado pela origem. | `lib/seguranca.js` |
+| Excesso de pedidos | Limite de 20 pedidos por minuto por IP (`LIMITE_POR_MINUTO`). Resposta 429 com `Retry-After`. | `lib/seguranca.js` |
+| Entrada inválida | Nome até 120 caracteres, cidade até 80, sem caracteres de controle; latitude e longitude conferidas. | `lib/seguranca.js` |
+| Prompt injection | Dados do cliente entram no prompt entre `<dados>` e `</dados>`, sem aspas, crases ou chaves, com a regra de tratar o bloco só como dado. | `api/identificar.js`, `api/contestar.js` |
+| Resposta da IA fora do formato | CNPJ só com 14 dígitos, links só `http`/`https`, categoria só da lista. | `lib/seguranca.js`, `lib/categorias.js` |
+| Vazamento de detalhe interno | Erro 502 com mensagem geral; o detalhe fica no log do servidor. | `api/*.js` |
+| Dados pessoais de MEI | Sem sobrenome, CPF, telefone ou rua na resposta. | `lib/privacidade.js` |
+| Cabeçalhos do site | `nosniff`, `Referrer-Policy`, `X-Frame-Options`, `Permissions-Policy`. | `vercel.json` |
+
+O limite por IP fica na memória de cada função. É um freio simples para o protótipo; em produção, o limite deve ser global e por cliente (banco).
+
 ## Arquivos
 
 O site é feito em **React** (uma biblioteca para montar telas com peças reutilizáveis) e **Vite** (a ferramenta que junta tudo num site pronto).
@@ -32,6 +72,9 @@ O site é feito em **React** (uma biblioteca para montar telas com peças reutil
 | `src/App.jsx` | Guarda o que a pessoa digitou e escolhe qual tela mostrar |
 | `src/api.js` | Manda o nome para o servidor |
 | `api/identificar.js` | O servidor: recebe o nome e devolve a loja |
+| `lib/seguranca.js` | Proteções da API: chave opcional, limite por IP, validação |
+| `lib/categorias.js` | Lista de categorias, usada pela API e pela tela |
+| `lib/privacidade.js` | Esconde dados pessoais de MEI |
 | `api/contestar.js` | O servidor: monta o passo a passo do banco e o texto pronto |
 | `lib/limpar-nome.js` | Tira o prefixo da maquininha |
 | `lib/ia.js` | A IA em cascata: DeepSeek primeiro, Claude se precisar |
@@ -69,7 +112,7 @@ A amostra é pequena e não tem marketplace, delivery, assinatura nem compra int
 ## Limites atuais do protótipo
 
 - As fontes grátis de CNPJ aceitam poucas consultas (cerca de 3 a 5 por minuto). Em produção, será preciso uma fonte paga ou uma cópia própria da base da Receita.
-- A API ainda não pede chave do banco. Autenticação e limite por cliente ficam para a produção.
+- A chave de acesso é uma só e opcional, e o limite é por IP, na memória de cada função. Em produção: uma chave por banco e limite global por cliente.
 - A resposta traz certeza, loja, CNPJ conferido e fontes. Os estados "identificado", "ambíguo" e "sem resultado" ainda não estão no código.
 - A IA pode dar respostas diferentes em rodadas diferentes (caso Skinão).
 - Não há SLA (acordo de tempo de resposta e tempo no ar). O código espera no máximo 55 segundos por IA.
@@ -85,12 +128,23 @@ POST /api/identificar
 
 Resposta: loja, categoria, certeza, explicação, fontes e dados da Receita.
 
+Se a variável `API_KEY` estiver configurada, envie o cabeçalho `x-api-key`.
+
+| Código | Quando |
+|---|---|
+| 200 | Consulta feita |
+| 400 | Entrada inválida (por exemplo, nome vazio ou com mais de 120 caracteres) |
+| 401 | Chave de acesso ausente ou errada |
+| 405 | Método diferente de POST |
+| 429 | Limite de pedidos por minuto atingido |
+| 502 | A IA ou a fonte de dados não respondeu |
+
 ## Como rodar
 
 1. Copie `.env.example` para `.env` e coloque as chaves da DeepSeek e do OpenRouter. O `.env` nunca vai para o GitHub.
 2. Na Vercel, coloque as mesmas chaves em Settings > Environment Variables, com os nomes `DEEPSEEK_API_KEY` e `OPENROUTER_API_KEY`.
 3. No computador: `npm install` e depois `npm run dev`.
-4. Testes: `npm test`
+4. Testes: `npm test` (também rodam no GitHub a cada push e pull request).
 
 ## Simular banco
 
@@ -105,7 +159,7 @@ A tela mostra um mapa do OpenStreetMap com o ponto da compra.
 
 ## Créditos
 
-As ilustrações são do pacote **Financial Delight**, da Terry Mota (designer do time). Usadas com permissão da autora.
+As ilustrações são do pacote **Financial Delight**, do Terry Mota (designer do time). Usadas com permissão do autor.
 
 Mapas: © colaboradores do [OpenStreetMap](https://www.openstreetmap.org/copyright).
 
@@ -133,3 +187,4 @@ Tercio Rodrigues Mota e Aline Costa.
 - `/#/demo` a ferramenta funcionando, na aba "Testar API": digite o nome da fatura e a cidade.
 - `/#/demo/banco` a aba "Simular no banco": o protótipo clicável dentro do app de um banco, com dicas de onde tocar.
 - Endereços antigos (`/#/prototipos...`) levam para `/#/demo/banco`.
+- `/llms.txt` resumo do produto para assistentes de IA; `/sitemap.xml` e `/robots.txt` para buscadores.

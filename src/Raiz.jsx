@@ -3,8 +3,9 @@
 // Endereços antigos "#/prototipos..." levam para "#/demo/banco" (Terry, 30/11: os materiais não usam mais o endereço antigo).
 // Qualquer outro endereço abre a página inicial para bancos (Landing).
 // Usamos "#" para não precisar mudar nada na Vercel.
-import { useEffect, useState } from "react";
-import App from "./App.jsx";
+import { lazy, Suspense, useEffect, useState } from "react";
+// A demo só carrega quando a pessoa abre "#/demo". Assim a página inicial abre mais rápido.
+const App = lazy(() => import("./App.jsx"));
 import Landing from "./landing/Landing.jsx";
 import "./prototipos/prototipos.css";
 
@@ -30,7 +31,16 @@ export default function Raiz() {
     return () => window.removeEventListener("hashchange", mudou);
   }, []);
 
-  if (endereco === "/demo") return <App key="api" />;
-  if (endereco === "/demo/banco") return <App key="banco" modoInicial="banco" />;
+  // Título da aba por página (ajuda quem usa leitor de tela e os buscadores).
+  useEffect(() => {
+    document.title = endereco === "/demo"
+      ? "Demonstração: testar a API | Merchant Match API"
+      : endereco === "/demo/banco"
+        ? "Demonstração: simular no app do banco | Merchant Match API"
+        : "Merchant Match API: identificação de estabelecimentos na fatura do cartão";
+  }, [endereco]);
+
+  if (endereco === "/demo") return <Suspense fallback={null}><App key="api" /></Suspense>;
+  if (endereco === "/demo/banco") return <Suspense fallback={null}><App key="banco" modoInicial="banco" /></Suspense>;
   return <Landing />;
 }

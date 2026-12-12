@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://whos-charging-me.vercel.app/sitemap.xml

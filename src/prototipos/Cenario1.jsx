@@ -10,8 +10,6 @@ import {
   PassosAnalise, listaEmSequencia, itemEmSequencia, MOLA,
 } from "./ui/kit.jsx";
 import { BANCO_FICTICIO, coresCss } from "./marca.js";
-import logoC6 from "../assets/prototipos/c6-logo-branco.png";
-import logoC6Bank from "../assets/prototipos/c6-bank-logo-branco.png";
 import { API_PEDIDO, API_RESPOSTA } from "./dados.js";
 
 const TELAS = [
@@ -130,13 +128,12 @@ export default function Cenario1({ embutido = false }) {
   );
 }
 
-// Barra de baixo no estilo do C6: 4 abas e o botão preto "C6" no meio. A aba ativa ganha um traço amarelo.
+// Barra de baixo no estilo do app do banco: 4 abas, sem logo do banco. A aba ativa ganha um traço amarelo.
 function BarraC6({ ativa, claro = false, aoIr = {}, aoBloqueado }) {
-  const abas = [["casa", "Início"], ["extrato", "Extrato"], ["c6", "C6"], ["cartao", "Cartões"], ["grafico", "Investir"]];
+  const abas = [["casa", "Início"], ["extrato", "Extrato"], ["cartao", "Cartões"], ["grafico", "Investir"]];
   return (
     <nav className={`c6-tabs${claro ? " c6-tabs--claro" : ""}`} aria-label="Menu do banco">
       {abas.map(([i, n]) => {
-        if (i === "c6") return <button key={n} type="button" className="c6-tabs__marca" aria-label="Menu C6" onClick={aoBloqueado}><img src={logoC6} alt="" /></button>;
         const ativo = n === ativa;
         return (
           <button key={n} type="button" className={`c6-tabs__item${ativo ? " c6-tabs__item--ativo" : ""}`}
@@ -257,12 +254,11 @@ export function C6Caixa({ rotulo, children, acao }) {
   );
 }
 
-// O cartão preto (Carbon) com o logo C6 BANK.
+// O cartão preto (Carbon), sem logo do banco.
 function CartaoCarbon({ pequeno = false }) {
   return (
     <span className={`c6-carbon${pequeno ? " c6-carbon--pequeno" : ""}`} aria-hidden="true">
       <span className="c6-carbon__nome"><i>Carbon</i></span>
-      <img className="c6-carbon__logo" src={logoC6Bank} alt="" />
       <span className="c6-carbon__bandeira"><span /><span /></span>
     </span>
   );

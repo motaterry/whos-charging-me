@@ -41,20 +41,3 @@ export const API_RESPOSTA = {
   categoria: "Alimentação",
   fontes: 3,
 };
-
-// Cenário 2: compras que o app achou nas faturas conectadas.
-export const COMPRAS_PAINEL = [
-  { id: "padaria", nome: "MP*PADARIABOMDIA", valor: "R$ 32,50", data: "24/11", banco: BANCO, loja: "Padaria Bom Dia", certeza: "alta" },
-  { id: "lanches", nome: "PAG*LANCHESDOZE", valor: "R$ 24,00", data: "22/11", banco: "Banco Horizonte", loja: "Lanches do Zé (MEI)", certeza: "media" },
-  { id: "xqz", nome: "INT*XQZ7 SERVICOS", valor: "R$ 89,90", data: "20/11", banco: BANCO, loja: null, certeza: "baixa" },
-];
-
-export const GASTOS = [
-  { nome: "Mercado", valor: 612, cor: "#f5c518" },
-  { nome: "Alimentação", valor: 348, cor: "#c99a06" },
-  { nome: "Transporte", valor: 290, cor: "#8e8e93" },
-  { nome: "Saúde", valor: 120, cor: "#5e5e62" },
-  { nome: "Outros", valor: 114, cor: "#48484a" },
-];
-
-export const BANCOS_FICTICIOS = [BANCO, "Banco Horizonte", "Banco Ipê", "Cooperativa Vale"];
