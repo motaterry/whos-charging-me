@@ -13,7 +13,7 @@ export const MARCA = {
 };
 
 // Cenário 1: o protótipo imita o app do C6 Bank (decisão da Terry em 27/11).
-// Imitamos layout, cores e estrutura. O logo (src/assets/prototipos/c6-logo-branco.png) entrou com aprovação da Terry em 27/11.
+// Imitamos layout e cores. Sem o logo oficial e sem a sigla na barra e no cartão (Terry, 12/12).
 // Para voltar a um banco inventado, troque nome e sigla aqui.
 export const BANCO_FICTICIO = {
   nome: "C6 Bank",
