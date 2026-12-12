@@ -1,8 +1,6 @@
 // Fala com o nosso servidor (api/identificar.js).
-export const CATEGORIAS = [
-  "Alimentação", "Mercado", "Transporte", "Saúde e farmácia", "Compras",
-  "Assinaturas e serviços digitais", "Lazer", "Educação", "Casa", "Outros",
-];
+// A lista de categorias fica num lugar só, junto da API.
+export { CATEGORIAS } from "../lib/categorias.js";
 
 // "local" é opcional: o banco manda onde a maquininha estava.
 export async function identificar(nome, cidade, local = null) {
