@@ -1,0 +1,31 @@
+# Merchant Match API
+
+> API para bancos (B2B). O banco envia o nome que aparece na fatura do cartão e, quando houver, a cidade da compra. A API sugere qual é o estabelecimento, com fontes e nível de confiança (alta, média ou baixa). É uma sugestão: quem decide é o cliente e o banco.
+
+Projeto do HackBrasil 2026, trilha Pagamentos e finanças. Time: Tercio Rodrigues Mota e Aline Costa.
+
+## Como funciona
+
+1. Limpa o nome da fatura e identifica o intermediador de pagamento (por exemplo, `MP*` = Mercado Pago).
+2. Uma IA com busca na web procura o estabelecimento e o CNPJ, em cascata: DeepSeek primeiro; Claude (via OpenRouter) quando a Receita não confirma o CNPJ ou a confiança é baixa.
+3. O CNPJ é conferido em dados públicos da Receita Federal (BrasilAPI, CNPJ.ws e CNPJá).
+4. O código calcula a confiança final (cidade e, se o banco enviar, distância do local da compra) e aplica a proteção de dados de MEI.
+
+## Uso
+
+`POST /api/identificar` com `{ "nome": "MP*CASADOPAODEQUEIJO", "cidade": "São Paulo" }`. Resposta: estabelecimento, categoria, confiança, explicação, fontes e dados públicos da Receita.
+
+## Testes do protótipo
+
+30 compras reais de faturas: 25 de 30 estabelecimentos corretos (83%), cerca de 8 segundos por consulta na cascata, custo estimado de US$ 0,05 por consulta. Nenhum estabelecimento errado veio com confiança alta. A amostra é pequena e não representa a precisão em produção.
+
+## Privacidade
+
+A API não recebe nome, CPF, número do cartão, valor nem histórico do cliente. Para MEI, mostra só os 2 primeiros nomes do dono, o bairro e a cidade.
+
+## Links
+
+- [Site](https://whos-charging-me.vercel.app/)
+- [Demonstração](https://whos-charging-me.vercel.app/#/demo)
+- [Código-fonte](https://github.com/motaterry/whos-charging-me)
+- [Documentação (PDF)](https://github.com/motaterry/whos-charging-me/blob/main/docs/documentacao/merchant-match-api-documentacao.pdf)

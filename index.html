@@ -4,8 +4,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light" />
-    <title>Merchant Match API</title>
+    <title>Merchant Match API: identificação de estabelecimentos na fatura do cartão</title>
     <meta name="description" content="API para bancos: mostra ao cliente a loja por trás do nome estranho na fatura, conferida na Receita Federal, com fontes e grau de certeza." />
+    <link rel="canonical" href="https://whos-charging-me.vercel.app/" />
+    <meta name="robots" content="index, follow" />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32" />
@@ -32,6 +34,26 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Inter:wght@400;600&family=Montserrat:wght@300;400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
+    <!-- Dados estruturados (schema.org) para buscadores e assistentes de IA -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebAPI",
+        "name": "Merchant Match API",
+        "description": "API para bancos: sugere o estabelecimento por trás do nome na fatura do cartão, com CNPJ conferido em dados públicos da Receita Federal, fontes e nível de confiança.",
+        "url": "https://whos-charging-me.vercel.app/",
+        "documentation": "https://github.com/motaterry/whos-charging-me#readme",
+        "inLanguage": "pt-BR",
+        "provider": {
+          "@type": "Organization",
+          "name": "Merchant Match",
+          "member": [
+            { "@type": "Person", "name": "Tercio Rodrigues Mota" },
+            { "@type": "Person", "name": "Aline Costa" }
+          ]
+        }
+      }
+    </script>
   </head>
   <body>
     <div id="raiz"></div>
