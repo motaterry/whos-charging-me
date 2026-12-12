@@ -13,6 +13,8 @@
 import { limparNome } from "../lib/limpar-nome.js";
 import { pedirJsonEmCascata, normalizarCerteza } from "../lib/ia.js";
 import { conferirCnpj } from "../lib/receita.js";
+import { cnpjPeloSite, siteValido } from "../lib/firecrawl.js";
+import { buscarNaBase } from "../lib/base-nomes.js";
 import { receitaPublica, lojaPublica, fontesPublicas, limparTexto, nomeDoDono, eDePessoa } from "../lib/privacidade.js";
 import { CATEGORIAS, categoriaValida } from "../lib/categorias.js";
 import { protegerRota, validarIdentificar, dadoParaPrompt, cnpjValidoOuNull, linksSeguros } from "../lib/seguranca.js";
@@ -48,6 +50,7 @@ Responda SOMENTE com um JSON neste formato:
   "razao_social": "nome oficial da empresa ou null",
   "cnpj": "só os 14 números ou null",
   "cidade": "cidade da loja ou null",
+  "site": "endereço do site oficial da loja (https://...) ou null",
   "categoria": "uma destas: ${CATEGORIAS.join(", ")}",
   "certeza": "alta" | "media" | "baixa",
   "explicacao": "uma frase simples dizendo por que acha que é essa loja",
@@ -58,15 +61,27 @@ Responda SOMENTE com um JSON neste formato:
 
 // Pede a loja à IA em cascata e já confere o CNPJ na Receita.
 // A resposta da DeepSeek só basta se a Receita confirmar o CNPJ e a certeza não for baixa.
-async function acharLoja(limpo, cidade, local) {
+// Passo extra: se a Receita não confirmou o CNPJ da DeepSeek, a certeza não é baixa e a DeepSeek trouxe o site
+// da loja, lemos a página inicial do site (Firecrawl) e procuramos o CNPJ lá. Se a Receita confirmar esse CNPJ,
+// o Claude não é chamado. Sem chave, com erro ou sem CNPJ no site, segue para o Claude como antes.
+export async function acharLoja(limpo, cidade, local, { pedir = pedirJsonEmCascata, conferirNaReceita = conferirCnpj, lerSite } = {}) {
   const conferidos = new Map();
   const conferir = async (cnpj) => {
     const chave = String(cnpj ?? "");
-    if (!conferidos.has(chave)) conferidos.set(chave, await conferirCnpj(cnpj));
+    if (!conferidos.has(chave)) conferidos.set(chave, await conferirNaReceita(cnpj));
     return conferidos.get(chave);
   };
-  const r = await pedirJsonEmCascata(instrucoes(limpo, cidade, local), {
-    bastou: async (j) => normalizarCerteza(j.certeza) !== "baixa" && Boolean(await conferir(j.cnpj)),
+  let porSite = null;
+  const r = await pedir(instrucoes(limpo, cidade, local), {
+    bastou: async (j) => {
+      if (normalizarCerteza(j.certeza) === "baixa") return false;
+      if (await conferir(cnpjValidoOuNull(j.cnpj))) return true;
+      const achado = await cnpjPeloSite(j.site, conferir, lerSite ? { ler: lerSite } : {});
+      if (!achado) return false;
+      porSite = achado;
+      j.cnpj = achado.cnpj;
+      return true;
+    },
   });
   const ia = r.json;
   // Não confia no formato da IA: confere cada campo antes de usar.
@@ -76,8 +91,26 @@ async function acharLoja(limpo, cidade, local) {
   ia.loja = typeof ia.loja === "string" ? ia.loja.slice(0, 120) : null;
   ia.explicacao = typeof ia.explicacao === "string" ? ia.explicacao.slice(0, 500) : "";
   // Junta os links que a IA citou no texto com os que a busca usou. Só aceita http e https.
-  ia.fontes = linksSeguros([...new Set([...linksSeguros(ia.fontes), ...r.citacoes])]);
-  return { ia, receita: await conferir(ia.cnpj), qualIa: r.ia, tentativas: r.tentativas };
+  ia.fontes = linksSeguros([...new Set([...(porSite ? [porSite.site] : []), ...linksSeguros(ia.fontes), ...r.citacoes])]);
+  ia.site = siteValido(ia.site);
+  const tentativas = porSite && r.ia === "deepseek" ? [...r.tentativas, "site da loja (Firecrawl)"] : r.tentativas;
+  const cnpjDoSite = porSite && r.ia === "deepseek" ? porSite : null;
+  return { ia, receita: await conferir(ia.cnpj), qualIa: r.ia, tentativas, cnpjDoSite };
+}
+
+// Resposta a partir da base de nomes já resolvidos: sem IA. O CNPJ é conferido de novo na Receita,
+// e a certeza segue as mesmas regras (cidade e distância) da resposta da IA.
+export async function respostaDaBase(registro, conferirNaReceita = conferirCnpj) {
+  const receita = await conferirNaReceita(registro.cnpj);
+  const ia = {
+    loja: registro.loja,
+    cnpj: registro.cnpj,
+    categoria: categoriaValida(registro.categoria),
+    certeza: "alta",
+    explicacao: `Este nome já foi resolvido antes e está na base Merchant Match (validado em ${registro.validado_em}).`,
+    fontes: [],
+  };
+  return { ia, receita, qualIa: "base", tentativas: ["base Merchant Match"], cnpjDoSite: null };
 }
 
 // Acha a latitude e longitude de um endereço no OpenStreetMap (grátis).
@@ -122,7 +155,11 @@ export default async function handler(req, res) {
   const limpo = limparNome(nome);
 
   try {
-    const { ia, receita, qualIa, tentativas } = await acharLoja(limpo, cidade, local);
+    // 1º a base de nomes já resolvidos (sem IA). Se não achar, a cascata de IA, como antes.
+    const daBase = buscarNaBase(nome, cidade);
+    const { ia, receita, qualIa, tentativas, cnpjDoSite } = daBase
+      ? await respostaDaBase(daBase)
+      : await acharLoja(limpo, cidade, local);
 
     // Se a Receita confirmou o CNPJ, a certeza pode subir um nível.
     let certeza = ia.certeza;
@@ -132,7 +169,9 @@ export default async function handler(req, res) {
     // Se a empresa da Receita fica em outra cidade, a certeza cai.
     let aviso = null;
     const normal = (t) => String(t ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase().trim();
-    if (receita?.municipio && cidade && normal(receita.municipio) !== normal(cidade)) {
+    // "Uberlândia, MG" ou "Uberlândia - MG": compara só o nome da cidade, sem o estado.
+    const soCidade = String(cidade).split(/,| - |\//)[0];
+    if (receita?.municipio && soCidade && normal(receita.municipio) !== normal(soCidade)) {
       certeza = "baixa";
       aviso = `A empresa achada fica em ${receita.municipio}, não em ${cidade}. Confira antes de confirmar.`;
     }
@@ -187,8 +226,9 @@ export default async function handler(req, res) {
       local, // o local que o banco mandou (ou null)
       distancia, // metros entre o local da compra e o endereço da Receita (ou null)
       distancia_aproximada: distanciaAproximada, // true no MEI ou individual: medida até o centro do bairro
-      ia: qualIa, // "deepseek" ou "claude": qual IA deu a resposta final
-      tentativas, // ordem da cascata, por exemplo ["deepseek", "claude"]
+      ia: qualIa, // "deepseek", "claude" ou "base" (base de nomes já resolvidos, sem IA)
+      tentativas, // ordem da cascata, por exemplo ["deepseek", "claude"] ou ["deepseek", "site da loja (Firecrawl)"]
+      cnpj_fonte: qualIa === "base" ? "base Merchant Match" : cnpjDoSite ? "site da loja (Firecrawl)" : (ia.cnpj ? qualIa : null), // de onde veio o CNPJ conferido
     });
   } catch (e) {
     // O detalhe do erro fica só no log do servidor. O cliente recebe uma mensagem geral.

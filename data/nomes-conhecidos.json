@@ -1,0 +1,96 @@
+{
+  "sobre": "Semente da base de nomes resolvidos da Merchant Match API. Só empresas comuns (sem MEI, sem empresário individual, sem nome de pessoa). Sem valor, data ou outro dado da fatura. Origem: testes reais de 30/11/2026 em Uberlândia, loja conferida pelo time e CNPJ confirmado em dados públicos da Receita em 12/12/2026.",
+  "versao": "2026-12-12",
+  "nomes": [
+    {
+      "nome_fatura": "Mp *Bemcentralsup",
+      "cidade": "Uberlândia",
+      "uf": "MG",
+      "loja": "Bem Central Supermercado",
+      "cnpj": "39825511000188",
+      "categoria": "Mercado",
+      "fonte": "Teste real conferido pelo time + Receita Federal (dados públicos)",
+      "validado_em": "2026-12-12"
+    },
+    {
+      "nome_fatura": "0 Bluefit Rond Pacheco",
+      "cidade": "Uberlândia",
+      "uf": "MG",
+      "loja": "Bluefit Academia (Av. Rondon Pacheco)",
+      "cnpj": "24921465004998",
+      "categoria": "Saúde e farmácia",
+      "fonte": "Teste real conferido pelo time + Receita Federal (dados públicos)",
+      "validado_em": "2026-12-12"
+    },
+    {
+      "nome_fatura": "Mn Supermercados",
+      "cidade": "Uberlândia",
+      "uf": "MG",
+      "loja": "Supermaxi (MN Supermercados)",
+      "cnpj": "09442132000148",
+      "categoria": "Mercado",
+      "fonte": "Teste real conferido pelo time + Receita Federal (dados públicos)",
+      "validado_em": "2026-12-12"
+    },
+    {
+      "nome_fatura": "Garden Fight Center",
+      "cidade": "Uberlândia",
+      "uf": "MG",
+      "loja": "Garden Fight Center",
+      "cnpj": "28438536000102",
+      "categoria": "Lazer",
+      "fonte": "Teste real conferido pelo time + Receita Federal (dados públicos)",
+      "validado_em": "2026-12-12"
+    },
+    {
+      "nome_fatura": "Everest Empreendimento",
+      "cidade": "Uberlândia",
+      "uf": "MG",
+      "loja": "Everest Empreendimentos Imobiliários",
+      "cnpj": "14978359000142",
+      "categoria": "Casa",
+      "fonte": "Teste real conferido pelo time + Receita Federal (dados públicos)",
+      "validado_em": "2026-12-12"
+    },
+    {
+      "nome_fatura": "Rkf Produtos Orientais",
+      "cidade": "Uberlândia",
+      "uf": "MG",
+      "loja": "RKF Produtos Orientais",
+      "cnpj": "11239572000144",
+      "categoria": "Compras",
+      "fonte": "Teste real conferido pelo time + Receita Federal (dados públicos)",
+      "validado_em": "2026-12-12"
+    },
+    {
+      "nome_fatura": "Labormed Laboratorio A",
+      "cidade": "Uberlândia",
+      "uf": "MG",
+      "loja": "Labormed Laboratório",
+      "cnpj": "23930068000175",
+      "categoria": "Saúde e farmácia",
+      "fonte": "Teste real conferido pelo time + Receita Federal (dados públicos)",
+      "validado_em": "2026-12-12"
+    },
+    {
+      "nome_fatura": "Postocazeca",
+      "cidade": "Uberlândia",
+      "uf": "MG",
+      "loja": "Posto Cazeca",
+      "cnpj": "34521209000112",
+      "categoria": "Transporte",
+      "fonte": "Teste real conferido pelo time + Receita Federal (dados públicos)",
+      "validado_em": "2026-12-12"
+    },
+    {
+      "nome_fatura": "Supermercado Filho de",
+      "cidade": "Uberlândia",
+      "uf": "MG",
+      "loja": "Supermercado Filho de Minas",
+      "cnpj": "29242937000155",
+      "categoria": "Mercado",
+      "fonte": "Teste real conferido pelo time + Receita Federal (dados públicos)",
+      "validado_em": "2026-12-12"
+    }
+  ]
+}
